@@ -1,0 +1,154 @@
+# =========================
+
+# 🔒 Environment Variables
+
+# =========================
+
+.env
+.env.*
+!.env.example
+
+# =========================
+
+# 📦 Node Modules (Frontend + Backend)
+
+# =========================
+
+node_modules/
+**/node_modules/
+
+# =========================
+
+# 🏗️ Build / Production
+
+# =========================
+
+dist/
+build/
+.out/
+.next/
+.nuxt/
+.cache/
+coverage/
+
+# =========================
+
+# 🧪 Logs
+
+# =========================
+
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+
+# 🗂️ OS Files
+
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+
+# 🧠 IDE / Editor Files
+
+# =========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+
+# 🔑 Keys & Secrets
+
+# =========================
+
+*.pem
+*.key
+*.crt
+*.pfx
+
+# =========================
+
+# 🐳 Docker
+
+# =========================
+
+docker-compose.override.yml
+
+# =========================
+
+# 📊 Database / Local Storage
+
+# =========================
+
+*.sqlite
+*.sqlite3
+*.db
+
+# =========================
+
+# 📁 Uploads / Static Generated Files
+
+# =========================
+
+uploads/
+public/uploads/
+tmp/
+
+# =========================
+
+# ⚙️ Misc
+
+# =========================
+
+*.zip
+*.tar
+*.gz
+
+# =========================
+
+# 📦 Package Managers
+
+# =========================
+
+.pnpm-store/
+.yarn/
+.yarn-cache/
+.yarn-integrity
+
+# =========================
+
+# 🧾 TypeScript
+
+# =========================
+
+*.tsbuildinfo
+
+# =========================
+
+# 🧪 Testing
+
+# =========================
+
+jest-cache/
+coverage/
+
+# =========================
+
+# 🔥 Optional (Uncomment if needed)
+
+# =========================
+
+# .eslintcache
+
+# .parcel-cache
+
+# .turbo
