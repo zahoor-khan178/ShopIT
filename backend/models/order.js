@@ -1,9 +1,9 @@
 
 import mongoose from "mongoose";
 
-const orderSchem = new mongoose.Schema({
+const orderSchema = new mongoose.Schema({
 
-    shipingInfor: {
+    shipingInfo: {
 
         address: {
             type: String,
@@ -68,6 +68,53 @@ const orderSchem = new mongoose.Schema({
 
             },
         }
-    ]
+    ],
 
-});
+    paymentMethod: {
+
+        type: String,
+        required: [true, "please select payment method"],
+        enum: {
+            values: ['COD', 'Card'],
+            message: "please select: COD or Card",
+        }
+    },
+
+    paymentInfo: {
+
+        id: String,
+        status: String,
+    },
+
+    itemsPrice: {
+        type: Number,
+        required: true
+    },
+    shippingAmount: {
+        type: Number,
+        required: true
+    },
+    taxAmount: {
+        type: Number,
+        required: true
+    },
+    totalAmount: {
+        type: Number,
+        required: true
+    },
+
+    orderStatus: {
+
+        type: String,
+        enum: {
+            values: ['Processing', 'Shipped', 'Delivered'],
+            message: "please select correct order status",
+        },
+        default: "Processing"
+    },
+
+    deliveredAt:Date,
+
+},{timestamps:true});
+
+export default mongoose.model("Order",orderSchema)

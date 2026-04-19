@@ -21,9 +21,11 @@ const port= process.env.PORT;
 
 import products from './routes/products.js';
 import AauthRoutes from './routes/Auth.js';
+import OrderRoutes from './routes/order.js';
 
 app.use('/api/v1', products);
 app.use('/api/v1', AauthRoutes);
+app.use('/api/v1', OrderRoutes);
 
 app.use(errormiddleware);
 

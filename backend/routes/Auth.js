@@ -3,7 +3,8 @@
  import express from 'express';
  import {isAuthenticatedUser,AuthorizeRoles} from '../middlewares/auth.js';
 import { registerUser,loginUser,logoutUser,forgotPassword,resetPassword, 
-    getUserProfile,updatePassword, updateProfile,getAllUsers, getUserDetails,updateUser, deleteUser } from '../controllers/authcontroller.js';
+          getUserProfile,updatePassword, updateProfile,getAllUsers,
+           getUserDetails,updateUser, deleteUser } from '../controllers/authcontroller.js';
  const router=express.Router();
  
  router.route("/register").post(registerUser);

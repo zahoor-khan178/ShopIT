@@ -1,157 +1,171 @@
 const products = [
   {
-    name: "iPhone 14 Pro",
-    price: 299999,
-    description: "Apple iPhone 14 Pro with A16 Bionic chip, 128GB storage, and advanced camera system.",
-    ratings: 4.8,
-    images: [
+    "name": "Sony WH-1000XM5 Noise Canceling Headphones",
+    "price": 349,
+    "description": "Industry leading noise canceling with two processors controlling 8 microphones.",
+    "ratings": 4.5,
+    "images": [
       {
-        public_id: "products/iphone14pro",
-        url: "https://example.com/images/iphone14pro.jpg",
-      },
+        "public_id": "products/headphones_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/sony_wh.jpg"
+      }
     ],
-    category: "Electronics",
-    seller: "Apple Store",
-    numOfReviews: 12,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901", // REPLACE WITH REAL ADMIN ID
+    "category": "Headphones",
+    "seller": "Sony Official",
+    "stock": "50",
+    "numOfReviews": 1,
+    "reviews": [
+      {
+        "user": "65f1a2b3c4d5e6f7a8b9c0d1",
+        "ratings": 5,
+        "comment": "Best sound quality ever!"
+      }
+    ],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Canon EOS 200D DSLR Camera",
-    price: 145000,
-    description: "Compact DSLR camera with 24.1MP sensor and Full HD video recording.",
-    ratings: 4.5,
-    images: [
+    "name": "MacBook Pro 14-inch",
+    "price": 1999,
+    "description": "Supercharged by M3 Pro chip with a stunning Liquid Retina XDR display.",
+    "ratings": 4.8,
+    "images": [
       {
-        public_id: "products/canon200d",
-        url: "https://example.com/images/canon200d.jpg",
-      },
+        "public_id": "products/laptop_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/macbook.jpg"
+      }
     ],
-    category: "Cameras",
-    seller: "Canon Official",
-    numOfReviews: 8,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Laptops",
+    "seller": "Apple Store",
+    "stock": "20",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Dell Inspiron 15 Laptop",
-    price: 185000,
-    description: "Dell Inspiron 15 with Intel Core i7, 16GB RAM, and 512GB SSD.",
-    ratings: 4.6,
-    images: [
+    "name": "Canon EOS R5 Mirrorless Camera",
+    "price": 3899,
+    "description": "Full-frame mirrorless camera featuring 45MP sensor and 8K video recording.",
+    "ratings": 0,
+    "images": [
       {
-        public_id: "products/dell-inspiron",
-        url: "https://example.com/images/dell.jpg",
-      },
+        "public_id": "products/camera_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/canon.jpg"
+      }
     ],
-    category: "Laptops",
-    seller: "Dell Store",
-    numOfReviews: 10,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Cameras",
+    "seller": "Canon Direct",
+    "stock": "10",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Sony WH-1000XM5 Headphones",
-    price: 95000,
-    description: "Industry-leading noise cancelling wireless headphones with premium sound.",
-    ratings: 4.7,
-    images: [
+    "name": "Logitech MX Master 3S",
+    "price": 99,
+    "description": "Ergonomic wireless mouse with ultra-fast scrolling and quiet clicks.",
+    "ratings": 4.2,
+    "images": [
       {
-        public_id: "products/sony-headphones",
-        url: "https://example.com/images/sony.jpg",
-      },
+        "public_id": "products/acc_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/mouse.jpg"
+      }
     ],
-    category: "Headphones",
-    seller: "Sony Official",
-    numOfReviews: 15,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Accessories",
+    "seller": "LogiRetail",
+    "stock": "100",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Nike Air Max Shoes",
-    price: 32000,
-    description: "Comfortable and stylish Nike Air Max running shoes.",
-    ratings: 4.4,
-    images: [
+    "name": "Organic Almond Butter",
+    "price": 12,
+    "description": "Creamy, non-GMO almond butter made with 100% roasted almonds.",
+    "ratings": 5,
+    "images": [
       {
-        public_id: "products/nike-airmax",
-        url: "https://example.com/images/nike.jpg",
-      },
+        "public_id": "products/food_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/butter.jpg"
+      }
     ],
-    category: "Sports",
-    seller: "Nike Store",
-    numOfReviews: 6,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Food",
+    "seller": "HealthCo",
+    "stock": "250",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Wooden Study Table",
-    price: 25000,
-    description: "Durable wooden study table with modern design for home and office.",
-    ratings: 4.2,
-    images: [
+    "name": "Clean Code by Robert C. Martin",
+    "price": 35,
+    "description": "A handbook of agile software craftsmanship.",
+    "ratings": 4.9,
+    "images": [
       {
-        public_id: "products/study-table",
-        url: "https://example.com/images/table.jpg",
-      },
+        "public_id": "products/book_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/book.jpg"
+      }
     ],
-    category: "Home",
-    seller: "Furniture Hub",
-    numOfReviews: 4,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Books",
+    "seller": "EducationHub",
+    "stock": "45",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Mountain Hiking Backpack",
-    price: 12000,
-    description: "Waterproof outdoor backpack suitable for hiking and camping.",
-    ratings: 4.3,
-    images: [
+    "name": "Yoga Mat Non-Slip",
+    "price": 25,
+    "description": "Extra thick 6mm mat for comfort and stability during workout sessions.",
+    "ratings": 0,
+    "images": [
       {
-        public_id: "products/backpack",
-        url: "https://example.com/images/backpack.jpg",
-      },
+        "public_id": "products/sports_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/yoga.jpg"
+      }
     ],
-    category: "Outdoor",
-    seller: "Adventure Gear",
-    numOfReviews: 5,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Sports",
+    "seller": "FitGear",
+    "stock": "75",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Harry Potter Book Set",
-    price: 18000,
-    description: "Complete Harry Potter book series box set by J.K. Rowling.",
-    ratings: 4.9,
-    images: [
+    "name": "Camping Tent 4-Person",
+    "price": 120,
+    "description": "Waterproof instant tent for family camping and outdoor adventures.",
+    "ratings": 4.0,
+    "images": [
       {
-        public_id: "products/harrypotter",
-        url: "https://example.com/images/books.jpg",
-      },
+        "public_id": "products/outdoor_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/tent.jpg"
+      }
     ],
-    category: "Books",
-    seller: "Book Store",
-    numOfReviews: 20,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
+    "category": "Outdoor",
+    "seller": "AdventureWorld",
+    "stock": "15",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    name: "Organic Honey 1kg",
-    price: 2500,
-    description: "Pure organic honey with natural nutrients and no additives.",
-    ratings: 4.6,
-    images: [
+    "name": "Smart LED Table Lamp",
+    "price": 45,
+    "description": "Adjustable brightness and color temperature with voice control.",
+    "ratings": 4.6,
+    "images": [
       {
-        public_id: "products/honey",
-        url: "https://example.com/images/honey.jpg",
-      },
+        "public_id": "products/home_1",
+        "url": "https://res.cloudinary.com/demo/image/upload/v1/products/lamp.jpg"
+      }
     ],
-    category: "Food",
-    seller: "Healthy Foods",
-    numOfReviews: 7,
-    reviews: [],
-    user: "64a7b1e2c9e3a12345678901",
-  },
-];
-
+    "category": "Home",
+    "seller": "ModernDecor",
+    "stock": "30",
+    "numOfReviews": 0,
+    "reviews": [],
+    "user": "65f1a2b3c4d5e6f7a8b9c0d0"
+  }
+]
 export default products;

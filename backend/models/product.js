@@ -80,6 +80,11 @@ const productSchema = new mongoose.Schema({
            type:String,
            required:[true,"please enter product seller"],
     },
+    stock:{
+
+           type:String,
+           required:[true,"please enter product stock"],
+    },
 
     numOfReviews:{
 
