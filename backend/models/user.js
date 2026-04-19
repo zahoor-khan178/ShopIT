@@ -73,7 +73,7 @@ userSchema.methods.getJwtToken=function(){
     })
 };
 
-// compare password
+
 
 userSchema.methods.comparepasswords=async function(enterdpassword)
 {

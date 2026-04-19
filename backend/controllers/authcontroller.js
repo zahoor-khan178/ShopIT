@@ -106,7 +106,7 @@ export const forgotPassword = catchAsyncError(async (req, res, next) => {
     // reset password url
 
     const reseturl = `${process.env.FRONTEND_URL}/api/v1/password/reset/${resetToken}`
-    const message = emailTemplate(existinguser?.name, reseturl,resetToken)
+    const message = emailTemplate(existinguser?.name, reseturl, resetToken)
 
     try {
 
@@ -169,6 +169,154 @@ export const resetPassword = catchAsyncError(async (req, res, next) => {
     user.resetPasswordExpired = undefined;
 
     await user.save();
-    sendtoken(user,200,res);
+    sendtoken(user, 200, res);
 
-})
+});
+
+// Get use profile => /api/v1/me
+
+export const getUserProfile = catchAsyncError(async (req, res, next) => {
+
+    const user = await User.findById(req?.user?._id);
+    res.status(200).json({
+
+        user,
+    })
+
+});
+
+
+
+
+// update password => /api/v1/password/update
+
+export const updatePassword = catchAsyncError(async (req, res, next) => {
+
+    const user = await User.findById(req?.user?._id).select("+password");
+    // check the previous user password
+
+
+    const ispasswordmatched = await user.comparepasswords(req.body.oldPassword);
+    if (!ispasswordmatched) {
+        return next(new Errorhandler("old password is incorrect", 400));
+    }
+
+    user.password = req.body.password;
+    user.save();
+    res.status(200).json({
+
+        success: true,
+    })
+
+});
+
+
+
+
+// update user profile => /api/v1/me/update/profile
+
+export const updateProfile = catchAsyncError(async (req, res, next) => {
+
+    const newUserData = {
+
+        name: req.body.name,
+        email: req.body.email
+    };
+
+    const user = await User.findByIdAndUpdate(req.user._id, newUserData, { new: true });
+
+
+
+    res.status(200).json({
+
+        user
+    })
+
+});
+
+
+
+// get all users - admin => /api/v1/admin/users
+
+export const getAllUsers = catchAsyncError(async (req, res, next) => {
+
+    const users = await User.find();
+
+
+
+    res.status(200).json({
+
+        users
+    })
+
+});
+
+
+
+// get user details - admin => /api/v1/admin/users/:id
+
+export const getUserDetails = catchAsyncError(async (req, res, next) => {
+
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+        return next(new Errorhandler(`user not found with id: ${req.params.id}`, 404))
+    }
+
+    res.status(200).json({
+
+        user
+    })
+
+});
+
+
+
+
+
+
+
+// update user details - admin route => /api/v1/me/update/user/:id
+
+export const updateUser = catchAsyncError(async (req, res, next) => {
+
+    const newUserData = {
+
+        name: req.body.name,
+        email: req.body.email,
+        role: req.body.role
+    };
+
+    const user = await User.findByIdAndUpdate(req.params.id, newUserData, { new: true });
+
+
+
+    res.status(200).json({
+
+        user
+    })
+
+});
+
+
+
+
+// delete user - admin route => /api/v1/admin/users/:id
+
+export const deleteUser = catchAsyncError(async (req, res, next) => {
+
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+        return next(new Errorhandler(`user not found with id: ${req.params.id}`, 404))
+    }
+
+    // TODO: delete user avatar from cloudinery
+
+    await user.deleteOne();
+    res.status(200).json({
+
+        success: true
+    })
+
+});
