@@ -1,9 +1,13 @@
 
 import express from 'express';
-import dotenve from 'dotenv';
+import dotenv from 'dotenv';
+dotenv.config({path:"backend/config/config.env"});
 import cookieParser from 'cookie-parser';
 import { connectDatabase } from './config/dbConnect.js';
 import  errormiddleware  from './middlewares/errormiddleware.js';
+import cors from 'cors';
+
+
 
 //handling uncautch error
 process.on("uncaughtException", (err)=>{
@@ -12,11 +16,16 @@ process.on("uncaughtException", (err)=>{
     process.exit(1);
 })
 const app=express();
-connectDatabase();
-app.use(express.json());
 app.use(cookieParser());
 
-dotenve.config({path:"backend/config/config.env"});
+app.use(cors({
+    origin: 'http://localhost:3000', // Your frontend URL
+    credentials: true                // Allows cookies to pass through
+}));
+
+connectDatabase();
+app.use(express.json());
+
 const port= process.env.PORT;
 
 import products from './routes/products.js';
