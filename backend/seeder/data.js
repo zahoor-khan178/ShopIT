@@ -3,7 +3,7 @@ const products = [
     "name": "Sony WH-1000XM5 Noise Canceling Headphones",
     "price": 349,
     "description": "Industry leading noise canceling with two processors controlling 8 microphones.",
-    "ratings": 4.5,
+    "ratings": 4,
     "images": [
       {
         "public_id": "headphone_5_hyba99",
@@ -39,10 +39,10 @@ const products = [
 
 
   {
-    "name": "MacBook Pro 14-inch",
+    "name": "Apple MacBook Pro 14-inch",
     "price": 1999,
     "description": "Supercharged by M3 Pro chip with a stunning Liquid Retina XDR display.",
-    "ratings": 4.8,
+    "ratings": 3,
     "images": [
       {
         "public_id": "macbook_pro_1_pmd6u2",
@@ -75,7 +75,7 @@ const products = [
     "name": "Canon EOS R5 Mirrorless Camera",
     "price": 3899,
     "description": "Full-frame mirrorless camera featuring 45MP sensor and 8K video recording.",
-    "ratings": 0,
+    "ratings": 1,
     "images": [
       {
         "public_id": "cannon_camera_1_jbcnvl",
@@ -105,7 +105,7 @@ const products = [
     "name": "Logitech MX Master 3S",
     "price": 99,
     "description": "Ergonomic wireless mouse with ultra-fast scrolling and quiet clicks.",
-    "ratings": 4.2,
+    "ratings": 5,
     "images": [
       {
         "public_id": "mouse_1_ca2enj",
@@ -140,10 +140,10 @@ const products = [
 
 
   {
-    "name": "Wireless Charging Pad",
+    "name": "Apple Wireless Charging Pad",
     "price": 40,
     "description": "Fast wireless charger compatible with all Qi-enabled devices.",
-    "ratings": 4.3,
+    "ratings": 2,
     "images": [
       {
         "public_id": "wirless_chargin_pad_3_lsn5ye",
@@ -173,7 +173,7 @@ const products = [
     "name": "USB-C Hub Multiport Adapter",
     "price": 55,
     "description": "7-in-1 USB-C hub with HDMI, USB 3.0, SD card reader, and power delivery.",
-    "ratings": 4.6,
+    "ratings": 3,
     "images": [
 
       {
@@ -198,7 +198,7 @@ const products = [
     "name": "1080p Full HD Webcam",
     "price": 75,
     "description": "High-definition webcam with built-in microphone for video calls and streaming.",
-    "ratings": 4.5,
+    "ratings": 3,
     "images": [
       
       {
@@ -219,10 +219,10 @@ const products = [
     "user": "65f1a2b3c4d5e6f7a8b9c0d0"
   },
   {
-    "name": "Bluetooth Portable Speaker",
+    "name": "Sony Bluetooth Portable Speaker",
     "price": 65,
     "description": "Compact speaker with deep bass, waterproof design, and 12-hour playtime.",
-    "ratings": 4.4,
+    "ratings": 4,
     "images": [
       
       {
@@ -248,7 +248,7 @@ const products = [
     "name": "External Hard Drive 2TB",
     "price": 110,
     "description": "Reliable 2TB external HDD for backups, gaming, and data storage.",
-    "ratings": 4.7,
+    "ratings": 4,
     "images": [
      
       {

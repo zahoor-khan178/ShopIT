@@ -5,103 +5,105 @@ import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto'
 
-const userSchema= new mongoose.Schema({
+const userSchema = new mongoose.Schema({
 
-    name:{
+    name: {
 
-        type:String,
-        require:[true, "please enter your name"],
-        maxLength:[50, "your name can not exceed 50 characters"]
+        type: String,
+        require: [true, "please enter your name"],
+        maxLength: [50, "your name can not exceed 50 characters"]
     },
 
-    email:{
+    email: {
 
-        type:String,
-        require:[true, "please enter your email"],
-        unique:true
+        type: String,
+        require: [true, "please enter your email"],
+        unique: true
     },
 
 
-     password:{
+    password: {
 
-        type:String,
-        require:[true, "please enter your password"],
-        minLength:[6, "your password must be longer then 6 characters"],
-        select:false
+        type: String,
+        require: [true, "please enter your password"],
+        minLength: [6, "your password must be longer then 6 characters"],
+        select: false
     },
 
-    avatar:{
-
-        public_id:String,
-        url:String,
-        
+    avatar: {
+        public_id: {
+            type: String,
+            default: "default_id",
+        },
+        url: {
+            type: String,
+            default: "/images/default_avatar.jpg",
+        },
     },
 
-    role:{
+    role: {
 
-        type:String,
-        default:"user",
+        type: String,
+        default: "user",
     },
 
-    resetPasswordToken:String,
-    resetPasswordExpired:Date,
+    resetPasswordToken: String,
+    resetPasswordExpired: Date,
 
 },
 
-{timestamps:true}
+    { timestamps: true }
 
 );
 
 
 // encrypting password before saving user
-userSchema.pre("save", async function(){
+userSchema.pre("save", async function () {
 
-    if(!this.isModified("password"))
-    {
+    if (!this.isModified("password")) {
         return;
     }
 
-    this.password= await bcrypt.hash(this.password,10);
+    this.password = await bcrypt.hash(this.password, 10);
 });
 
 // return jwt token
-userSchema.methods.getJwtToken=function(){
-     
-    return jwt.sign({id:this._id}, process.env.JWT_KEY,{
+userSchema.methods.getJwtToken = function () {
 
-        expiresIn:process.env.JWT_EXPIRES_TIME
+    return jwt.sign({ id: this._id }, process.env.JWT_KEY, {
+
+        expiresIn: process.env.JWT_EXPIRES_TIME
     })
 };
 
 
 
-userSchema.methods.comparepasswords=async function(enterdpassword)
-{
+userSchema.methods.comparepasswords = async function (enterdpassword) {
     return await bcrypt.compare(enterdpassword, this.password)
 }
 
 
 // generate password reset token
 
-userSchema.methods.getresetPasswordToken=function(){
+userSchema.methods.getresetPasswordToken = function () {
 
-    
+
 
     // create token
 
-    const resetToken=crypto.randomBytes(20).toString('hex');
+    const resetToken = crypto.randomBytes(20).toString('hex');
 
     // hash and set to reste password field
 
-    this.resetPasswordToken=crypto.createHash("sha256").update(resetToken).digest("hex");
+    this.resetPasswordToken = crypto.createHash("sha256").update(resetToken).digest("hex");
 
     // set token expire time
 
-    this.resetPasswordExpired=Date.now() + 30 * 60 *1000;
+    this.resetPasswordExpired = Date.now() + 30 * 60 * 1000;
 
     return resetToken;
- 
+
 }
 
 
-export default mongoose.model('User',userSchema);
+export default mongoose.model('User', userSchema);

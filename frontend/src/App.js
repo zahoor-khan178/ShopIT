@@ -6,6 +6,8 @@ import Footer from "./components/layout/Footer";
 import Home from "./components/layout/Home";
 import {Toaster} from 'react-hot-toast'
 import ProductDetails from './components/product/ProductDetails';
+import Login from './components/Auth/Login'
+import Register from './components/Auth/Register';
 
 
 
@@ -19,6 +21,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />}/>
           <Route path="/product/:id" element={<ProductDetails/>}/>
+          <Route path="/Login" element={<Login/>}/>
+          <Route path="/register" element={<Register/>}/>
         </Routes>
         </div>
       <Footer />

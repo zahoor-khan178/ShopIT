@@ -13,23 +13,25 @@ import Errorhandler from "../utils/errorhandler.js"
 export const getproducts = catchAsyncError(async (req, res, next) => {
 
    const resperpage = 4;
+
    const apifilter = new apiFilter(Product, req.query).search().filters();
-   let products = await apifilter.query;
+
+   // ✅ 1. Get total filtered count (before pagination)
+   const filteredProductsCount = await apifilter.query.clone().countDocuments();
+
+   // ✅ 2. Apply pagination
    apifilter.pagination(resperpage);
-   products = await apifilter.query.clone();
-   let productcount = products.length;
 
-   // const products = await Product.find();
+   // ✅ 3. Get paginated products
+   const products = await apifilter.query.clone();
+
    if (!products) {
-      // Use return to stop the function here if not found
-
       return next(new Errorhandler("products not found", 404));
-
    }
 
    res.status(200).json({
       resperpage,
-      productcount,
+      filteredProductsCount,
       products,
    });
 
