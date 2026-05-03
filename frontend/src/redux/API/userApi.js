@@ -1,21 +1,21 @@
 
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
 import { setisAuthenticated, setUser } from '../features/userSlice';
+import { baseQueryWithAuth } from "./baseQueryWithAuth";
 
 
 export const userApi = createApi({
   reducerPath: "userApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "/api/v1",
-    credentials: "include",
-  }),
+  baseQuery: baseQueryWithAuth,
+  tagTypes: ["User"],
+
   endpoints: (builder) => ({
 
     getMe: builder.query({
       query: () => ({
         url: "/me",
       }),
-      
+
 
       transformResponse: (result) => result.user,
 
@@ -30,11 +30,27 @@ export const userApi = createApi({
           console.log(error);
         }
       },
+      providesTags: ["User"]
+    }),
+
+    updateProfile: builder.mutation({
+
+      query(body) {
+
+        return {
+          url: "/me/update/profile",
+          method: "PUT",
+          body,
+        }
+      },
+      invalidatesTags: ["User"]
     }),
   }),
+
+
 
 
 });
 
 
-export const { useGetMeQuery } = userApi;
+export const { useGetMeQuery, useUpdateProfileMutation } = userApi;

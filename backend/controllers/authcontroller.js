@@ -11,6 +11,15 @@ import crypto from 'crypto';
 export const registerUser = catchAsyncError(async (req, res, next) => {
 
     const { name, email, password } = req.body;
+    if (!name) {
+        return next(new Errorhandler("please enter name", 400));
+    }
+    if ( !email ) {
+        return next(new Errorhandler("please enter email ", 400));
+    }
+    if ( !password) {
+        return next(new Errorhandler("please enter  password", 400));
+    }
     const user = await User.create({
 
         name,
@@ -33,8 +42,11 @@ export const loginUser = catchAsyncError(async (req, res, next) => {
     const { email, password } = req.body;
 
 
-    if (!email || !password) {
-        return next(new Errorhandler("please enter email and password", 400));
+    if (!email ) {
+        return next(new Errorhandler("please enter email ", 400));
+    }
+    if (!password) {
+        return next(new Errorhandler("please enter  password", 400));
     }
 
     // find user in the database

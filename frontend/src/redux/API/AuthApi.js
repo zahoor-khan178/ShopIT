@@ -1,33 +1,53 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+
+import { createApi } from '@reduxjs/toolkit/query/react';
 import { userApi } from './userApi';
+import { baseQueryWithAuth } from './baseQueryWithAuth';
 
 
 export const authApi = createApi({
   reducerPath: "authApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "/api/v1",
-    credentials: "include",
-  }),
+  baseQuery: baseQueryWithAuth,
   endpoints: (builder) => ({
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
     register: builder.mutation({
       query: (body) => ({
         url: "/register",
         method: "POST",
         body,
       }),
-
-          async onQueryStarted(args, { dispatch, queryFulfilled }) {
-            try {
-
-              await queryFulfilled;
-              await dispatch(userApi.endpoints.getMe.initiate());
-             
-    
-            } catch (error) {
-              console.log(error);
-            }
-          },
 
     }),
 

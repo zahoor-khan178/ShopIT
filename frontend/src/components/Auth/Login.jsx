@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useLoginMutation } from '../../redux/API/AuthApi';
-import { useGetMeQuery } from '../../redux/API/userApi';
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Loader from "../layout/Loader";
+import { useLoginMutation } from '../../redux/API/AuthApi';
+import { useGetMeQuery } from '../../redux/API/userApi';
 
 const Login = () => {
 
@@ -14,22 +14,17 @@ const Login = () => {
 
   const { isAuthenticated } = useSelector((state) => state.user);
 
-  const [Login, { isLoading, error }] = useLoginMutation();
+  const [Login, { isLoading }] = useLoginMutation();
   const { refetch } = useGetMeQuery();
 
   useEffect(() => {
 
     if (isAuthenticated) {
-      navigate("/");
+      navigate("/", { replace: true });
     }
 
-    if (error) {
 
-       toast.error(error?.data?.message)
-      
-    }
-
-  }, [error, isAuthenticated])
+  }, [ isAuthenticated,navigate])
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -37,7 +32,7 @@ const Login = () => {
     try {
 
       if (isLoading) return <Loader />;
-      const res = await Login({ email, password }).unwrap();
+       await Login({ email, password }).unwrap();
       await refetch();
       navigate("/");
       toast.success("Loged in successfully");

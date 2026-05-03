@@ -8,6 +8,8 @@ import {Toaster} from 'react-hot-toast'
 import ProductDetails from './components/product/ProductDetails';
 import Login from './components/Auth/Login'
 import Register from './components/Auth/Register';
+import Profile from './components/user/Profile';
+import UpdateProfile from './components/user/UpdateProfile';
 
 
 
@@ -23,6 +25,8 @@ function App() {
           <Route path="/product/:id" element={<ProductDetails/>}/>
           <Route path="/Login" element={<Login/>}/>
           <Route path="/register" element={<Register/>}/>
+          <Route path="/me/profile" element={<Profile/>}/>
+          <Route path="/me/Update_Profile" element={<UpdateProfile/>}/>
         </Routes>
         </div>
       <Footer />

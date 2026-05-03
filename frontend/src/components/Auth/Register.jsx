@@ -1,6 +1,6 @@
 import { useRegisterMutation } from "../../redux/API/AuthApi";
 import toast from "react-hot-toast";
-import { useEffect, useState } from "react";
+import {useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 
@@ -13,18 +13,7 @@ const Register = () => {
     const [password, setPassword] = useState('');
     const navigate=useNavigate();
 
-    const [register, { isLoading, error, data }] = useRegisterMutation();
-
-    useEffect(() => {
-
-        if (error) {
-
-            toast.error(error?.data?.message);
-            
-        }
-
-    }, [error]);
-
+    const [register, { isLoading }] = useRegisterMutation();
 
 
   const submitHandler = async (e) => {

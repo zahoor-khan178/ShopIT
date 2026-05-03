@@ -4,7 +4,7 @@
 export default (user, statusCode, res) => {
     // 1. Create JWT token
     const token = user.getJwtToken();
-    console.log("getJwtToken:",token)
+    console.log("getJwtToken:", token)
 
     // 2. Options for cookie
     const options = {
@@ -13,6 +13,8 @@ export default (user, statusCode, res) => {
         ),
         httpOnly: true, // Prevents client-side JS from reading the cookie
         path: '/',
+        sameSite: "lax",   // or "none" if using different domains
+        secure: false
     };
 
     // 3. Send response with cookie

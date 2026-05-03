@@ -16,13 +16,13 @@ export const getproducts = catchAsyncError(async (req, res, next) => {
 
    const apifilter = new apiFilter(Product, req.query).search().filters();
 
-   // ✅ 1. Get total filtered count (before pagination)
+   //  1. Get total filtered count (before pagination)
    const filteredProductsCount = await apifilter.query.clone().countDocuments();
 
-   // ✅ 2. Apply pagination
+   //  2. Apply pagination
    apifilter.pagination(resperpage);
 
-   // ✅ 3. Get paginated products
+   //  3. Get paginated products
    const products = await apifilter.query.clone();
 
    if (!products) {

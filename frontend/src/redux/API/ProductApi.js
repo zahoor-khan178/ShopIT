@@ -1,11 +1,9 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQueryWithAuth } from './baseQueryWithAuth';
 
 export const productApi = createApi({
   reducerPath: "productApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "/api/v1",
-    credentials: 'include'
-  }),
+  baseQuery: baseQueryWithAuth,
   endpoints: (builder) => ({
 
     getProducts: builder.query({
