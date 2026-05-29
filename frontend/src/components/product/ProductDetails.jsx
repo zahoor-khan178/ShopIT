@@ -1,45 +1,56 @@
-import { useParams } from 'react-router-dom';
-import { useGetProductDetailsQuery } from '../../redux/API/ProductApi.js';
-import Loader from '../layout/Loader.jsx';
-import toast from 'react-hot-toast';
+import { useParams } from "react-router-dom";
+import { useGetProductDetailsQuery } from "../../redux/API/ProductApi.js";
+import Loader from "../layout/Loader.jsx";
+import toast from "react-hot-toast";
 import { FaStar } from "react-icons/fa";
-import { useEffect, useState } from 'react';
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
 
 const ProductDetails = () => {
   const [activeImg, setActiveImg] = useState("");
-  const params = useParams();
 
-  const { data, isLoading, error, isError } = useGetProductDetailsQuery(params?.id);
+  const { id } = useParams();
+  const { isAuthenticated } = useSelector((state) => state.user);
+
+  const { data, isLoading, error, isError } =
+    useGetProductDetailsQuery(id);
 
   const product = data?.product;
   const rating = product?.ratings || 0;
 
-  // 1. MOVE THIS HOOK TO THE TOP (Before the IF statements)
+
   useEffect(() => {
     if (product?.images?.length > 0) {
-      setActiveImg(product?.images[0]?.url);
+      setActiveImg(product.images[0].url);
     } else {
       setActiveImg("/images/default_product.png");
     }
   }, [product]);
 
 
-  useEffect(() => {
+const errorMessage =
+  error?.data?.message ||
+  error?.error ||
+  "Failed to load product";
 
-   if (isError) {
-    toast.error(error?.data?.message);
-    
+const errorStatus = error?.status;
+
+useEffect(() => {
+  if (isError && errorStatus !== 401) {
+    toast.error(errorMessage, { id: "product-error" });
   }
-  }, [isError]);
+}, [isError, errorMessage, errorStatus]);
 
- 
-  if (isLoading) return <Loader />;
-  
-  
+
+  if (!isAuthenticated) return null;
+
+
+  if (isLoading || !product) return <Loader />;
 
   return (
-
     <div className="row d-flex justify-content-around">
+
+
       <div className="col-12 col-lg-5 img-fluid" id="product_image">
         <div className="p-3">
           <img
@@ -50,29 +61,30 @@ const ProductDetails = () => {
             height="390"
           />
         </div>
+
         <div className="row justify-content-start mt-5">
-          {product?.images?.map((img, index) => (
+          {product.images.map((img, index) => (
             <div className="col-auto ms-4 mt-2" key={index}>
-              <a role="button" className="d-flex gap-2">
-              
+              <div className="d-flex gap-2">
                 <img
-                  className={`border rounded p-3 cursor-pointer ${img?.url===activeImg?"border-warning":""}`}
+                  className={`border rounded p-3 cursor-pointer ${img.url === activeImg ? "border-warning" : ""
+                    }`}
                   height="100"
                   width="100"
-                  src={img?.url}
-                  alt={img?.url}
-                  onClick={() => setActiveImg(img?.url)}
-                
+                  src={img.url}
+                  alt={img.url}
+                  onClick={() => setActiveImg(img.url)}
                 />
-              </a>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
+
       <div className="col-12 col-lg-5 mt-5">
-        <h3>{product?.name}</h3>
-        <p id="product_id">{product?._id}</p>
+        <h3>{product.name}</h3>
+        <p id="product_id">{product._id}</p>
 
         <hr />
 
@@ -85,26 +97,30 @@ const ProductDetails = () => {
               />
             ))}
           </div>
-          <span id="no-of-reviews" className="pt-1 ps-2"> {product?.numOfReviews} Reviews </span>
+          <span className="pt-1 ps-2">
+            {product.numOfReviews} Reviews
+          </span>
         </div>
+
         <hr />
 
-        <p id="product_price">${product?.price}</p>
+        <p id="product_price">${product.price}</p>
+
         <div className="stockCounter d-inline">
           <span className="btn btn-danger minus">-</span>
           <input
             type="number"
             className="form-control count d-inline"
             value="1"
-            readonly
+            readOnly
           />
           <span className="btn btn-primary plus">+</span>
         </div>
+
         <button
           type="button"
           id="cart_btn"
           className="btn btn-primary d-inline ms-4"
-          disabled=""
         >
           Add to Cart
         </button>
@@ -112,26 +128,35 @@ const ProductDetails = () => {
         <hr />
 
         <p>
-          Status: <span id="stock_status" className={product?.stock > 0 ? "greenColor" : "redColor"}>{product?.stock > 0 ? "in stock" : "out of stock"}</span>
+          Status:{" "}
+          <span
+            className={
+              product.stock > 0 ? "greenColor" : "redColor"
+            }
+          >
+            {product.stock > 0 ? "In Stock" : "Out of Stock"}
+          </span>
         </p>
 
         <hr />
 
         <h4 className="mt-2">Description:</h4>
-        <p>
-          {product?.description}
-        </p>
-        <hr />
-        <p id="product_seller mb-3">Sold by: <strong>{product?.seller}</strong></p>
+        <p>{product.description}</p>
 
-        <div className="alert alert-danger my-5" type="alert">
-          Login to post your review.
-        </div>
+        <hr />
+
+        <p className="mb-3">
+          Sold by: <strong>{product.seller}</strong>
+        </p>
+
+        {!isAuthenticated && (
+          <div className="alert alert-danger my-5">
+            Login to post your review.
+          </div>
+        )}
       </div>
     </div>
-
-  )
+  );
 };
 
-
-export default ProductDetails
+export default ProductDetails;

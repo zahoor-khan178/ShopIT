@@ -5,10 +5,14 @@ import Loader from "./Loader";
 import toast from "react-hot-toast";
 import { useEffect } from 'react';
 import CustomPagination from './CustomPagination';
-import { useSearchParams } from "react-router-dom";
+import {  useSearchParams } from "react-router-dom";
 import Filter from './Filter';
 
 const Home = () => {
+
+  
+
+  
 
   const [searchParams] = useSearchParams();
   const page = Number(searchParams.get("page")) || 1;
@@ -17,7 +21,7 @@ const Home = () => {
   const max = searchParams.get("max");
   const category = searchParams.get("category");
   const ratings = searchParams.get("ratings");
-  
+
   const params = { page, keyword };
 
   if (min) params.min = min;
@@ -27,15 +31,24 @@ const Home = () => {
 
   const { data, isLoading, error, isError } = useGetProductsQuery(params);
 
-  useEffect(() => {
-    if (isError) {
 
-       toast.error(error?.data?.message);
-      
-    }
-  }, [isError, error]);
+useEffect(() => {
+  if (isError && error?.status !== 401) {
+    toast.error(error?.data?.message);
+  }
+}, [isError, error]);
+
+
+if (error?.status === 401) {
+  return null;
+}
+
+
+  
 
   if (isLoading) return <Loader />;
+
+ 
 
   const columnSize = keyword ? 4 : 3;
 

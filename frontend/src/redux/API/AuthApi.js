@@ -11,37 +11,6 @@ export const authApi = createApi({
   endpoints: (builder) => ({
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
     register: builder.mutation({
       query: (body) => ({
         url: "/register",

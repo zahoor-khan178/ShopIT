@@ -2,6 +2,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { setisAuthenticated, setUser } from '../features/userSlice';
 import { baseQueryWithAuth } from "./baseQueryWithAuth";
+// import { uploadAvatar } from '../../../../backend/controllers/authcontroller';
 
 
 export const userApi = createApi({
@@ -45,6 +46,62 @@ export const userApi = createApi({
       },
       invalidatesTags: ["User"]
     }),
+
+
+    uploadAvatar: builder.mutation({
+
+      query(body) {
+
+        return {
+          url: "/me/upload_avatar",
+          method: "PUT",
+          body,
+        }
+      },
+      invalidatesTags: ["User"]
+    }),
+
+
+    updatePassword: builder.mutation({
+
+      query(body) {  
+
+        return {
+          url: "/password/update",
+          method: "PUT",
+          body,
+        }
+      },
+      invalidatesTags: ["User"]
+    }),
+
+
+    forgotPassword: builder.mutation({
+
+      query(body) {  
+
+        return {
+          url: "/password/forgot",
+          method: "POST",
+          body,
+        }
+      },
+      invalidatesTags: ["User"]
+    }),
+
+
+    resetPassword: builder.mutation({
+
+      query({token,body}) {  
+
+        return {
+          url: `/password/reset/${token}`,
+          method: "PUT",
+          body,
+        }
+      },
+      invalidatesTags: ["User"]
+    }),
   }),
 
 
@@ -53,4 +110,12 @@ export const userApi = createApi({
 });
 
 
-export const { useGetMeQuery, useUpdateProfileMutation } = userApi;
+export const { 
+  useGetMeQuery, 
+  useUpdateProfileMutation, 
+  useUploadAvatarMutation, 
+  useUpdatePasswordMutation, 
+  useForgotPasswordMutation,
+  useResetPasswordMutation
+
+} = userApi;

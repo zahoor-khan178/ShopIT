@@ -10,6 +10,10 @@ import Login from './components/Auth/Login'
 import Register from './components/Auth/Register';
 import Profile from './components/user/Profile';
 import UpdateProfile from './components/user/UpdateProfile';
+import UploadAvatar from './components/user/UploadAvatar';
+import UpdatePassword from './components/user/UpdatePassword';
+import ForgotPassword from './components/user/ForgotPassword';
+import ResetPassword from './components/Auth/ResetPassword';
 
 
 
@@ -23,10 +27,14 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />}/>
           <Route path="/product/:id" element={<ProductDetails/>}/>
-          <Route path="/Login" element={<Login/>}/>
+          <Route path="/login" element={<Login/>}/>
           <Route path="/register" element={<Register/>}/>
           <Route path="/me/profile" element={<Profile/>}/>
           <Route path="/me/Update_Profile" element={<UpdateProfile/>}/>
+          <Route path="/me/upload_avatar" element={<UploadAvatar/>}/>
+          <Route path="/me/update_password" element={<UpdatePassword/>}/>
+          <Route path="/password/forgot" element={<ForgotPassword/>}/>
+          <Route path="/password/reset/:token" element={<ResetPassword/>}/>
         </Routes>
         </div>
       <Footer />

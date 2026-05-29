@@ -6,6 +6,7 @@ import sendtoken from "../utils/sendtoken.js";
 import sendEmail from "../utils/sendEmail.js";
 import { emailTemplate } from "../utils/emailTemplate.js";
 import crypto from 'crypto';
+import { delete_file, upload_file } from "../utils/cloudinary.js";
 // register user => /api/v1/register
 
 export const registerUser = catchAsyncError(async (req, res, next) => {
@@ -90,6 +91,32 @@ export const logoutUser = catchAsyncError(async (req, res, next) => {
 });
 
 
+// upload user avatar     path=/api/v1/me/upload_avatar
+export const uploadAvatar = catchAsyncError(async (req, res, next) => {
+
+const avatarResponse= await upload_file(req.body.avatar, "ShopIT/avatar");
+
+// remove previous avatar
+
+if(req?.user?.avatar?.url)
+{
+    await delete_file(req?.user?.avatar?.public_id);
+}
+const user= await User.findByIdAndUpdate(req?.user?._id,{
+
+    avatar:avatarResponse
+})
+
+    res.status(200).json({
+
+        user
+    });
+
+});
+
+
+
+
 
 
 
@@ -117,7 +144,7 @@ export const forgotPassword = catchAsyncError(async (req, res, next) => {
 
     // reset password url
 
-    const reseturl = `${process.env.FRONTEND_URL}/api/v1/password/reset/${resetToken}`
+    const reseturl = `${process.env.FRONTEND_URL}/password/reset/${resetToken}`
     const message = emailTemplate(existinguser?.name, reseturl, resetToken)
 
     try {
@@ -181,7 +208,10 @@ export const resetPassword = catchAsyncError(async (req, res, next) => {
     user.resetPasswordExpired = undefined;
 
     await user.save();
-    sendtoken(user, 200, res);
+    res.status(200).json({
+    success: true,
+    message: "Password reset successful",
+});
 
 });
 

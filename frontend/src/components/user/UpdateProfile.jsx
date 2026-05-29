@@ -1,25 +1,20 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import UserLayout from "../layout/UserLayout";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useUpdateProfileMutation } from "../../redux/API/userApi";
-import UserLayout from "../layout/UserLayout";
-
-
 
 const UpdateProfile = () => {
-
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
   const navigate = useNavigate();
 
-  const [updateProfile, { isLoading, error, isSuccess }] =
+  const { user, isAuthenticated } = useSelector((state) => state.user);
+
+  const [updateProfile, { isLoading, isSuccess }] =
     useUpdateProfileMutation();
-
-  const user = useSelector((state) => state.user?.user);
-
-
 
   
   useEffect(() => {
@@ -32,34 +27,27 @@ const UpdateProfile = () => {
   
   useEffect(() => {
 
-    if (error) {
-        console.log("error 1:",error);
-      toast.error(
-        error?.data?.message ||
-        error?.error ||
-        "Something went wrong"
-      );
-    }
-
-
-
+    
     if (isSuccess) {
       toast.success("Profile updated successfully");
       navigate("/me/profile", { replace: true });
     }
-
-  }, [error, isSuccess, navigate]);
+  }, [isSuccess, navigate]);
 
   
+  if (!isAuthenticated) return null;
+
   const submitHandler = async (e) => {
     e.preventDefault();
 
     try {
       await updateProfile({ name, email }).unwrap();
     } catch (err) {
-
-        return toast.error(err?.data?.message || "fail to update");
-      
+      toast.error(
+        err?.data?.message ||
+        err?.error ||
+        "Failed to update profile"
+      );
     }
   };
 

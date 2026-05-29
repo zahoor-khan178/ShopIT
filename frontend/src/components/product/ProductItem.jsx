@@ -2,6 +2,7 @@ import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const ProductItem = ({ product, columnSize }) => {
+    
     const rating = product?.ratings || 0;
 
     return (

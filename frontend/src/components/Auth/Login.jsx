@@ -1,58 +1,47 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import Loader from "../layout/Loader";
+import { useNavigate, Link } from "react-router-dom"; 
+// import Loader from "../layout/Loader";
 import { useLoginMutation } from '../../redux/API/AuthApi';
 import { useGetMeQuery } from '../../redux/API/userApi';
 
 const Login = () => {
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
+  const { refetch } = useGetMeQuery();
+  const [login, { isLoading }] = useLoginMutation();
   const { isAuthenticated } = useSelector((state) => state.user);
 
-  const [Login, { isLoading }] = useLoginMutation();
-  const { refetch } = useGetMeQuery();
-
   useEffect(() => {
-
     if (isAuthenticated) {
       navigate("/", { replace: true });
     }
+  }, [isAuthenticated, navigate]);
 
-
-  }, [ isAuthenticated,navigate])
+ 
+  // if (isLoading) return <Loader />;
+  if (isAuthenticated) return null;
 
   const submitHandler = async (e) => {
     e.preventDefault();
-
+    
     try {
-
-      if (isLoading) return <Loader />;
-       await Login({ email, password }).unwrap();
+      await login({ email, password }).unwrap();
       await refetch();
       navigate("/");
-      toast.success("Loged in successfully");
-
+      toast.success("Logged in successfully");
     } catch (err) {
-
-      return toast.error(err?.data?.message || "Login failed");
-      
+      toast.error(err?.data?.message || "Login failed");
     }
   };
 
-
   return (
-
     <div className="row wrapper">
       <div className="col-10 col-lg-5">
-        <form
-          className="shadow rounded bg-body"
-          onSubmit={submitHandler}
-        >
+        <form className="shadow rounded bg-body" onSubmit={submitHandler}>
           <h2 className="mb-4">Login</h2>
           <div className="mb-3">
             <label htmlFor="email_field" className="form-label">Email</label>
@@ -63,6 +52,7 @@ const Login = () => {
               name="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -75,23 +65,24 @@ const Login = () => {
               name="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 
-          <a href="/password/forgot" className="float-end mb-4">Forgot Password?</a>
+         
+          <Link to="/password/forgot" className="float-end mb-4">Forgot Password?</Link>
 
           <button id="login_button" type="submit" className="btn w-100 py-2" disabled={isLoading}>
-            {isLoading ? "Authenticating..." : "LOGIN"}
+            LOGIN
           </button>
 
           <div className="my-3">
-            <a href="/register" className="float-end">New User?</a>
+            <Link to="/register" className="float-end">New User?</Link>
           </div>
         </form>
       </div>
     </div>
   )
 };
-
 
 export default Login;
