@@ -37,9 +37,9 @@ const Header = () => {
         <nav className="navbar row">
             <div className="col-12 col-md-3 ps-5">
                 <div className="navbar-brand">
-                    <a href="/">
+                    <Link to="/">
                         <img src="/images/shopit_logo.png" alt="ShopIT Logo" />
-                    </a>
+                    </Link>
                 </div>
             </div>
             <div className="col-12 col-md-6 mt-2 mt-md-0">
@@ -48,10 +48,10 @@ const Header = () => {
 
             <div className="  col-12 col-md-3 mt-2 mt-md-0 d-flex align-items-center justify-content-start">
 
-                <a href="/cart" className="ms-2 d-inline-flex align-items-center" style={{ textDecoration: "none" }}>
+                <Link to="/cart" className="ms-2 d-inline-flex align-items-center" style={{ textDecoration: "none" }}>
                     <span id="cart" className="ms-3"> Cart </span>
                     <span className="ms-2" id="cart_count">{cartItems?.length}</span>
-                </a>
+                </Link>
 
 
                 {user ? <div className="ms-2 dropdown">

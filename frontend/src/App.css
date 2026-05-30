@@ -26,6 +26,9 @@ body {
   border-radius: 5px;
 }
 
+
+/* header css */
+
 nav {
   background-color: #232f3e;
   padding: 1rem 1rem;
@@ -52,6 +55,7 @@ nav {
   width: 90%;
   margin-right: 35%;
 }
+
 
 #search_field {
   height: 2.4rem;
