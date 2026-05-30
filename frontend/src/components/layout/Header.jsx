@@ -29,6 +29,8 @@ const Header = () => {
     
 
     const { user } = useSelector((state) => state.user);
+    const { cartItems } = useSelector((state) => state.cart);
+    
 
     return (
 
@@ -48,7 +50,7 @@ const Header = () => {
 
                 <a href="/cart" className="ms-2 d-inline-flex align-items-center" style={{ textDecoration: "none" }}>
                     <span id="cart" className="ms-3"> Cart </span>
-                    <span className="ms-2" id="cart_count">0</span>
+                    <span className="ms-2" id="cart_count">{cartItems?.length}</span>
                 </a>
 
 

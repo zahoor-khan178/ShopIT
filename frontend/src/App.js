@@ -14,6 +14,7 @@ import UploadAvatar from './components/user/UploadAvatar';
 import UpdatePassword from './components/user/UpdatePassword';
 import ForgotPassword from './components/user/ForgotPassword';
 import ResetPassword from './components/Auth/ResetPassword';
+import Cart from './components/cart/Cart';
 
 
 
@@ -35,6 +36,7 @@ function App() {
           <Route path="/me/update_password" element={<UpdatePassword/>}/>
           <Route path="/password/forgot" element={<ForgotPassword/>}/>
           <Route path="/password/reset/:token" element={<ResetPassword/>}/>
+          <Route path="/cart" element={<Cart/>}/>
         </Routes>
         </div>
       <Footer />
