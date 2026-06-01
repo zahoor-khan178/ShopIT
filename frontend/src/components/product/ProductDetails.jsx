@@ -3,7 +3,7 @@ import { useGetProductDetailsQuery } from "../../redux/API/ProductApi.js";
 import Loader from "../layout/Loader.jsx";
 import toast from "react-hot-toast";
 import { FaStar } from "react-icons/fa";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 import { setCartItem } from "../../redux/features/cartSlice.js";
 
@@ -48,7 +48,7 @@ const ProductDetails = () => {
 
 
   const { id } = useParams();
-  const { isAuthenticated } = useSelector((state) => state.user);
+ 
 
   const { data, isLoading, error, isError } =
     useGetProductDetailsQuery(id);
@@ -80,8 +80,7 @@ useEffect(() => {
 }, [isError, errorMessage, errorStatus]);
 
 
-  if (!isAuthenticated) return null;
-
+  
 
   if (isLoading || !product) return <Loader />;
 
@@ -189,11 +188,7 @@ useEffect(() => {
           Sold by: <strong>{product.seller}</strong>
         </p>
 
-        {!isAuthenticated && (
-          <div className="alert alert-danger my-5">
-            Login to post your review.
-          </div>
-        )}
+       
       </div>
     </div>
   );

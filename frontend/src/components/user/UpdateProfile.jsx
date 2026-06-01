@@ -11,12 +11,11 @@ const UpdateProfile = () => {
 
   const navigate = useNavigate();
 
-  const { user, isAuthenticated } = useSelector((state) => state.user);
+  const { user } = useSelector((state) => state.user);
 
   const [updateProfile, { isLoading, isSuccess }] =
     useUpdateProfileMutation();
 
-  
   useEffect(() => {
     if (user) {
       setName(user.name || "");
@@ -24,18 +23,12 @@ const UpdateProfile = () => {
     }
   }, [user]);
 
-  
   useEffect(() => {
-
-    
     if (isSuccess) {
       toast.success("Profile updated successfully");
       navigate("/me/profile", { replace: true });
     }
   }, [isSuccess, navigate]);
-
-  
-  if (!isAuthenticated) return null;
 
   const submitHandler = async (e) => {
     e.preventDefault();
@@ -71,6 +64,7 @@ const UpdateProfile = () => {
                 className="form-control"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                required
               />
             </div>
 
@@ -84,6 +78,7 @@ const UpdateProfile = () => {
                 className="form-control"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
               />
             </div>
 

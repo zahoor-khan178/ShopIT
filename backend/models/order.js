@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema({
 
-    shipingInfo: {
+    shippingInfo: {
 
         address: {
             type: String,
@@ -13,7 +13,7 @@ const orderSchema = new mongoose.Schema({
             type: String,
             required: true,
         },
-        phoneNO: {
+        phoneNo: {
             type: String,
             required: true,
         },

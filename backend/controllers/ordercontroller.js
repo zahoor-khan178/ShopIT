@@ -8,12 +8,12 @@ import Product from "../models/product.js";
 
 export const newOrder=catchAsyncError(async(req,res,next)=>{
 
-    const {shipingInfo,orderItems,paymentMethod,paymentInfo,
+    const {shippingInfo,orderItems,paymentMethod,paymentInfo,
         itemsPrice,shippingAmount,taxAmount,totalAmount}=req.body;
 
         const order= await Order.create({
 
-            shipingInfo,orderItems,paymentMethod,paymentInfo,
+            shippingInfo,orderItems,paymentMethod,paymentInfo,
             itemsPrice,shippingAmount,taxAmount,totalAmount,
             user:req.user._id
 

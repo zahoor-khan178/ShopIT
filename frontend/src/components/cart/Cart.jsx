@@ -1,11 +1,13 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import MetaData from "../layout/MetaData";
 import { useDispatch, useSelector } from "react-redux";
 import { setCartItem, removeCartItem } from "../../redux/features/cartSlice.js";
 import toast from "react-hot-toast";
 
 const Cart = () => {
+
+    const navigate = useNavigate();
 
     const { cartItems } = useSelector((state) => state.cart);
 
@@ -48,6 +50,12 @@ const Cart = () => {
 
         dispatch(removeCartItem(id));
     };
+
+
+    const checkoutHandler = () => {
+
+        navigate("/shipping");
+    }
 
     return (
         <>
@@ -123,7 +131,8 @@ const Cart = () => {
                                     </span>
                                 </p>
                                 <hr />
-                                <button id="checkout_btn" className="btn btn-primary w-100">
+                                <button id="checkout_btn" className="btn btn-primary w-100"
+                                    onClick={checkoutHandler}>
                                     Check out
                                 </button>
                             </div>

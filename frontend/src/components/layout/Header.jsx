@@ -48,6 +48,7 @@ const Header = () => {
 
             <div className="  col-12 col-md-3 mt-2 mt-md-0 d-flex align-items-center justify-content-start">
 
+
                 <Link to="/cart" className="ms-2 d-inline-flex align-items-center" style={{ textDecoration: "none" }}>
                     <span id="cart" className="ms-3"> Cart </span>
                     <span className="ms-2" id="cart_count">{cartItems?.length}</span>

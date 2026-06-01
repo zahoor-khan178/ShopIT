@@ -36,7 +36,7 @@ const Filter = () => {
 
         searchParams.has("min") && setMin(searchParams.get("min"));
         searchParams.has("max") && setMax(searchParams.get("max"));
-    }, []);
+    }, [searchParams]);
 
     // handle category and ratings filter
 

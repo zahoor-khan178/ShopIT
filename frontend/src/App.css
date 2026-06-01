@@ -361,26 +361,32 @@ footer {
 }
 
 .checkout-progress {
-  display: block;
-  clear: both;
-  margin: 20px auto;
-  width: auto;
-  font-family: sans-serif;
-  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  width: 100%;
+}
+
+.checkout-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
 }
 
 .step {
   margin: 0;
   border: 0;
-  letter-spacing: 1px;
+  letter-spacing: 0;
   line-height: 30px;
-  padding: 5px 10px 5px 15px;
+  padding: 5px 8px;
   color: grey;
-  text-decoration: none;
   cursor: default;
   font-weight: bold;
   float: left;
   height: auto;
+  white-space: nowrap;
 }
 
 .incomplete {
@@ -389,7 +395,7 @@ footer {
 
 .active-step {
   background: #fa9c23;
-  color: #fff;
+  color: white;
 }
 
 .triangle-active {

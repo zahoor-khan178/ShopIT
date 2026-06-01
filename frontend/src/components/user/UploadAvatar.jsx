@@ -7,7 +7,7 @@ import { useUploadAvatarMutation } from "../../redux/API/userApi";
 
 const UploadAvatar = () => {
 
-    const { user, isAuthenticated } = useSelector((state) => state.user);
+    const { user } = useSelector((state) => state.user);
     const [avatar, setAvatar] = useState("");
     const [avatarpreview, setavatarPreview] = useState(
 
@@ -28,7 +28,7 @@ const UploadAvatar = () => {
         }
     }, [isSuccess, error, navigate]);
 
-    if (!isAuthenticated) return null;
+   
 
     const submitHandler = async (e) => {
         e.preventDefault();
