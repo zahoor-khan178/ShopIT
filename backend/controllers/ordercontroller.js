@@ -6,67 +6,78 @@ import Product from "../models/product.js";
 
 // create new order => /api/v1/order/new
 
-export const newOrder=catchAsyncError(async(req,res,next)=>{
+export const newOrder = catchAsyncError(async (req, res, next) => {
 
-    const {shippingInfo,orderItems,paymentMethod,paymentInfo,
-        itemsPrice,shippingAmount,taxAmount,totalAmount}=req.body;
 
-        const order= await Order.create({
+    if (!req.body) {
+        return next(new Errorhandler("Request body is missing", 400));
+    }
 
-            shippingInfo,orderItems,paymentMethod,paymentInfo,
-            itemsPrice,shippingAmount,taxAmount,totalAmount,
-            user:req.user._id
+    const { shippingInfo, orderItems, paymentMethod, paymentInfo,
+        itemsPrice, shippingAmount, taxAmount, totalAmount } = req.body;
 
-        });
 
-        res.status(200).json({
-            order,
-        })
+
+
+    const order = await Order.create({
+
+        shippingInfo, orderItems, paymentMethod, paymentInfo,
+        itemsPrice, shippingAmount, taxAmount, totalAmount,
+        user: req.user._id
+
+    });
+
+    res.status(200).json({
+        order,
+    })
 
 });
 
 
 // get order details => /api/v1/order/:id
 
-export const getOrderDetails=catchAsyncError(async(req,res,next)=>{
+export const getOrderDetails = catchAsyncError(async (req, res, next) => {
 
-    const order= await Order.findById(req.params.id).populate("user","name email");
-    if(!order)
-    {
-        return next(new Errorhandler("order not found with this ID ",404));
+    const order = await Order.findById(req.params.id).populate("user", "name email");
+    if (!order) {
+        return next(new Errorhandler("order not found with this ID ", 404));
     }
 
-     res.status(200).json({
-            order,
-        })
+    res.status(200).json({
+        order,
+    })
 
 });
 
 
 // get current user orders  => /api/v1/me/order
 
-export const myOrders=catchAsyncError(async(req,res,next)=>{
+export const myOrders = catchAsyncError(async (req, res, next) => {
 
-    const orders= await Order.find({user:req.user._id});
-    
 
-     res.status(200).json({
-            orders,
-        })
+
+    const orders = await Order.find({ user: req.user._id });
+
+
+
+
+    res.status(200).json({
+        orders,
+    })
 
 });
 
 
 // get get all orders  => /api/v1/admin/order
 
-export const allOrders=catchAsyncError(async(req,res,next)=>{
+export const allOrders = catchAsyncError(async (req, res, next) => {
 
-    const orders= await Order.find({user:req.user._id});
-    
+   const orders = await Order.find();
 
-     res.status(200).json({
-            orders,
-        })
+
+    res.status(200).json({
+        orders,
+    })
 
 });
 
@@ -75,40 +86,49 @@ export const allOrders=catchAsyncError(async(req,res,next)=>{
 
 // update orders  => /api/v1/admin/update/:id
 
-export const updateOrder=catchAsyncError(async(req,res,next)=>{
+export const updateOrder = catchAsyncError(async (req, res, next) => {
 
-      const order= await Order.findById(req.params.id);
-    if(!order)
-    {
-        return next(new Errorhandler("order not found with this ID ",404));
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+        return next(new Errorhandler("order not found with this ID ", 404));
     }
-    if(!order?.orderStatus==="Delivered")
-    {
-        return next(new Errorhandler("this order has already been delivered ",400));
+    if (order.orderStatus === "Delivered") {
+        return next(
+            new Errorhandler(
+                "This order has already been delivered",
+                400
+            )
+        );
     }
 
-    order.orderItems.forEach(async(item)=>{
+for (const item of order.orderItems) {
 
-        const product= await Product.findById(item?.product?.toString())
+    const product = await Product.findById(
+        item.product.toString()
+    );
 
-        if(!product)
-        {
-            return next(new Errorhandler("product not found with this ID ",404));
-        }
+    if (!product) {
+        return next(
+            new Errorhandler("Product not found", 404)
+        );
+    }
 
-        product.stock=product.stock - item.quantity;
-        await product.save({validateBeforeSave:false});
+    product.stock -= item.quantity;
+
+    await product.save({
+        validateBeforeSave: false
     });
+};
 
-    order.orderStatus=req.body.status;
-    order.deliveredAt=Date.now();
+    order.orderStatus = req.body.status;
+    order.deliveredAt = Date.now();
 
-      await order.save();
+    await order.save();
 
-    
-     res.status(200).json({
-            success:true,
-        })
+
+    res.status(200).json({
+        success: true,
+    })
 
 });
 
@@ -117,19 +137,18 @@ export const updateOrder=catchAsyncError(async(req,res,next)=>{
 
 // delete order  => /api/v1/admin/delete/:id
 
-export const deleteOrder=catchAsyncError(async(req,res,next)=>{
+export const deleteOrder = catchAsyncError(async (req, res, next) => {
 
-    const order= await Order.findById(req.params.id);
-    if(!order)
-    {
-        return next(new Errorhandler("order not found with this ID ",404));
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+        return next(new Errorhandler("order not found with this ID ", 404));
     }
 
 
     await order.deleteOne();
 
-     res.status(200).json({
-           success:true
-        })
+    res.status(200).json({
+        success: true
+    })
 
 });

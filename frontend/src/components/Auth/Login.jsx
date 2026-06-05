@@ -34,6 +34,7 @@ const Login = () => {
       navigate("/");
       toast.success("Logged in successfully");
     } catch (err) {
+      console.log("LOGIN ERROR:", err);
       toast.error(err?.data?.message || "Login failed");
     }
   };
