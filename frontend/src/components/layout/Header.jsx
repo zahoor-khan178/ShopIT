@@ -74,7 +74,7 @@ const Header = () => {
                     </button>
                     <div className="dropdown-menu" aria-labelledby="dropDownMenuButton">
                         <Link className="dropdown-item" to="/admin/dashboard"> Dashboard </Link>
-                        <Link className="dropdown-item" to="/me/orders"> Orders </Link>
+                        <Link className="dropdown-item" to="/me/order"> Orders </Link>
                         <Link className="dropdown-item" to="/me/profile"> Profile </Link>
                         <Link className="dropdown-item text-danger" to="/" onClick={logoutHandler}> Logout </Link>
                     </div>

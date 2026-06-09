@@ -19,6 +19,9 @@ import Shipping from './components/cart/Shipping';
 import ConfirmOrder from './components/cart/ConfirmOrder';
 import ProtectedRoute from './components/protectedroutes/ProtectRoute';
 import PaymentMethod from './components/cart/PaymentMethod';
+import MyOrders from './components/order/MyOrders';
+import OrderDetails from './components/order/OrderDetails';
+import Invoice from './components/invoice/Invoice';
 
 
 
@@ -44,6 +47,9 @@ function App() {
           <Route path="/shipping" element={<ProtectedRoute><Shipping/></ProtectedRoute>}/>
           <Route path="/confirm_order" element={<ProtectedRoute><ConfirmOrder/></ProtectedRoute>}/>
           <Route path="/payment_method" element={<ProtectedRoute><PaymentMethod/></ProtectedRoute>}/>
+          <Route path="/me/order" element={<ProtectedRoute><MyOrders/></ProtectedRoute>}/>
+          <Route path="/me/order/:id" element={<ProtectedRoute><OrderDetails/></ProtectedRoute>}/>
+          <Route path="/invoice/order/:id" element={<ProtectedRoute><Invoice/></ProtectedRoute>}/>
         </Routes>
         </div>
       <Footer />

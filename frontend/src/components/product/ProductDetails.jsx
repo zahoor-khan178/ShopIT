@@ -3,42 +3,44 @@ import { useGetProductDetailsQuery } from "../../redux/API/ProductApi.js";
 import Loader from "../layout/Loader.jsx";
 import toast from "react-hot-toast";
 import { FaStar } from "react-icons/fa";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { setCartItem } from "../../redux/features/cartSlice.js";
+import NewReview from "../review/NewReview.jsx";
+import ListReviews from "../review/ListReviews.jsx";
 
 const ProductDetails = () => {
 
   const [activeImg, setActiveImg] = useState("");
   const [quantity, setQuantity] = useState(1);
-  const dispatch=useDispatch();
+  const dispatch = useDispatch();
 
-  const increaseQty=()=>{
+  const increaseQty = () => {
 
-    const count=document.querySelector(".count");
-    if(count.valueAsNumber>=product?.stock) return;
-    const qty=count.valueAsNumber+1;
+    const count = document.querySelector(".count");
+    if (count.valueAsNumber >= product?.stock) return;
+    const qty = count.valueAsNumber + 1;
     setQuantity(qty);
 
   };
-  const decreaseQty=()=>{
-        
-        const count=document.querySelector(".count");
-    if(count.valueAsNumber<=1) return;
-    const qty=count.valueAsNumber-1;
+  const decreaseQty = () => {
+
+    const count = document.querySelector(".count");
+    if (count.valueAsNumber <= 1) return;
+    const qty = count.valueAsNumber - 1;
     setQuantity(qty);
 
   };
 
-  const setItemTocart=()=>{
+  const setItemTocart = () => {
 
-    const cartItem={
+    const cartItem = {
 
-      product:product?._id,
-      name:product?.name,
-      price:product?.price,
-      image:product?.images[0]?.url,
-      stock:product?.stock,
+      product: product?._id,
+      name: product?.name,
+      price: product?.price,
+      image: product?.images[0]?.url,
+      stock: product?.stock,
       quantity,
     }
 
@@ -48,10 +50,12 @@ const ProductDetails = () => {
 
 
   const { id } = useParams();
- 
+
 
   const { data, isLoading, error, isError } =
     useGetProductDetailsQuery(id);
+
+    const { isAuthenticated } = useSelector((state) => state.user);
 
   const product = data?.product;
   const rating = product?.ratings || 0;
@@ -66,21 +70,21 @@ const ProductDetails = () => {
   }, [product]);
 
 
-const errorMessage =
-  error?.data?.message ||
-  error?.error ||
-  "Failed to load product";
+  const errorMessage =
+    error?.data?.message ||
+    error?.error ||
+    "Failed to load product";
 
-const errorStatus = error?.status;
+  const errorStatus = error?.status;
 
-useEffect(() => {
-  if (isError && errorStatus !== 401) {
-    toast.error(errorMessage, { id: "product-error" });
-  }
-}, [isError, errorMessage, errorStatus]);
+  useEffect(() => {
+    if (isError && errorStatus !== 401) {
+      toast.error(errorMessage, { id: "product-error" },{duration: 5000,});
+    }
+  }, [isError, errorMessage, errorStatus]);
 
 
-  
+
 
   if (isLoading || !product) return <Loader />;
 
@@ -159,7 +163,7 @@ useEffect(() => {
           id="cart_btn"
           className="btn btn-primary d-inline ms-4"
           onClick={setItemTocart}
-          disabled={product.stock<=0}
+          disabled={product.stock <= 0}
         >
           Add to Cart
         </button>
@@ -188,7 +192,17 @@ useEffect(() => {
           Sold by: <strong>{product.seller}</strong>
         </p>
 
-       
+
+        {isAuthenticated ? <NewReview productId={product?._id}/> : <div class="alert alert-danger my-5" type="alert">
+          Login to post your review.
+        </div>}
+
+
+        {product?.reviews.length>0 && <ListReviews reviews={product?.reviews}/>}
+
+        
+
+
       </div>
     </div>
   );

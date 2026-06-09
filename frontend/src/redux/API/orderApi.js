@@ -4,6 +4,7 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQueryWithAuth } from './baseQueryWithAuth';
 
 
+
 export const orderApi = createApi({
   reducerPath: "orderApi",
   baseQuery: baseQueryWithAuth,
@@ -21,6 +22,18 @@ export const orderApi = createApi({
           body,
         }
       },
+      invalidatesTags: ["Orders"],
+    }),
+
+
+    MyOrders: builder.query({
+      query: (id) => `/me/order`,
+      providesTags: ["Orders"],
+    }),
+
+
+  orderDetails: builder.query({
+      query: (id) => `/order/${id}`,
     }),
 
 
@@ -39,4 +52,7 @@ export const orderApi = createApi({
   }),
 });
 
-export const { useCreateNewOrderMutation, useStripeCheckoutSessionMutation } = orderApi;
+export const { useCreateNewOrderMutation, 
+  useStripeCheckoutSessionMutation, 
+  useMyOrdersQuery, 
+  useOrderDetailsQuery } = orderApi;

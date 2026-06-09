@@ -72,11 +72,12 @@ const PaymentMethod = () => {
             );
         }
 
-        if (isSuccess) {
-            navigate("/");
-        }
+       if (isSuccess) {
 
-    }, [error, checkoutError, isSuccess, navigate]);
+        navigate("/me/order?order_success=true");
+
+    
+} }, [error, checkoutError, isSuccess, navigate, method]);
 
     const submitHandler = async (e) => {
 

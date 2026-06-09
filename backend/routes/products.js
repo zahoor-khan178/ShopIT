@@ -4,7 +4,8 @@
  const router=express.Router();
 
  import { getproducts, getproduct, updateproduct, newProduct, 
-    deleteproduct,createProductReview, getAllReviews, deleteReview } from '../Controllers/ProductController.js';
+    deleteproduct,createProductReview, getAllReviews, deleteReview, 
+    canUserReview} from '../Controllers/ProductController.js';
 
  router.route("/products").get(isAuthenticatedUser, getproducts);
  router.route("/products/:id").get(isAuthenticatedUser, getproduct);
@@ -14,5 +15,6 @@
  router.route("/reviews").put(isAuthenticatedUser ,createProductReview)
  .get(isAuthenticatedUser ,getAllReviews);
  router.route("/admin/reviews").delete(isAuthenticatedUser ,AuthorizeRoles("admin"),deleteReview);
+ router.route("/can_review").get(isAuthenticatedUser,canUserReview);
 
  export default router;

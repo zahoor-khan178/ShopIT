@@ -1,6 +1,7 @@
 
 import catchAsyncError from "../middlewares/catchAsyncError.js";
 import Product from "../models/product.js";
+import Order from "../models/order.js";
 import apiFilter from "../utils/apiFilter.js";
 import Errorhandler from "../utils/errorhandler.js"
 
@@ -59,7 +60,7 @@ export const newProduct = catchAsyncError(async (req, res, next) => {
 // getting single product => /api/v1/products/:id
 export const getproduct = catchAsyncError(async (req, res, next) => {
 
-   const product = await Product.findById(req?.params?.id);
+   const product = await Product.findById(req?.params?.id).populate("reviews.user");
 
    if (!product) {
       // Use return to stop the function here if not found
@@ -199,13 +200,35 @@ export const getAllReviews = catchAsyncError(async (req, res, next) => {
 });
 
 
+// can user review => /api/v1/can_review
+export const canUserReview = catchAsyncError(async (req, res, next) => {
+
+   const order = await Order.find({
+
+      user: req.user._id,
+      "orderItems.product": req.query.productId,
+   });
+
+   if(order.length===0)
+   {
+      return res.status(200).json({canReview:false});
+   }
+
+   return res.status(200).json({canReview:true});
+
+
+
+
+});
+
+
 
 
 
 
 // delete product review => /api/v1/admin/reviews
 export const deleteReview = catchAsyncError(async (req, res, next) => {
-   
+
 
 
    let product = await Product.findById(req.query.productId);
@@ -214,7 +237,7 @@ export const deleteReview = catchAsyncError(async (req, res, next) => {
       return next(new Errorhandler("Product not found", 404));
    }
 
-   
+
    const reviews = product?.reviews?.filter(
       (review) => review._id.toString() !== req.query?.id.toString()
    );
@@ -225,7 +248,7 @@ export const deleteReview = catchAsyncError(async (req, res, next) => {
    const ratings = numOfReviews === 0 ? 0 : product.reviews.reduce((acc, item) => item.ratings + acc, 0) /
       numOfReviews;
 
-   product= await Product.findByIdAndUpdate(req.query.productId,{reviews, numOfReviews,ratings},{new:true});
+   product = await Product.findByIdAndUpdate(req.query.productId, { reviews, numOfReviews, ratings }, { new: true });
 
    res.status(200).json({
       success: true,
