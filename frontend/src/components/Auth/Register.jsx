@@ -23,7 +23,7 @@ const Register = () => {
     await register({ name, email, password }).unwrap();
 
     toast.success("Registered successfully");
-    navigate("/login");
+    navigate("/");
 
   } catch (err) {
     toast.error(err?.data?.message || "Registration failed");

@@ -2,30 +2,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-const SideMenu = () => {
+const SideMenu = ({menuItems}) => {
 
-    const menuItems = [
-        {
-            name: "Profile",
-            url: "/me/Profile",
-            icon: "fas fa-user",
-        },
-        {
-            name: "Update Profile",
-            url: "/me/Update_Profile",
-            icon: "fas fa-user",
-        },
-        {
-            name: "Upload Avatar",
-            url: "/me/Upload_Avatar",
-            icon: "fas fa-user-circle",
-        },
-        {
-            name: "Update Password",
-            url: "/me/Update_Password",
-            icon: "fas fa-lock",
-        },
-    ];
+
 
     const location = useLocation();
     const [activeMenuItem, setactiveMenuItem] = useState(location.pathname);

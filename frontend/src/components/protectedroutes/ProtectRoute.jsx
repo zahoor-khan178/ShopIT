@@ -3,20 +3,31 @@ import { useSelector } from "react-redux";
 import { useGetMeQuery } from "../../redux/API/userApi";
 import Loader from "../layout/Loader";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ admin, children }) => {
 
-    const { isAuthenticated } = useSelector((state) => state.user);
+    const { isAuthenticated, user } = useSelector(
+        (state) => state.user
+    );
 
     const { isLoading } = useGetMeQuery();
 
-    // Wait until authentication check completes
     if (isLoading) {
         return <Loader />;
     }
 
-    // Redirect unauthenticated users
     if (!isAuthenticated) {
         return <Navigate to="/login" replace />;
+    }
+
+    if (admin) {
+
+        if (!user) {
+            return <Loader />;
+        }
+
+        if (user.role !== "admin") {
+            return <Navigate to="/" replace />;
+        }
     }
 
     return children;

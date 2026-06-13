@@ -4,7 +4,7 @@ import { baseQueryWithAuth } from './baseQueryWithAuth';
 export const productApi = createApi({
   reducerPath: "productApi",
   baseQuery: baseQueryWithAuth,
-  tagTypes: ["Product"],
+  tagTypes: ["Product", "AdminProducts"],
 
   endpoints: (builder) => ({
 
@@ -47,11 +47,103 @@ export const productApi = createApi({
 
     }),
 
+
+    getAdminProducts: builder.query({
+      query: () => `/admin/products`,
+      providesTags: ["AdminProducts"]
+
+    }),
+
+
+    createProduct: builder.mutation({
+      query(body) {
+
+        return {
+
+          url: "/admin/products",
+          method: "POST",
+          body,
+        }
+      },
+
+      invalidatesTags: ["AdminProducts"]
+
+    }),
+
+
+    updateProduct: builder.mutation({
+      query({ id, body }) {
+
+        return {
+
+          url: `/admin/products/${id}`,
+          method: "PUT",
+          body,
+        }
+      },
+
+      invalidatesTags: ["AdminProducts", "Product"]
+
+    }),
+
+
+    uploadProductImages: builder.mutation({
+      query({ id, body }) {
+
+        return {
+
+          url: `/admin/products/${id}/upload_images`,
+          method: "PUT",
+          body,
+        }
+      },
+
+      invalidatesTags: ["Product"]
+
+    }),
+
+
+
+
+        deleteProductImage: builder.mutation({
+      query({ id, body }) {
+
+        return {
+
+          url: `/admin/products/${id}/delete_image`,
+          method: "PUT",
+          body,
+        }
+      },
+
+      invalidatesTags: ["Product"]
+
+    }),
+
+
+
+    deleteProduct: builder.mutation({
+      query(id) {
+        return {
+          url: `/admin/products/${id}`,
+          method: "DELETE",
+        }
+      },
+      
+      invalidatesTags: ["AdminProducts", "Product"]
+    }),
+
   }),
 });
 
 export const { useGetProductsQuery,
   useGetProductDetailsQuery,
   useSubmitReviewMutation,
-  useCanUserReviewQuery
+  useCanUserReviewQuery,
+  useGetAdminProductsQuery,
+  useCreateProductMutation,
+  useUpdateProductMutation,
+  useUploadProductImagesMutation,
+  useDeleteProductImageMutation,
+  useDeleteProductMutation,
 } = productApi;

@@ -3,7 +3,9 @@ import catchAsyncError from "../middlewares/catchAsyncError.js";
 import Product from "../models/product.js";
 import Order from "../models/order.js";
 import apiFilter from "../utils/apiFilter.js";
-import Errorhandler from "../utils/errorhandler.js"
+import Errorhandler from "../utils/errorhandler.js";
+import { upload_file } from "../utils/cloudinary.js";
+import { delete_file } from "../utils/cloudinary.js";
 
 
 
@@ -78,6 +80,19 @@ export const getproduct = catchAsyncError(async (req, res, next) => {
 });
 
 
+// get products -> admin => /api/v1/admin/products
+export const getAdminProducts = catchAsyncError(async (req, res, next) => {
+
+   const products = await Product.find();
+
+   res.status(200).json({
+      products,
+   });
+
+
+});
+
+
 
 // update product => /api/v1/products/:id
 export const updateproduct = catchAsyncError(async (req, res, next) => {
@@ -102,6 +117,73 @@ export const updateproduct = catchAsyncError(async (req, res, next) => {
 });
 
 
+// upload product images => /api/v1/admin/products/:id/upload_images
+export const uploadProductImages = catchAsyncError(async (req, res, next) => {
+
+
+   let product = await Product.findById(req?.params?.id);
+
+   if (!product) {
+      // Use return to stop the function here if not found
+
+      return next(new Errorhandler("product not found", 404));
+
+   }
+
+   const uploader = async (image) => upload_file(image, "ShopIT/products");
+   const urls = await Promise.all((req?.body?.images).map(uploader));
+   product?.images?.push(...urls);
+   await product?.save();
+
+
+   res.status(200).json({
+      product
+   });
+
+
+});
+
+
+
+// delete product image => /api/v1/admin/products/:id/delete_image
+export const deleteProductImage = catchAsyncError(async (req, res, next) => {
+
+
+   const product = await Product.findById(req.params.id);
+
+    
+
+   if (!product) {
+      return next(new Errorhandler("Product not found", 404));
+   }
+
+   const isDeleted = await delete_file(req.body.imgId);
+
+   
+
+   if (isDeleted) {
+
+     
+
+      product.images = product.images.filter(
+         (img) => img.public_id !== req.body.imgId
+      );
+
+    
+
+      await product.save();
+
+     
+   }
+
+   res.status(200).json({
+      success: true,
+      product
+   });
+
+});
+
+
 // delete product => /api/v1/products/:id
 export const deleteproduct = catchAsyncError(async (req, res, next) => {
 
@@ -114,6 +196,17 @@ export const deleteproduct = catchAsyncError(async (req, res, next) => {
       return next(new Errorhandler("product not found", 404));
 
    }
+
+   // deleting images associated with the product
+
+   if (product.images && product.images.length > 0) {
+      // Create an array of promises to delete all images simultaneously
+      const deleteImagePromises = product.images.map(image => delete_file(image.public_id));
+      
+      // Wait for all deletions to finish
+      await Promise.all(deleteImagePromises);
+   }
+   
 
    // This executes only if the product exists
 
@@ -209,12 +302,11 @@ export const canUserReview = catchAsyncError(async (req, res, next) => {
       "orderItems.product": req.query.productId,
    });
 
-   if(order.length===0)
-   {
-      return res.status(200).json({canReview:false});
+   if (order.length === 0) {
+      return res.status(200).json({ canReview: false });
    }
 
-   return res.status(200).json({canReview:true});
+   return res.status(200).json({ canReview: true });
 
 
 

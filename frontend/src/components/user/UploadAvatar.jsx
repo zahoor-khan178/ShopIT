@@ -11,7 +11,7 @@ const UploadAvatar = () => {
     const [avatar, setAvatar] = useState("");
     const [avatarpreview, setavatarPreview] = useState(
 
-        user?.avatar ? user?.avatar?.url :"/images/default_avatar.jpg" 
+        user?.avatar ? user?.avatar?.url : "/images/default_avatar.jpg"
     );
     const navigate = useNavigate();
 
@@ -28,7 +28,7 @@ const UploadAvatar = () => {
         }
     }, [isSuccess, error, navigate]);
 
-   
+
 
     const submitHandler = async (e) => {
         e.preventDefault();
@@ -45,17 +45,16 @@ const UploadAvatar = () => {
     };
 
 
-    const onChange=(e)=>{
+    const onChange = (e) => {
 
         if (!e.target.files || e.target.files.length === 0) {
-        return; 
-    }
+            return;
+        }
 
-        const reader=new FileReader();
-        reader.onload=()=>{
+        const reader = new FileReader();
+        reader.onload = () => {
 
-            if(reader.readyState===2)
-            {
+            if (reader.readyState === 2) {
                 setavatarPreview(reader.result);
                 setAvatar(reader.result);
 
@@ -106,7 +105,7 @@ const UploadAvatar = () => {
                             className="btn w-100 py-2"
                             disabled={isLoading}
                         >
-                            {isLoading ? "Uploading.." : "Upload" }
+                            {isLoading ? "Uploading.." : "Upload"}
                         </button>
                     </form>
                 </div>

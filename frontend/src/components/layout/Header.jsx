@@ -14,23 +14,23 @@ const Header = () => {
 
 
 
-    
+
 
     const { isLoading } = useGetMeQuery();
-    const [logout]= useLogoutMutation();
-    const navigate=useNavigate();
+    const [logout] = useLogoutMutation();
+    const navigate = useNavigate();
 
-    const logoutHandler=async()=>{
+    const logoutHandler = async () => {
 
         await logout().unwrap();
         navigate("/login");
     }
 
-    
+
 
     const { user } = useSelector((state) => state.user);
     const { cartItems } = useSelector((state) => state.cart);
-    
+
 
     return (
 
@@ -73,7 +73,8 @@ const Header = () => {
                         <span className="ms-1">{user.name}</span>
                     </button>
                     <div className="dropdown-menu" aria-labelledby="dropDownMenuButton">
-                        <Link className="dropdown-item" to="/admin/dashboard"> Dashboard </Link>
+
+                        {user?.role === "admin" && <Link className="dropdown-item" to="/admin/dashboard"> Dashboard </Link>}
                         <Link className="dropdown-item" to="/me/order"> Orders </Link>
                         <Link className="dropdown-item" to="/me/profile"> Profile </Link>
                         <Link className="dropdown-item text-danger" to="/" onClick={logoutHandler}> Logout </Link>

@@ -1,16 +1,15 @@
-
-
-import { createApi } from '@reduxjs/toolkit/query/react';
-import { userApi } from './userApi';
-import { baseQueryWithAuth } from './baseQueryWithAuth';
-
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { userApi } from "./userApi";
+import { baseQueryWithAuth } from "./baseQueryWithAuth";
+import { setUser, setisAuthenticated } from "../features/userSlice";
 
 export const authApi = createApi({
   reducerPath: "authApi",
   baseQuery: baseQueryWithAuth,
+
   endpoints: (builder) => ({
 
-
+    // Register User
     register: builder.mutation({
       query: (body) => ({
         url: "/register",
@@ -18,53 +17,73 @@ export const authApi = createApi({
         body,
       }),
 
+      async onQueryStarted(args, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+
+          // Load authenticated user after registration
+          await dispatch(
+            userApi.endpoints.getMe.initiate(undefined, {
+              forceRefetch: true,
+            })
+          );
+
+        } catch (error) {
+          console.log(error);
+        }
+      },
     }),
 
-
+    // Login User
     login: builder.mutation({
       query: (body) => ({
         url: "/login",
         method: "POST",
         body,
       }),
-      
 
       async onQueryStarted(args, { dispatch, queryFulfilled }) {
-            try {
+        try {
+          await queryFulfilled;
 
-              await queryFulfilled;
-              await dispatch(userApi.endpoints.getMe.initiate());
-             
-    
-            } catch (error) {
-              console.log(error);
-            }
-          },
+          // Load authenticated user after login
+          await dispatch(
+            userApi.endpoints.getMe.initiate(undefined, {
+              forceRefetch: true,
+            })
+          );
+
+        } catch (error) {
+          console.log(error);
+        }
+      },
     }),
 
+    // Logout User
     logout: builder.mutation({
-  query: () => ({
-    url: "/logout",
-    method: "POST", // or POST (depends on backend)
-  }),
+      query: () => ({
+        url: "/logout",
+        method: "POST",
+      }),
 
-  async onQueryStarted(args, { dispatch, queryFulfilled }) {
-    try {
-      await queryFulfilled;
+      async onQueryStarted(args, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
 
-      // clear user state
-      dispatch({ type: "userSlice/setUser", payload: null });
-      dispatch({ type: "userSlice/setisAuthenticated", payload: false });
+          dispatch(setUser(null));
+          dispatch(setisAuthenticated(false));
 
-    } catch (err) {
-      console.log(err);
-    }
-  },
-})
-
-      
+        } catch (error) {
+          console.log(error);
+        }
+      },
+    }),
 
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useLogoutMutation } = authApi;
+export const {
+  useRegisterMutation,
+  useLoginMutation,
+  useLogoutMutation,
+} = authApi;

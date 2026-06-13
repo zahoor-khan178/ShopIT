@@ -10,6 +10,7 @@ cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
+    timeout: 60000
 });
 
 
@@ -41,6 +42,7 @@ export const upload_file = async (file, folder) => {
 export const delete_file = async (file) => {
     try {
         const res = await cloudinary.uploader.destroy(file);
+        console.log("Cloudinary Response:", res);
         if (res?.result === "ok") return true;
         return false;
     } catch (error) {

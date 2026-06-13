@@ -72,7 +72,7 @@ export const myOrders = catchAsyncError(async (req, res, next) => {
 
 export const allOrders = catchAsyncError(async (req, res, next) => {
 
-   const orders = await Order.find();
+    const orders = await Order.find();
 
 
     res.status(200).json({
@@ -101,24 +101,24 @@ export const updateOrder = catchAsyncError(async (req, res, next) => {
         );
     }
 
-for (const item of order.orderItems) {
+    for (const item of order.orderItems) {
 
-    const product = await Product.findById(
-        item.product.toString()
-    );
-
-    if (!product) {
-        return next(
-            new Errorhandler("Product not found", 404)
+        const product = await Product.findById(
+            item.product.toString()
         );
-    }
 
-    product.stock -= item.quantity;
+        if (!product) {
+            return next(
+                new Errorhandler("Product not found", 404)
+            );
+        }
 
-    await product.save({
-        validateBeforeSave: false
-    });
-};
+        product.stock -= item.quantity;
+
+        await product.save({
+            validateBeforeSave: false
+        });
+    };
 
     order.orderStatus = req.body.status;
     order.deliveredAt = Date.now();
@@ -131,6 +131,119 @@ for (const item of order.orderItems) {
     })
 
 });
+
+
+async function getSalesData(startDate, endDate) {
+
+    const salesData = await Order.aggregate(
+        [
+            {
+
+                  // stage 1=> filter results
+
+                  $match:{
+
+                        createdAt:{
+
+                            $gte:new Date(startDate),
+                            $lte:new Date(endDate),
+
+
+                        },
+                  },
+            },
+
+            {
+
+                // stage 2 =  group data
+                $group:{
+
+                    _id:{
+
+                        date:{$dateToString:{format:"%Y-%m-%d", date:"$createdAt"}}
+                    },
+
+                    totalSales:{$sum:"$totalAmount"},
+                    numOrder:{$sum:1},// count the number of orders
+
+                },
+            },
+        ],
+    )
+
+    console.log("salesData:",salesData);
+
+    // create a map to store sales data and num of orders 
+    const salseMap=new Map();
+
+    let totalSales=0;
+    let totalnumOrders=0;
+
+    salesData.forEach((entry)=>{
+
+        const date=entry?._id.date;
+        const sales=entry?.totalSales;
+        const numOrders=entry?.numOrder;
+
+        salseMap.set(date,{sales, numOrders});
+        totalSales +=sales;
+        totalnumOrders +=numOrders;
+
+    });
+
+    // generate an array of dates between start and & end dates
+    const datesBetween=getDatesBetween(startDate, endDate);
+    console.log("datesBetween=", datesBetween);
+
+    // create final sales data array with 0 for dates with no orders
+
+    const finalSalesData=datesBetween.map((date)=>({
+
+        date,
+        sales:(salseMap.get(date) || {sales:0}).sales,
+        numOrders:(salseMap.get(date) || {numOrders:0}).numOrders,
+
+    }));
+
+    console.log("finalSalesData=", finalSalesData);
+    return {salesData: finalSalesData, totalSales, totalnumOrders}
+
+};
+
+function getDatesBetween(startDate, endDate){
+
+    const dates=[];
+    let currentDate=new Date(startDate);
+    while(currentDate <= new Date(endDate))
+    {
+        const formattedDate=currentDate.toISOString().split("T")[0];
+        dates.push(formattedDate);
+        currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    return dates;
+}
+// get sales data  => /api/v1/admin/get_sales
+
+export const getSales = catchAsyncError(async (req, res, next) => {
+
+    const startDate = new Date(req.query.startDate);
+    const endDate = new Date(req.query.endDate);
+
+    startDate.setUTCHours(0, 0, 0, 0);
+    endDate.setUTCHours(23, 59, 59, 999);
+
+    const {salesData, totalSales, totalnumOrders} = await getSalesData(startDate, endDate);
+
+    res.status(200).json({
+        success: true,
+        salesData,
+        totalSales, 
+        totalnumOrders
+    })
+
+});
+
 
 
 
