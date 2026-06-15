@@ -1,11 +1,12 @@
 
 import './App.css';
-import {BrowserRouter as Router, Routes} from 'react-router-dom'
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import {Toaster} from 'react-hot-toast'
 import useuserRoutes from './components/routes/userRoutes';
 import useadminRoutes from './components/routes/adminRoutes';
+import NotFound from './components/layout/NotFound';
 
 
 
@@ -24,6 +25,7 @@ function App() {
         <Routes>
         {userRoutes}
         {adminRoutes}
+        <Route path="*" element={<NotFound/>}/>
         </Routes>
         </div>
       <Footer />

@@ -86,48 +86,70 @@ export const allOrders = catchAsyncError(async (req, res, next) => {
 
 // update orders  => /api/v1/admin/update/:id
 
+
 export const updateOrder = catchAsyncError(async (req, res, next) => {
+    const order = await Order.findById(req.params.id);
+
+    if (!order) {
+        return next(new Errorhandler("No Order found with this ID", 404));
+    }
+
+    if (order.orderStatus === "Delivered") {
+        return next(new Errorhandler("You have already delivered this order", 400));
+    }
+
+    // 1. Update Inventory Stock when shipped
+    if (req.body.status === "Shipped" && order.orderStatus === "Processing") {
+        for (const item of order.orderItems) {
+            const product = await Product.findById(item.product.toString());
+            if (product) {
+                product.stock = product.stock - item.quantity;
+                await product.save({ validateBeforeSave: false });
+            }
+        }
+    }
+
+    // 2. Update Order Delivery Status
+    if (req.body.status) {
+        order.orderStatus = req.body.status;
+    }
+
+    // 3. Update Payment Status (Only if provided in req.body)
+    if (req.body.paymentStatus) {
+        // Safe check: Prevent changing paid Stripe orders manually if you want extra security
+        if (order.paymentMethod === "Stripe" && order.paymentInfo?.status === "paid") {
+            return next(new ErrorHandler(" cannot manually alter a successful Stripe payment status", 400));
+        }
+        
+        order.paymentInfo.status = req.body.paymentStatus;
+    }
+
+    if (req.body.status === "Delivered") {
+        order.deliveredAt = Date.now();
+    }
+
+    await order.save();
+
+    res.status(200).json({
+        success: true,
+        order
+    });
+});
+
+// delete order  => /api/v1/admin/delete/:id
+
+export const deleteOrder = catchAsyncError(async (req, res, next) => {
 
     const order = await Order.findById(req.params.id);
     if (!order) {
         return next(new Errorhandler("order not found with this ID ", 404));
     }
-    if (order.orderStatus === "Delivered") {
-        return next(
-            new Errorhandler(
-                "This order has already been delivered",
-                400
-            )
-        );
-    }
 
-    for (const item of order.orderItems) {
 
-        const product = await Product.findById(
-            item.product.toString()
-        );
-
-        if (!product) {
-            return next(
-                new Errorhandler("Product not found", 404)
-            );
-        }
-
-        product.stock -= item.quantity;
-
-        await product.save({
-            validateBeforeSave: false
-        });
-    };
-
-    order.orderStatus = req.body.status;
-    order.deliveredAt = Date.now();
-
-    await order.save();
-
+    await order.deleteOne();
 
     res.status(200).json({
-        success: true,
+        success: true
     })
 
 });
@@ -248,20 +270,4 @@ export const getSales = catchAsyncError(async (req, res, next) => {
 
 
 
-// delete order  => /api/v1/admin/delete/:id
 
-export const deleteOrder = catchAsyncError(async (req, res, next) => {
-
-    const order = await Order.findById(req.params.id);
-    if (!order) {
-        return next(new Errorhandler("order not found with this ID ", 404));
-    }
-
-
-    await order.deleteOne();
-
-    res.status(200).json({
-        success: true
-    })
-
-});

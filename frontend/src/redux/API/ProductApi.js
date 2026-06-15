@@ -133,6 +133,22 @@ export const productApi = createApi({
       invalidatesTags: ["AdminProducts", "Product"]
     }),
 
+
+    getProductReviews: builder.query({
+      // FIX: Appended id template variable mapping to fetch product details correctly
+      query: (id) => `/reviews?id=${id}`,
+      providesTags: ["Reviews"],
+    }),
+
+    deleteProductReview: builder.mutation({
+      // FIX: Deconstructed payload parameters into URL query tags matching your backend structure
+      query: ({ productId, id }) => ({
+        url: `/admin/reviews?productId=${productId}&id=${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["Reviews"],
+    }),
+
   }),
 });
 
@@ -146,4 +162,6 @@ export const { useGetProductsQuery,
   useUploadProductImagesMutation,
   useDeleteProductImageMutation,
   useDeleteProductMutation,
+  useLazyGetProductReviewsQuery,
+  useDeleteProductReviewMutation,
 } = productApi;

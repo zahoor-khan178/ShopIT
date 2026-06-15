@@ -7,7 +7,7 @@ import Product from "../models/product.js";
 
     try{
 
-        await mongoose.connect("mongodb://localhost:27017/itshop");
+        await mongoose.connect("mongodb+srv://zk:admin@cluster0.ofz7kpq.mongodb.net/ITshop");
         Product.deleteMany();
         console.log("all products are deleted");
         Product.insertMany(products);

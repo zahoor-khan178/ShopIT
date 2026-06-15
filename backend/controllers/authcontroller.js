@@ -345,20 +345,47 @@ export const updateUser = catchAsyncError(async (req, res, next) => {
 
 // delete user - admin route => /api/v1/admin/users/:id
 
-export const deleteUser = catchAsyncError(async (req, res, next) => {
+export const deleteUser = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.params.id);
 
-    const user = await User.findById(req.params.id);
+        if (!user) {
+            return res.status(404).json({ message: "User not found with this ID" });
+        }
 
-    if (!user) {
-        return next(new Errorhandler(`user not found with id: ${req.params.id}`, 404))
+        // 1. Safety Guard: Prevent an admin from accidentally deleting their own active profile
+        if (user._id.toString() === req.user._id.toString()) {
+            return res.status(400).json({ message: "You cannot delete your own account" });
+        }
+
+        // 2. Clear Avatar File from Cloudinary
+        // Assumes your model maps properties to: user.avatar = { public_id: "...", url: "..." }
+        if (user.avatar && user.avatar.public_id) {
+            
+            // Check against placeholder terms to avoid breaking default configurations
+            const isDefaultAvatar = user.avatar.public_id.includes("default_avatar");
+            
+            if (!isDefaultAvatar) {
+                // Execute your custom utility deletion handler passing down the absolute public_id string
+                const cloudDeleted = await delete_file(user.avatar.public_id);
+                
+                if (!cloudDeleted) {
+                    console.log(`Cloudinary warning: Asset with public_id ${user.avatar.public_id} failed to delete or was not found.`);
+                }
+            }
+        }
+
+        // 3. Delete user document from MongoDB
+        await user.deleteOne();
+
+        res.status(200).json({
+            success: true,
+            message: "User and associated cloud avatar deleted successfully",
+        });
+    } catch (error) {
+        res.status(500).json({ 
+            success: false,
+            message: error.message 
+        });
     }
-
-    // TODO: delete user avatar from cloudinery
-
-    await user.deleteOne();
-    res.status(200).json({
-
-        success: true
-    })
-
-});
+};

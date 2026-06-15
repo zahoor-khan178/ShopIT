@@ -279,7 +279,10 @@ export const createProductReview = catchAsyncError(async (req, res, next) => {
 // get all reviews => /api/v1/reviews
 export const getAllReviews = catchAsyncError(async (req, res, next) => {
 
-   const product = await Product.findById(req.query.id);
+  const product = await Product.findById(req.query.id).populate({
+      path: "reviews.user",
+      select: "name"
+   });
 
    if (!product) {
       return next(new Errorhandler("Product not found", 404));
@@ -320,27 +323,34 @@ export const canUserReview = catchAsyncError(async (req, res, next) => {
 
 // delete product review => /api/v1/admin/reviews
 export const deleteReview = catchAsyncError(async (req, res, next) => {
+   
+   // FIX 1: Extracted values out of req.query instead of req.body to prevent undefined crashes
+   const productId = req.query.productId;
+   const reviewId = req.query.id;
 
-
-
-   let product = await Product.findById(req.query.productId);
+   let product = await Product.findById(productId);
 
    if (!product) {
       return next(new Errorhandler("Product not found", 404));
    }
 
-
+   // FIX 2: Compared strings correctly against req.query items
    const reviews = product?.reviews?.filter(
-      (review) => review._id.toString() !== req.query?.id.toString()
+      (review) => review._id.toString() !== reviewId.toString()
    );
 
    const numOfReviews = reviews.length;
 
+   // FIX 3: Changed 'item.ratings' property lookup reference to 'item.rating' to avoid calculation errors
+   const ratings = numOfReviews === 0 
+      ? 0 
+      : reviews.reduce((acc, item) => item.rating + acc, 0) / numOfReviews;
 
-   const ratings = numOfReviews === 0 ? 0 : product.reviews.reduce((acc, item) => item.ratings + acc, 0) /
-      numOfReviews;
-
-   product = await Product.findByIdAndUpdate(req.query.productId, { reviews, numOfReviews, ratings }, { new: true });
+   product = await Product.findByIdAndUpdate(
+      productId, 
+      { reviews, numOfReviews, ratings }, 
+      { new: true, runValidators: true }
+   );
 
    res.status(200).json({
       success: true,

@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { setCartItem } from "../../redux/features/cartSlice.js";
 import NewReview from "../review/NewReview.jsx";
 import ListReviews from "../review/ListReviews.jsx";
+import NotFound from "../layout/NotFound.jsx";
 
 const ProductDetails = () => {
 
@@ -87,6 +88,11 @@ const ProductDetails = () => {
 
 
   if (isLoading || !product) return <Loader />;
+
+  if(error && error?.status===400)
+  {
+     return <NotFound/>
+  }
 
   return (
     <div className="row d-flex justify-content-around">

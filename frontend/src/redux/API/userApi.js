@@ -64,7 +64,7 @@ export const userApi = createApi({
 
     updatePassword: builder.mutation({
 
-      query(body) {  
+      query(body) {
 
         return {
           url: "/password/update",
@@ -78,7 +78,7 @@ export const userApi = createApi({
 
     forgotPassword: builder.mutation({
 
-      query(body) {  
+      query(body) {
 
         return {
           url: "/password/forgot",
@@ -92,7 +92,7 @@ export const userApi = createApi({
 
     resetPassword: builder.mutation({
 
-      query({token,body}) {  
+      query({ token, body }) {
 
         return {
           url: `/password/reset/${token}`,
@@ -102,6 +102,39 @@ export const userApi = createApi({
       },
       invalidatesTags: ["User"]
     }),
+
+
+    getAdminUsers: builder.query({
+      query: () => "/admin/users",
+      providesTags: ["User"],
+    }),
+
+
+    getUserDetails: builder.query({
+      query: (id) => `/admin/users/${id}`,
+      providesTags: ["User"],
+    }),
+
+    updateUser: builder.mutation({
+      query: ({ id, body }) => ({
+        url: `/admin/users/${id}`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: ["User"],
+    }),
+
+
+    // Delete a user
+    deleteUser: builder.mutation({
+      query: (id) => ({
+        url: `/admin/users/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["User"],
+    }),
+
+
   }),
 
 
@@ -110,12 +143,16 @@ export const userApi = createApi({
 });
 
 
-export const { 
-  useGetMeQuery, 
-  useUpdateProfileMutation, 
-  useUploadAvatarMutation, 
-  useUpdatePasswordMutation, 
+export const {
+  useGetMeQuery,
+  useUpdateProfileMutation,
+  useUploadAvatarMutation,
+  useUpdatePasswordMutation,
   useForgotPasswordMutation,
-  useResetPasswordMutation
+  useResetPasswordMutation,
+  useGetAdminUsersQuery,
+  useGetUserDetailsQuery,
+  useUpdateUserMutation,
+  useDeleteUserMutation,
 
 } = userApi;
