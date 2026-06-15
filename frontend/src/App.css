@@ -38,6 +38,7 @@ nav {
   padding: 0.1rem 1rem;
 }
 
+
 .dropdown {
   position: relative;
   display: inline-block;
@@ -136,11 +137,141 @@ nav {
 }
 
 /* Footer */
-footer {
-  margin-top: auto;
-  color: grey;
-  bottom: 0;
-  width: 100%;
+/* --- Color Palette Sampled From Your App UI --- */
+:root {
+  --ft-bg-main: #ffffff;          /* Matches your primary page background */
+  --ft-bg-subtle: #f8fafc;        /* Soft gray for section separation/bottom bar */
+  --ft-border: #e2e8f0;           /* Soft border lines separating layout components */
+  --ft-accent: #2563eb;           /* Electric blue used in your badges, buttons, and "Shop" text */
+  --ft-text-heading: #0f172a;     /* Sharp, readable black/dark slate for text headers */
+  --ft-text-body: #475569;        /* Medium dark gray for optimized paragraph readability */
+}
+
+/* Base Footer Configuration */
+.itshop-footer {
+  background-color: var(--ft-bg-main);
+  color: var(--ft-text-body);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 5rem 0 0 0;
+  border-top: 1px solid var(--ft-border);
+  margin-top: 4rem; 
+  padding: 5rem 0 0 0;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 3rem;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand Section Styling */
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0 0 1.2rem 0;
+  letter-spacing: -0.5px;
+  color: var(--ft-text-heading);
+}
+
+.footer-logo span {
+  color: var(--ft-accent); /* Vibrant blue matching your ITShop logo branding */
+}
+
+.footer-desc {
+  color: var(--ft-text-body);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin: 0 0 1.5rem 0;
+}
+
+.footer-social-text {
+  color: var(--ft-text-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Section Title Headers */
+.footer-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
+  color: var(--ft-text-heading);
+}
+
+/* Pure Information Text Rows */
+.footer-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-info-list li {
+  margin-bottom: 0.8rem;
+  color: var(--ft-text-body);
+  font-size: 0.95rem;
+}
+
+/* Bottom Copyright and Meta Bar */
+.footer-bottom {
+  background-color: var(--ft-bg-subtle);
+  margin-top: 5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--ft-border);
+}
+
+.footer-bottom-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--ft-text-body);
+  font-size: 0.88rem;
+}
+
+.footer-bottom-info {
+  display: flex;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+.footer-bottom-info .separator {
+  color: var(--ft-border);
+}
+
+/* --- Media Queries for Responsive Handling --- */
+@media (max-width: 968px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-bottom-info {
+    justify-content: center;
+  }
 }
 
 /* Product Details Page */
