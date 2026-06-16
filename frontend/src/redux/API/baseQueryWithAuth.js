@@ -1,9 +1,10 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { setUser, setisAuthenticated } from "../features/userSlice";
 
+// Read the Vercel environment variable, fallback to relative path for local development if needed
 const baseQuery = fetchBaseQuery({
-  baseUrl: "/api/v1",
-  credentials: "include",
+  baseUrl: process.env.REACT_APP_BACKEND_API_URL || "/api/v1",
+  credentials: "include", // Essential for sending secure cookies across Vercel domains
 });
 
 export const baseQueryWithAuth = async (args, api, extraOptions) => {
@@ -18,7 +19,7 @@ export const baseQueryWithAuth = async (args, api, extraOptions) => {
       const currentPath = window.location.pathname;
 
       const isPublicRoute = publicRoutes.includes(currentPath) ||
-    currentPath.startsWith("/password/reset/");
+                            currentPath.startsWith("/password/reset/");
 
       // clear redux state
       api.dispatch(setUser(null));
