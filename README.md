@@ -84,7 +84,7 @@ ITShop is a modern full-stack eCommerce web application built using the MERN sta
 
 ### Backend
 
-* Render
+* Vercel
 
 ### Media Storage
 
