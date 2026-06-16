@@ -1,17 +1,38 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { MDBTable, MDBTableHead, MDBTableBody } from "mdb-react-ui-kit";
 import Loader from "../layout/Loader";
 import toast from "react-hot-toast";
 import MetaData from "../layout/MetaData";
 import AdminLayout from "../layout/AdminLayout";
-// FIX: Changed import path from 'productApi' to 'ProductApi' to match disk case sensitivity
+import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
 import { useLazyGetProductReviewsQuery, useDeleteProductReviewMutation } from "../../redux/API/ProductApi";
 
 const ProductReviews = () => {
     const [productId, setProductId] = useState("");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // Parse values safely from URL parameters
+    const page = searchParams.get("page") || "1";
+    const keyword = searchParams.get("keyword") || "";
+
+    // Secondary sub-filter for comment keyword matching
+    const [reviewKeyword, setReviewKeyword] = useState(keyword);
 
     const [getProductReviews, { data, isLoading, error }] = useLazyGetProductReviewsQuery();
     const [deleteProductReview, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteProductReviewMutation();
+
+    // Sync state if keyword updates directly from URL actions
+    useEffect(() => {
+        setReviewKeyword(keyword);
+    }, [keyword]);
+
+    // Re-fetch automatically when page or keyword shifts, provided a Product ID is active
+    useEffect(() => {
+        if (productId.trim() !== "") {
+            getProductReviews({ id: productId, page, keyword });
+        }
+    }, [page, keyword, getProductReviews,productId]);
 
     useEffect(() => {
         if (error) {
@@ -24,16 +45,28 @@ const ProductReviews = () => {
 
         if (isSuccess) {
             toast.success("Review Deleted Successfully");
-            if (productId) getProductReviews(productId);
+            if (productId) getProductReviews({ id: productId, page, keyword });
         }
-    }, [error, deleteError, isSuccess, getProductReviews, productId]);
+    }, [error, deleteError, isSuccess, getProductReviews, productId, page, keyword]);
 
+    // Handles the primary product lookup action
     const submitHandler = (e) => {
         e.preventDefault();
         if (productId.trim() === "") {
             return toast.error("Please enter a valid Product ID");
         }
-        getProductReviews(productId);
+        // Reset query parameters upon initial product search
+        setSearchParams({ page: "1", keyword: "" });
+        getProductReviews({ id: productId, page: "1", keyword: "" });
+    };
+
+    // Sub-form search handler to clean sub-indexes back to 1
+    const handleReviewSearchSubmit = (e) => {
+        e.preventDefault();
+        setSearchParams({
+            page: "1",
+            keyword: reviewKeyword.trim()
+        });
     };
 
     const deleteReviewHandler = (reviewId) => {
@@ -55,7 +88,6 @@ const ProductReviews = () => {
                         style={{ padding: "4px 12px" }}
                         onClick={() => {
                             toast.dismiss(t.id);
-                            // Passes structured parameters to match RTK setup
                             deleteProductReview({ productId, id: reviewId });
                         }}
                     >
@@ -75,11 +107,14 @@ const ProductReviews = () => {
         });
     };
 
+    const allReviews = data?.reviews || [];
+
     return (
         <AdminLayout>
             <MetaData title={"Product Reviews - Admin"} />
             
-            <div className="row justify-content-center my-5">
+            {/* Top Form: Lookup Product ID */}
+            <div className="row justify-content-center my-4">
                 <div className="col-12 col-md-6">
                     <form className="shadow p-4 rounded bg-white" onSubmit={submitHandler}>
                         <div className="mb-3">
@@ -104,23 +139,46 @@ const ProductReviews = () => {
                             style={{ backgroundColor: "#fa9c23", border: "none" }}
                             disabled={isLoading}
                         >
-                            {isLoading ? "SEARCHING..." : "SEARCH"}
+                            {isLoading ? "SEARCHING..." : "FETCH REVIEWS"}
                         </button>
                     </form>
                 </div>
             </div>
 
+            {/* Middle Controls: Metrics Count + Sub-Keyword Search Filtering (only if data exists) */}
+            {data && (
+                <div className="container mt-5">
+                    <div className="row align-items-center mb-3">
+                        <div className="col-md-4">
+                            <h6 className="mb-0 fw-bold">
+                                Total Matching Reviews: {data?.filteredReviewsCount || 0}
+                            </h6>
+                        </div>
+                        <div className="col-md-6">
+                            <form onSubmit={handleReviewSearchSubmit}>
+                                <div className="input-group">
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        placeholder="Filter by comment content..."
+                                        value={reviewKeyword}
+                                        onChange={(e) => setReviewKeyword(e.target.value)}
+                                    />
+                                    <button className="btn btn-primary btn-sm" type="submit">
+                                        <i className="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {isLoading ? (
                 <Loader />
             ) : (
                 <>
-                    {data?.reviews && (
-                        <h5 className="mt-4 text-center">
-                            Total Reviews found: <b>{data?.reviews?.length || 0}</b>
-                        </h5>
-                    )}
-
-                    <div className="container mt-4">
+                    <div className="container mt-2">
                         <MDBTable bordered striped hover responsive>
                             <MDBTableHead>
                                 <tr>
@@ -132,11 +190,11 @@ const ProductReviews = () => {
                                 </tr>
                             </MDBTableHead>
                             <MDBTableBody>
-                                {data?.reviews && data?.reviews.length > 0 ? (
-                                    data.reviews.map((review) => (
+                                {allReviews.length > 0 ? (
+                                    allReviews.map((review) => (
                                         <tr key={review?._id}>
                                             <td style={{ fontSize: "13px" }}>{review?._id}</td>
-                                            <td>{review?.user?.name}</td>
+                                            <td>{review?.user?.name || "Anonymous"}</td>
                                             <td>
                                                 <span className="text-warning fw-bold">
                                                     {review?.ratings} <i className="fa fa-star"></i>
@@ -157,12 +215,22 @@ const ProductReviews = () => {
                                 ) : (
                                     <tr>
                                         <td colSpan="5" className="text-center text-muted py-3">
-                                            {data ? "No Reviews Found for this Product" : "Search for a Product ID to view user reviews"}
+                                            {data ? "No Reviews Found Matching Search Criteria" : "Provide a valid Product ID above to begin review audit"}
                                         </td>
                                     </tr>
                                 )}
                             </MDBTableBody>
                         </MDBTable>
+
+                        {/* Pagination controls rendering layout footer */}
+                        {allReviews.length > 0 && (
+                            <div className="d-flex justify-content-center mt-4">
+                                <CustomPagination
+                                    resperpage={data?.resperpage}
+                                    filteredProductsCount={data?.filteredReviewsCount}
+                                />
+                            </div>
+                        )}
                     </div>
                 </>
             )}

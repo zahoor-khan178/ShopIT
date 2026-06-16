@@ -82,14 +82,32 @@ export const getproduct = catchAsyncError(async (req, res, next) => {
 
 // get products -> admin => /api/v1/admin/products
 export const getAdminProducts = catchAsyncError(async (req, res, next) => {
+   // Define how many items to display per page for the admin view
+   const resperpage = 8;
 
-   const products = await Product.find();
+   // 1. Initialize apiFilter with the Product model and the incoming request query
+   // This allows searching by product name/ID if a query is provided, or just handles pagination
+   const apifilter = new apiFilter(Product, req.query).search().filters();
 
+   // 2. Get total filtered count (before applying pagination offsets)
+   const filteredProductsCount = await apifilter.query.clone().countDocuments();
+
+   // 3. Apply pagination options (modifies the query object internally using skip and limit)
+   apifilter.pagination(resperpage);
+
+   // 4. Execute the final paginated query
+   const products = await apifilter.query.clone();
+
+   if (!products) {
+      return next(new Errorhandler("Products not found", 404));
+   }
+
+   // 5. Send back response payload matching the frontend's layout contract exactly
    res.status(200).json({
+      resperpage,
+      filteredProductsCount,
       products,
    });
-
-
 });
 
 
@@ -278,21 +296,41 @@ export const createProductReview = catchAsyncError(async (req, res, next) => {
 
 // get all reviews => /api/v1/reviews
 export const getAllReviews = catchAsyncError(async (req, res, next) => {
+    const resperpage = 8; // Consistent with your admin dashboards visual style
 
-  const product = await Product.findById(req.query.id).populate({
-      path: "reviews.user",
-      select: "name"
-   });
+    const product = await Product.findById(req.query.id).populate({
+        path: "reviews.user",
+        select: "name"
+    });
 
-   if (!product) {
-      return next(new Errorhandler("Product not found", 404));
-   };
+    if (!product) {
+        return next(new Errorhandler("Product not found", 404));
+    }
 
-   res.status(200).json({
+    let reviews = product.reviews || [];
 
-      reviews: product.reviews,
-   })
+    // Optional: Server-side keyword parsing if standard text filtering is applied
+    if (req.query.keyword) {
+        const keyword = req.query.keyword.toLowerCase();
+        reviews = reviews.filter(rev => 
+            rev.comment?.toLowerCase().includes(keyword) || 
+            rev._id?.toString().includes(keyword) ||
+            rev.user?.name?.toLowerCase().includes(keyword)
+        );
+    }
 
+    const filteredReviewsCount = reviews.length;
+
+    // Apply manual pagination segmentation on the array slice
+    const page = Number(req.query.page) || 1;
+    const skip = resperpage * (page - 1);
+    const paginatedReviews = reviews.slice(skip, skip + resperpage);
+
+    res.status(200).json({
+        resperpage,
+        filteredReviewsCount,
+        reviews: paginatedReviews,
+    });
 });
 
 

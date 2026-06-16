@@ -9,87 +9,92 @@ import Loader from "../layout/Loader";
 import toast from "react-hot-toast";
 import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
-// 1. Import useDeleteProductMutation alongside your query hook
 import { useGetAdminProductsQuery, useDeleteProductMutation } from "../../redux/API/ProductApi";
 import AdminLayout from "../layout/AdminLayout";
+import CustomPagination from "../layout/CustomPagination";
 
 const ListProducts = () => {
-    const { data, isLoading, error } = useGetAdminProductsQuery();
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+
+    // 1. Read parameters directly from the active address bar URL state
+    const page = Number(searchParams.get("page")) || 1;
+    const keyword = searchParams.get("keyword") || "";
+
+    // 2. Initialize local input buffer state synced to the URL parameter string
+    const [search, setSearch] = useState(keyword);
+
+    // 3. Feed the exact processed URL sync variables into the RTK Query hook
+    const { data, isLoading, error, refetch } = useGetAdminProductsQuery({ page, keyword });
     
-    // 2. Initialize the delete product mutation hook
+    // Initialize the delete product mutation hook
     const [deleteProduct, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteProductMutation();
 
-    const [search, setSearch] = useState("");
-    const [searchParams] = useSearchParams();
     const orderSuccess = searchParams.get("order_success");
     const dispatch = useDispatch();
-    const navigate = useNavigate();
+
+    // 4. Force a refetch whenever page or keyword parameters update in the address bar
+    useEffect(() => {
+        refetch();
+    }, [page, keyword, refetch]);
 
     useEffect(() => {
         if (error) {
             toast.error(error?.data?.message || "Something went wrong");
         }
 
-        // 3. Handle error response from a deletion attempt
         if (deleteError) {
             toast.error(deleteError?.data?.message || "Failed to delete product");
         }
 
-        // 4. Handle a successful deletion confirmation
         if (isSuccess) {
             toast.success("Product Deleted Successfully");
         }
        
-    }, [error, deleteError, isSuccess, orderSuccess, dispatch, navigate]);
+    }, [error, deleteError, isSuccess, orderSuccess, dispatch]);
 
-    // 5. Create the action handler to trigger the mutation
-const deleteProductHandler = (id) => {
-    // Trigger a custom toast alert
-    toast((t) => (
-        <span>
-            <b>Are you sure you want to delete this product?</b>
-            <div className="d-flex justify-content-end mt-2">
-                {/* Cancel Button */}
-                <button 
-                    className="btn btn-sm btn-light me-2"
-                    onClick={() => toast.dismiss(t.id)} // Closes the toast safely
-                >
-                    Cancel
-                </button>
-                {/* Confirm Button */}
-                <button 
-                    className="btn btn-sm btn-danger"
-                    onClick={() => {
-                        toast.dismiss(t.id); // Closes the toast
-                        deleteProduct(id);   // Executes your RTK Query mutation
-                    }}
-                >
-                    Delete
-                </button>
-            </div>
-        </span>
-    ), {
-        duration: Infinity, // Keeps the alert visible until the user interacts with it
-        position: 'top-center',
-    });
-};
+    // 5. Handle form/input search dispatch natively to avoid data clipping on paging shifts
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        if (search.trim()) {
+            navigate(`/admin/products?keyword=${search}&page=1`);
+        } else {
+            navigate(`/admin/products?page=1`);
+        }
+    };
+
+    // Create the action handler to trigger the mutation
+    const deleteProductHandler = (id) => {
+        toast((t) => (
+            <span>
+                <b>Are you sure you want to delete this product?</b>
+                <div className="d-flex justify-content-end mt-2">
+                    <button 
+                        className="btn btn-sm btn-light me-2"
+                        onClick={() => toast.dismiss(t.id)}
+                    >
+                        Cancel
+                    </button>
+                    <button 
+                        className="btn btn-sm btn-danger"
+                        onClick={() => {
+                            toast.dismiss(t.id);
+                            deleteProduct(id);
+                        }}
+                    >
+                        Delete
+                    </button>
+                </div>
+            </span>
+        ), {
+            duration: Infinity,
+            position: 'top-center',
+        });
+    };
 
     if (isLoading) return <Loader />;
 
-    // Search across all columns
-    const allproducts =
-        data?.products?.filter((product) => {
-            console.log("product=", product);
-            const searchText = search.toLowerCase();
-
-            const searchableData = `
-      ${product?._id}
-      ${product?.name}
-      ${product?.stock}
-    `.toLowerCase();
-
-            return searchableData.includes(searchText);
-        }) || [];
+    const allproducts = data?.products || [];
 
     return (
         <>
@@ -98,24 +103,31 @@ const deleteProductHandler = (id) => {
             <div className="container">
                 <h3 className="my-4">All Products</h3>
 
-                {/* Search + Entries + Sort */}
+                {/* Search Form + Entries */}
                 <div className="row align-items-center mb-3">
                     {/* Total Entries */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
-                            Total Entries: {allproducts.length}
+                            Total Entries: {data?.filteredProductsCount || allproducts.length}
                         </h6>
                     </div>
 
-                    {/* Search */}
+                    {/* Search Field inside form block to handle key triggers clean */}
                     <div className="col-md-6">
-                        <input
-                            type="text"
-                            className="form-control"
-                            placeholder="Search orders..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
+                        <form onSubmit={handleSearchSubmit}>
+                            <div className="input-group">
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="Search products..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                                <button className="btn btn-primary btn-sm" type="submit">
+                                    <i className="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -151,7 +163,6 @@ const deleteProductHandler = (id) => {
                                             <i className="fa fa-image"></i>
                                         </Link>
 
-                                        {/* 6. Wire the button with attributes: disabled state and click handler */}
                                         <button
                                             className="btn btn-outline-danger btn-sm ms-2"
                                             disabled={isDeleteLoading}
@@ -164,13 +175,21 @@ const deleteProductHandler = (id) => {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="5" className="text-center">
+                                <td colSpan="4" className="text-center">
                                     No Products Found
                                 </td>
                             </tr>
                         )}
                     </MDBTableBody>
                 </MDBTable>
+
+                {/* Render CustomPagination component */}
+                <div className="d-flex justify-content-center mt-5">
+                    <CustomPagination
+                        resperpage={data?.resperpage}
+                        filteredProductsCount={data?.filteredProductsCount}
+                    />
+                </div>
             </div>
         </AdminLayout>
         </>

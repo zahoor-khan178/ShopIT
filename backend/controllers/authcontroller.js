@@ -7,6 +7,7 @@ import sendEmail from "../utils/sendEmail.js";
 import { emailTemplate } from "../utils/emailTemplate.js";
 import crypto from 'crypto';
 import { delete_file, upload_file } from "../utils/cloudinary.js";
+import apiFilter from "../utils/apiFilter.js";
 // register user => /api/v1/register
 
 export const registerUser = catchAsyncError(async (req, res, next) => {
@@ -279,18 +280,30 @@ export const updateProfile = catchAsyncError(async (req, res, next) => {
 
 
 // get all users - admin => /api/v1/admin/users
-
 export const getAllUsers = catchAsyncError(async (req, res, next) => {
+    const resperpage = 8;
 
-    const users = await User.find();
+    // 1. Pass User model and request query attributes to apiFilter utilities
+    const apifilter = new apiFilter(User, req.query).search().filters();
 
+    // 2. Count matching instances before slicing arrays for pagination
+    const filteredUsersCount = await apifilter.query.clone().countDocuments();
 
+    // 3. Offset user profiles using target range indices
+    apifilter.pagination(resperpage);
 
+    const users = await apifilter.query.clone();
+
+    if (!users) {
+        return next(new Errorhandler("Users directory not found", 404));
+    }
+
+    // 4. Expose layout structural props downstream matching pagination properties
     res.status(200).json({
-
+        resperpage,
+        filteredUsersCount,
         users
-    })
-
+    });
 });
 
 

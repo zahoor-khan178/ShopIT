@@ -1,6 +1,5 @@
-// frontend/src/components/admin/ListUsers.jsx
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
     MDBTable,
     MDBTableHead,
@@ -10,36 +9,57 @@ import Loader from "../layout/Loader";
 import toast from "react-hot-toast";
 import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
-// Imported hooks updated for Admin Users
 import { useGetAdminUsersQuery, useDeleteUserMutation } from "../../redux/API/userApi";
 import AdminLayout from "../layout/AdminLayout";
+import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
 
 const ListUsers = () => {
-    const { data, isLoading, error } = useGetAdminUsersQuery();
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+
+    // 1. Parse active dynamic parameters out from active address bar parameters
+    const page = searchParams.get("page") || "1";
+    const keyword = searchParams.get("keyword") || "";
+
+    // 2. Sync buffered local input strings with parameters
+    const [search, setSearch] = useState(keyword);
+
+    useEffect(() => {
+        setSearch(keyword);
+    }, [keyword]);
+
+    // 3. Dispatch structured parameters downstream directly into RTK Query structures
+    const { data, isLoading, error } = useGetAdminUsersQuery({ page, keyword });
     
     // Initialize the delete user mutation hook
     const [deleteUser, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteUserMutation();
 
-    const [search, setSearch] = useState("");
     const dispatch = useDispatch();
-    const navigate = useNavigate();
 
     useEffect(() => {
         if (error) {
             toast.error(error?.data?.message || "Something went wrong");
         }
 
-        // Handle error response from a deletion attempt
         if (deleteError) {
             toast.error(deleteError?.data?.message || "Failed to delete user");
         }
 
-        // Handle a successful deletion confirmation
         if (isSuccess) {
             toast.success("User Deleted Successfully");
         }
        
-    }, [error, deleteError, isSuccess, dispatch, navigate]);
+    }, [error, deleteError, isSuccess, dispatch]);
+
+    // 4. Explicit Form submit handler redirecting URL conditions while resetting indices back to 1
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        if (search.trim()) {
+            navigate(`/admin/users?keyword=${encodeURIComponent(search.trim())}&page=1`);
+        } else {
+            navigate(`/admin/users?page=1`);
+        }
+    };
 
     // Action handler to trigger the deletion mutation with a custom confirmation toast alert
     const deleteUserHandler = (id) => {
@@ -49,21 +69,19 @@ const ListUsers = () => {
                     Are you sure you want to delete this user account?
                 </p>
                 <div className="d-flex justify-content-end gap-2 mt-3">
-                    {/* Cancel Button */}
                     <button 
                         className="btn btn-sm btn-light"
                         style={{ border: "1px solid #ddd", padding: "4px 12px" }}
-                        onClick={() => toast.dismiss(t.id)} // Closes the alert safely
+                        onClick={() => toast.dismiss(t.id)} 
                     >
                         Cancel
                     </button>
-                    {/* Confirm Button */}
                     <button 
                         className="btn btn-sm btn-danger"
                         style={{ padding: "4px 12px" }}
                         onClick={() => {
-                            toast.dismiss(t.id); // Dismisses prompt
-                            deleteUser(id);      // Fires the RTK Query mutation
+                            toast.dismiss(t.id); 
+                            deleteUser(id);      
                         }}
                     >
                         Delete
@@ -71,7 +89,7 @@ const ListUsers = () => {
                 </div>
             </div>
         ), {
-            duration: Infinity, // Keeps the custom alert visible until actioned
+            duration: Infinity, 
             position: 'top-center',
             style: {
                 minWidth: '320px',
@@ -84,20 +102,8 @@ const ListUsers = () => {
 
     if (isLoading) return <Loader />;
 
-    // Filter across User ID, Name, Email, and Role
-    const allUsers =
-        data?.users?.filter((user) => {
-            const searchText = search.toLowerCase();
-
-            const searchableData = `
-                ${user?._id}
-                ${user?.name}
-                ${user?.email}
-                ${user?.role}
-            `.toLowerCase();
-
-            return searchableData.includes(searchText);
-        }) || [];
+    // Read paginated values from data payload safely
+    const allUsers = data?.users || [];
 
     return (
         <>
@@ -106,24 +112,31 @@ const ListUsers = () => {
             <div className="container">
                 <h3 className="my-4">All Users</h3>
 
-                {/* Search + Entries */}
+                {/* Search Form + Entries Metrics UI Layout Row */}
                 <div className="row align-items-center mb-3">
                     {/* Total Entries */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
-                            Total Entries: {allUsers.length}
+                            Total Entries: {data?.filteredUsersCount || allUsers.length}
                         </h6>
                     </div>
 
-                    {/* Search Field */}
+                    {/* Search Field packaged into Form blocks */}
                     <div className="col-md-6">
-                        <input
-                            type="text"
-                            className="form-control"
-                            placeholder="Search by ID, name, email or role..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
+                        <form onSubmit={handleSearchSubmit}>
+                            <div className="input-group">
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="Search by name, email, ID..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                                <button className="btn btn-primary btn-sm" type="submit">
+                                    <i className="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -155,7 +168,6 @@ const ListUsers = () => {
                                         </span>
                                     </td>
                                     <td>
-                                        {/* Edit User/Role Route */}
                                         <Link
                                             to={`/admin/users/${user?._id}`}
                                             className="btn btn-outline-primary btn-sm"
@@ -163,7 +175,6 @@ const ListUsers = () => {
                                             <i className="fa fa-pencil"></i>
                                         </Link>
 
-                                        {/* Delete User Action Button with Confirmation */}
                                         <button
                                             className="btn btn-outline-danger btn-sm ms-2"
                                             disabled={isDeleteLoading}
@@ -183,6 +194,14 @@ const ListUsers = () => {
                         )}
                     </MDBTableBody>
                 </MDBTable>
+
+                {/* Render CustomPagination under administrative user lists */}
+                <div className="d-flex justify-content-center mt-5">
+                    <CustomPagination
+                        resperpage={data?.resperpage}
+                        filteredProductsCount={data?.filteredUsersCount}
+                    />
+                </div>
             </div>
         </AdminLayout>
         </>

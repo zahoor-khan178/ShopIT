@@ -18,10 +18,16 @@ export const orderApi = createApi({
       invalidatesTags: ["Orders"],
     }),
 
-    MyOrders: builder.query({
-      query: () => `/me/order`,
-      providesTags: ["Orders"],
-    }),
+MyOrders: builder.query({
+  // Transform raw inputs cleanly into safe URL queries
+  query: ({ page = 1, keyword = "", sort = "" } = {}) => {
+    let url = `/me/order?page=${page}`;
+    if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
+    if (sort) url += `&sort=${sort}`;
+    return url;
+  },
+  providesTags: ["Orders"],
+}),
 
     orderDetails: builder.query({
       query: (id) => `/order/${id}`,
@@ -43,11 +49,14 @@ export const orderApi = createApi({
         `/admin/get_sales/?startDate=${startDate}&endDate=${endDate}`,
     }),
 
-    getAdminOrders: builder.query({
-      query: () => `/admin/order`,
-      providesTags: ["Orders"],
-    }),
-
+getAdminOrders: builder.query({
+  query: ({ page = 1, keyword = "" } = {}) => {
+    let url = `/admin/order?page=${page}`;
+    if (keyword) url += `&keyword=${keyword}`;
+    return url;
+  },
+  providesTags: ["Orders"],
+}),
     deleteOrder: builder.mutation({
       query: (id) => ({
         url: `/admin/delete/${id}`,

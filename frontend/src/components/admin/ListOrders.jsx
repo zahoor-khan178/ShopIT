@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
     MDBTable,
     MDBTableHead,
@@ -9,36 +9,59 @@ import Loader from "../layout/Loader";
 import toast from "react-hot-toast";
 import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
-// Import Redux hooks for Admin Orders
 import { useGetAdminOrdersQuery, useDeleteOrderMutation } from "../../redux/API/orderApi";
 import AdminLayout from "../layout/AdminLayout";
+import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
 
 const ListOrders = () => {
-    const { data, isLoading, error } = useGetAdminOrdersQuery();
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+
+    // 1. Read structural tracking params directly from active URL address states
+    const page = searchParams.get("page") || "1";
+    const keyword = searchParams.get("keyword") || "";
+
+    // 2. Initialize local input buffer state synced to the URL parameter string
+    const [search, setSearch] = useState(keyword);
+
+    // 3. Keep local text inputs accurately synchronized with direct navigation alterations
+    useEffect(() => {
+        setSearch(keyword);
+    }, [keyword]);
+
+    // 4. Pass the exact search parameter variables downstream to RTK queries
+    const { data, isLoading, error } = useGetAdminOrdersQuery({ page, keyword });
     
     // Initialize the delete order mutation hook
     const [deleteOrder, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteOrderMutation();
 
-    const [search, setSearch] = useState("");
     const dispatch = useDispatch();
-    const navigate = useNavigate();
 
     useEffect(() => {
         if (error) {
             toast.error(error?.data?.message || "Something went wrong");
+            console.log("orderlist error=", error);
         }
 
-        // Handle error response from a deletion attempt
         if (deleteError) {
             toast.error(deleteError?.data?.message || "Failed to delete order");
         }
 
-        // Handle a successful deletion confirmation
         if (isSuccess) {
             toast.success("Order Deleted Successfully");
         }
        
-    }, [error, deleteError, isSuccess, dispatch, navigate]);
+    }, [error, deleteError, isSuccess, dispatch]);
+
+    // 5. Handle manual search text dispatch safely forcing page reset indices back to 1
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        if (search.trim()) {
+            navigate(`/admin/orders?keyword=${encodeURIComponent(search.trim())}&page=1`);
+        } else {
+            navigate(`/admin/orders?page=1`);
+        }
+    };
 
     // Action handler to trigger the mutation with custom confirmation toast alert
     const deleteOrderHandler = (id) => {
@@ -48,21 +71,19 @@ const ListOrders = () => {
                     Are you sure you want to delete this order?
                 </p>
                 <div className="d-flex justify-content-end gap-2 mt-3">
-                    {/* Cancel Button */}
                     <button 
                         className="btn btn-sm btn-light"
                         style={{ border: "1px solid #ddd", padding: "4px 12px" }}
-                        onClick={() => toast.dismiss(t.id)} // Closes the alert safely
+                        onClick={() => toast.dismiss(t.id)}
                     >
                         Cancel
                     </button>
-                    {/* Confirm Button */}
                     <button 
                         className="btn btn-sm btn-danger"
                         style={{ padding: "4px 12px" }}
                         onClick={() => {
-                            toast.dismiss(t.id); // Dismisses prompt
-                            deleteOrder(id);     // Fires the RTK Query mutation
+                            toast.dismiss(t.id);
+                            deleteOrder(id);
                         }}
                     >
                         Delete
@@ -70,7 +91,7 @@ const ListOrders = () => {
                 </div>
             </div>
         ), {
-            duration: Infinity, // Keeps the custom alert visible until actioned
+            duration: Infinity,
             position: 'top-center',
             style: {
                 minWidth: '320px',
@@ -83,19 +104,8 @@ const ListOrders = () => {
 
     if (isLoading) return <Loader />;
 
-    // Filter across Order ID, Payment Status, and Order Status
-    const allOrders =
-        data?.orders?.filter((order) => {
-            const searchText = search.toLowerCase();
-
-            const searchableData = `
-                ${order?._id}
-                ${order?.paymentInfo?.status}
-                ${order?.orderStatus}
-            `.toLowerCase();
-
-            return searchableData.includes(searchText);
-        }) || [];
+    // Extract products natively from the server's clean paginated responses
+    const allOrders = data?.orders || [];
 
     return (
         <>
@@ -104,24 +114,31 @@ const ListOrders = () => {
             <div className="container">
                 <h3 className="my-4">All Orders</h3>
 
-                {/* Search + Entries */}
+                {/* Search Form + Entries Layout */}
                 <div className="row align-items-center mb-3">
-                    {/* Total Entries */}
+                    {/* Total Entries tracking server metrics */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
-                            Total Entries: {allOrders.length}
+                            Total Entries: {data?.filteredOrdersCount || allOrders.length}
                         </h6>
                     </div>
 
-                    {/* Search */}
+                    {/* Form block encapsulation to cleanly submit searches */}
                     <div className="col-md-6">
-                        <input
-                            type="text"
-                            className="form-control"
-                            placeholder="Search orders..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
+                        <form onSubmit={handleSearchSubmit}>
+                            <div className="input-group">
+                                <input
+                                    type="text"
+                                    className="form-control"
+                                    placeholder="Search orders..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                                <button className="btn btn-primary btn-sm" type="submit">
+                                    <i className="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
@@ -159,7 +176,6 @@ const ListOrders = () => {
                                         </span>
                                     </td>
                                     <td>
-                                        {/* Process/Edit Order Status */}
                                         <Link
                                             to={`/admin/update/${order?._id}`}
                                             className="btn btn-outline-primary btn-sm"
@@ -167,7 +183,6 @@ const ListOrders = () => {
                                             <i className="fa fa-pencil"></i>
                                         </Link>
 
-                                        {/* Delete Action Button with Confirmation Trigger */}
                                         <button
                                             className="btn btn-outline-danger btn-sm ms-2"
                                             disabled={isDeleteLoading}
@@ -187,6 +202,14 @@ const ListOrders = () => {
                         )}
                     </MDBTableBody>
                 </MDBTable>
+
+                {/* Render CustomPagination below layout structure */}
+                <div className="d-flex justify-content-center mt-5">
+                    <CustomPagination
+                        resperpage={data?.resperpage}
+                        filteredProductsCount={data?.filteredOrdersCount} // Feeds count dynamically
+                    />
+                </div>
             </div>
         </AdminLayout>
         </>

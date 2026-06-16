@@ -104,10 +104,14 @@ export const userApi = createApi({
     }),
 
 
-    getAdminUsers: builder.query({
-      query: () => "/admin/users",
-      providesTags: ["User"],
-    }),
+getAdminUsers: builder.query({
+  query: ({ page = 1, keyword = "" } = {}) => {
+    let url = `/admin/users?page=${page}`;
+    if (keyword) url += `&keyword=${keyword}`;
+    return url;
+  },
+  providesTags: ["User"],
+}),
 
 
     getUserDetails: builder.query({

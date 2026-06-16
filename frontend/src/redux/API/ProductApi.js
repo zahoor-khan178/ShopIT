@@ -49,9 +49,12 @@ export const productApi = createApi({
 
 
     getAdminProducts: builder.query({
-      query: () => `/admin/products`,
+      query: ({ page = 1, keyword = "" } = {}) => {
+        let url = `/admin/products?page=${page}`;
+        if (keyword) url += `&keyword=${keyword}`;
+        return url;
+      },
       providesTags: ["AdminProducts"]
-
     }),
 
 
@@ -105,7 +108,7 @@ export const productApi = createApi({
 
 
 
-        deleteProductImage: builder.mutation({
+    deleteProductImage: builder.mutation({
       query({ id, body }) {
 
         return {
@@ -129,16 +132,20 @@ export const productApi = createApi({
           method: "DELETE",
         }
       },
-      
+
       invalidatesTags: ["AdminProducts", "Product"]
     }),
 
 
-    getProductReviews: builder.query({
-      // FIX: Appended id template variable mapping to fetch product details correctly
-      query: (id) => `/reviews?id=${id}`,
-      providesTags: ["Reviews"],
-    }),
+getProductReviews: builder.query({
+  // Accept parameter variables to update requests cleanly
+  query: ({ id, page = 1, keyword = "" }) => {
+    let url = `/reviews?id=${id}&page=${page}`;
+    if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
+    return url;
+  },
+  providesTags: ["Reviews"],
+}),
 
     deleteProductReview: builder.mutation({
       // FIX: Deconstructed payload parameters into URL query tags matching your backend structure

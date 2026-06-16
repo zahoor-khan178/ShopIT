@@ -3,6 +3,7 @@ import catchAsyncError from "../middlewares/catchAsyncError.js";
 import Errorhandler from "../utils/errorhandler.js";
 import Order from "../models/order.js";
 import Product from "../models/product.js";
+import apiFilter from "../utils/apiFilter.js";
 
 // create new order => /api/v1/order/new
 
@@ -51,34 +52,70 @@ export const getOrderDetails = catchAsyncError(async (req, res, next) => {
 
 
 // get current user orders  => /api/v1/me/order
-
 export const myOrders = catchAsyncError(async (req, res, next) => {
+    const resperpage = 8;
 
+    // 1. Initialize API Filter directly tracking the logged-in user's orders
+    const baseQuery = Order.find({ user: req.user._id });
+    
+    // 2. Feed base query and incoming request variables into the builder utility
+    const apifilter = new apiFilter(baseQuery, req.query).search().filters();
 
+    // 3. Capture totals matching filter strings prior to paginating segments
+    const filteredOrdersCount = await apifilter.query.clone().countDocuments();
 
-    const orders = await Order.find({ user: req.user._id });
+    // 4. Implement conditional sort parameter mapping matching user table clicks
+    if (req.query.sort === "asc" || req.query.sort === "desc") {
+        apifilter.query = apifilter.query.sort({ totalAmount: req.query.sort });
+    } else {
+        // Fallback default: display newly generated order paths first
+        apifilter.query = apifilter.query.sort({ createdAt: -1 });
+    }
 
+    // 5. Slice query payloads safely via page segment markers
+    apifilter.pagination(resperpage);
+    const orders = await apifilter.query;
 
+    if (!orders) {
+        return next(new Errorhandler("No order logs found for account record", 404));
+    }
 
-
+    // 6. Expose structural metadata properties downstream
     res.status(200).json({
+        resperpage,
+        filteredOrdersCount,
         orders,
-    })
-
+    });
 });
 
 
-// get get all orders  => /api/v1/admin/order
-
+// get all orders  => /api/v1/admin/order
 export const allOrders = catchAsyncError(async (req, res, next) => {
+    // 1. Define how many items to display per page for the admin view
+    const resperpage = 8;
 
-    const orders = await Order.find();
+    // 2. Initialize apiFilter with the Order model and incoming request query tracking
+    const apifilter = new apiFilter(Order, req.query).search().filters();
 
+    // 3. Obtain total matching documents count before slicing for pagination
+    const filteredOrdersCount = await apifilter.query.clone().countDocuments();
 
+    // 4. Apply skip offsets using standard pagination logic
+    apifilter.pagination(resperpage);
+
+    // 5. Execute the final filtered/paginated query matching criteria
+    const orders = await apifilter.query.clone();
+
+    if (!orders) {
+        return next(new Errorhandler("Orders not found", 404));
+    }
+
+    // 6. Send the payload structure back matching the frontend contract expectancies
     res.status(200).json({
+        resperpage,
+        filteredOrdersCount,
         orders,
-    })
-
+    });
 });
 
 
