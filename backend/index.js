@@ -59,6 +59,14 @@ import AauthRoutes from './routes/Auth.js';
 import OrderRoutes from './routes/order.js';
 import paymentRoutes from './routes/payment.js';
 
+// Root route health check
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ITShop Backend Server is running successfully!"
+  });
+});
+
 app.use('/api/v1', products);
 app.use('/api/v1', AauthRoutes);
 app.use('/api/v1', OrderRoutes);
