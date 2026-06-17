@@ -1,7 +1,5 @@
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
 
-dotenv.config({ path: "backend/config/config.env" });
 
 // Create a global cache to reuse the connection pool across serverless invocations
 let cached = global.mongoose;
