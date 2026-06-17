@@ -58,7 +58,7 @@ app.use(cors({
   optionsSuccessStatus: 204  // Provide a clean return status for older browsers
 }));
 
-connectDatabase();
+
 
 const port = process.env.PORT || 4000;
 
@@ -73,6 +73,16 @@ app.get('/', (req, res) => {
     success: true,
     message: "ITShop Backend Server is running successfully!"
   });
+});
+
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDatabase(); // Intercepts requests and ensures the database is ready
+    next();
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.use('/api/v1', products);
