@@ -1,114 +1,146 @@
-import express from "express";
-import dotenv from "dotenv";
-import cookieParser from "cookie-parser";
-import cors from "cors";
+import express from 'express';
+import dotenv from 'dotenv';
+dotenv.config({ path: "backend/config/config.env" });
 
-import { connectDatabase } from "./config/dbConnect.js";
-import errormiddleware from "./middlewares/errormiddleware.js";
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
 
-import products from "./routes/products.js";
-import authRoutes from "./routes/Auth.js";
-import orderRoutes from "./routes/order.js";
-import paymentRoutes from "./routes/payment.js";
+import { connectDatabase } from './config/dbConnect.js';
+import errormiddleware from './middlewares/errormiddleware.js';
 
-// ========================
-// ENV
-// ========================
-if (process.env.NODE_ENV !== "production") {
-  dotenv.config({ path: "backend/config/config.env" });
-}
+import products from './routes/products.js';
+import AauthRoutes from './routes/Auth.js';
+import OrderRoutes from './routes/order.js';
+import paymentRoutes from './routes/payment.js';
 
 // ========================
-// CREATE APP
+// Handle Uncaught Exceptions
+// ========================
+process.on("uncaughtException", (err) => {
+  console.error(`Uncaught Exception Error: ${err.message}`);
+
+  if (process.env.NODE_ENV !== "PRODUCTION") {
+    process.exit(1);
+  }
+});
+
+// ========================
+// Initialize Express
 // ========================
 const app = express();
 
 // ========================
-// CORS
+// Database Connection
 // ========================
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      const allowed = [
-        process.env.FRONTEND_URL,
-        "http://localhost:3000",
-      ].filter(Boolean);
-
-      if (!origin) return callback(null, true);
-
-      if (allowed.includes(origin)) return callback(null, true);
-
-      if (origin && origin.endsWith(".vercel.app")) {
-        return callback(null, true);
-      }
-
-      return callback(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
+connectDatabase()
+  .then(() => {
+    console.log("Database initialized successfully.");
   })
-);
+  .catch((err) => {
+    console.error("Database connection failed:", err.message);
+  });
 
 // ========================
-// MIDDLEWARES
+// Middleware
 // ========================
 app.use(cookieParser());
-app.use(express.json({ limit: "10mb" }));
-app.use(express.urlencoded({ extended: true }));
 
-// Stripe webhook raw body
+// Stripe Webhook
 app.use(
   "/api/v1/payment/webhook",
   express.raw({ type: "application/json" })
 );
 
-// ========================
-// DB CONNECTION MIDDLEWARE (CRITICAL FIX)
-// ========================
-app.use(async (req, res, next) => {
-  try {
-    await connectDatabase(); // 🔥 ensures DB ready before any route
-    next();
-  } catch (err) {
-    console.error("DB Error:", err.message);
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed",
-    });
-  }
-});
+// JSON Parser
+app.use(
+  express.json({
+    limit: "10mb",
+    verify: (req, res, buf) => {
+      req.rawBody = buf;
+    },
+  })
+);
+
+// URL Encoded Parser
+app.use(
+  express.urlencoded({
+    extended: true,
+  })
+);
 
 // ========================
-// ROUTES
+// CORS Configuration
+// ========================
+
+
+app.use(cors({
+  origin: [
+    process.env.FRONTEND_URL,
+    'http://localhost:3000'
+  ].filter(Boolean),
+
+  credentials: true,
+
+  methods: [
+    'GET',
+    'POST',
+    'PUT',
+    'DELETE',
+    'OPTIONS'
+  ],
+
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization'
+  ]
+}));
+
+
+// ========================
+// Health Check
 // ========================
 app.get("/", (req, res) => {
-  res.json({
+  res.status(200).json({
     success: true,
-    message: "Backend running 🚀",
+    message: "ITShop Backend Server is running successfully!",
   });
 });
 
-app.use("/api/v1", products);
-app.use("/api/v1", authRoutes);
-app.use("/api/v1", orderRoutes);
-app.use("/api/v1", paymentRoutes);
+// ========================
+// API Routes
+// ========================
+app.use('/api/v1', products);
+app.use('/api/v1', AauthRoutes);
+app.use('/api/v1', OrderRoutes);
+app.use('/api/v1', paymentRoutes);
 
 // ========================
-// ERROR HANDLER
+// Error Middleware
 // ========================
 app.use(errormiddleware);
 
 // ========================
-// GLOBAL ERROR HANDLERS
+// Start Server
 // ========================
-process.on("uncaughtException", (err) => {
-  console.error("Uncaught Exception:", err.message);
+const port = process.env.PORT || 4000;
+
+const server = app.listen(port, () => {
+  console.log(
+    `App is running on port ${port} in ${process.env.NODE_ENV} mode`
+  );
 });
 
+// ========================
+// Handle Unhandled Rejections
+// ========================
 process.on("unhandledRejection", (err) => {
-  console.error("Unhandled Rejection:", err.message);
+  console.error(`Unhandled Rejection Error: ${err.message}`);
+
+  if (process.env.NODE_ENV !== "PRODUCTION" && server) {
+    server.close(() => {
+      process.exit(1);
+    });
+  }
 });
 
-// ========================
-// EXPORT FOR VERCEL
-// ========================
 export default app;

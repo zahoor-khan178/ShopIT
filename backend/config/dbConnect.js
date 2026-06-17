@@ -1,55 +1,61 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
 
-// ===============================
-// Global cache for Vercel serverless
-// ===============================
+dotenv.config({ path: "backend/config/config.env" });
+
+// Create a global cache to reuse the connection pool across serverless invocations
 let cached = global.mongoose;
 
 if (!cached) {
-  cached = global.mongoose = { conn: null, promise: null };
+    cached = global.mongoose = { conn: null, promise: null };
 }
 
-// ===============================
-// DB Connection Function
-// ===============================
 export const connectDatabase = async () => {
-  // 1. If already connected → reuse it
-  if (cached.conn) {
+    // 1. If we already have a live, cached connection, reuse it immediately!
+    if (cached.conn) {
+        return cached.conn;
+    }
+
+    // 2. Determine the correct URI string dynamically
+    let DB_URI = "";
+    const currentEnv = (process.env.NODE_ENV || 'DEVELOPMENT').toUpperCase();
+
+    if (currentEnv === 'DEVELOPMENT') {
+        DB_URI = process.env.DB_LOCAL_URI;
+    } else if (currentEnv === 'PRODUCTION') {
+        DB_URI = process.env.DB_URI || process.env.MONGODB_URI;
+    }
+
+    if (!DB_URI) {
+        DB_URI = process.env.DB_URI || process.env.MONGODB_URI || process.env.DB_LOCAL_URI;
+    }
+
+    if (!DB_URI) {
+        console.error("ERROR: Database URI is not defined in environment variables.");
+        return;
+    }
+
+    // 3. If a connection process isn't already active, start one
+    if (!cached.promise) {
+        const opts = {
+            bufferCommands: false, // Prevents Mongoose from holding onto queries indefinitely when disconnected
+        };
+
+        console.log("Initializing brand new database connection pool...");
+        cached.promise = mongoose.connect(DB_URI, opts).then((mongooseInstance) => {
+            console.log(`MongoDB Database connected successfully with HOST: ${mongooseInstance.connection.host}`);
+            return mongooseInstance;
+        });
+    }
+
+    // 4. Await the database handshake completely before letting Express execute queries
+    try {
+        cached.conn = await cached.promise;
+    } catch (err) {
+        cached.promise = null; // Reset cache on failure so next request can retry fresh
+        console.error(`Database connection error: ${err.message}`);
+        throw err;
+    }
+
     return cached.conn;
-  }
-
-  // 2. Get correct MongoDB URI (clean + safe)
-  const DB_URI =
-    process.env.MONGODB_URI ||
-    process.env.DB_URI ||
-    process.env.DB_LOCAL_URI;
-
-  if (!DB_URI) {
-    throw new Error(
-      "❌ MongoDB URI is missing. Check environment variables."
-    );
-  }
-
-  // 3. If connection not started yet → create promise
-  if (!cached.promise) {
-    console.log("🔄 Connecting to MongoDB...");
-
-    cached.promise = mongoose.connect(DB_URI).then((mongooseInstance) => {
-      console.log(
-        `✅ MongoDB Connected: ${mongooseInstance.connection.host}`
-      );
-      return mongooseInstance;
-    });
-  }
-
-  // 4. Wait for connection to complete
-  try {
-    cached.conn = await cached.promise;
-  } catch (error) {
-    cached.promise = null; // reset on failure
-    console.error("❌ MongoDB connection error:", error.message);
-    throw error;
-  }
-
-  return cached.conn;
 };
