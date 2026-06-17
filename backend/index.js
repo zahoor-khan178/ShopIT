@@ -94,4 +94,8 @@ process.on("unhandledRejection", (err) => {
 
     process.exit();
   })
-})
+});
+
+
+
+export default app;
