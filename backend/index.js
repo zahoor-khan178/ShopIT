@@ -18,95 +18,64 @@ import paymentRoutes from './routes/payment.js';
 // ========================
 process.on("uncaughtException", (err) => {
   console.error(`Uncaught Exception Error: ${err.message}`);
-
-  if (process.env.NODE_ENV !== "PRODUCTION") {
-    process.exit(1);
-  }
+  // In production hosting (like Vercel functions), we avoid process.exit to prevent crashing the serverless container worker
 });
 
 // ========================
-// Initialize Express
+// Initialize Express App
 // ========================
 const app = express();
 
 // ========================
-// Middleware
+// Global Middlewares
 // ========================
 app.use(cookieParser());
 
-// Stripe Webhook
+// Stripe Webhook Parser
 app.use(
   "/api/v1/payment/webhook",
   express.raw({ type: "application/json" })
 );
 
-// JSON Parser
-app.use(
-  express.json({
-    limit: "10mb",
-    verify: (req, res, buf) => {
-      req.rawBody = buf;
-    },
-  })
-);
+// Body Parsers
+app.use(express.json({
+  limit: "10mb",
+  verify: (req, res, buf) => { req.rawBody = buf; }
+}));
+app.use(express.urlencoded({ extended: true }));
 
-// URL Encoded Parser
-app.use(
-  express.urlencoded({
-    extended: true,
-  })
-);
-
-// ========================
-// CORS Configuration
-// ========================
+// Production CORS Alignment
 app.use(cors({
-  origin: [
-    process.env.FRONTEND_URL,
-    'http://localhost:3000'
-  ].filter(Boolean),
-
+  origin: [process.env.FRONTEND_URL].filter(Boolean), // Restricts securely to your specific deployed frontend URL
   credentials: true,
-
-  methods: [
-    'GET',
-    'POST',
-    'PUT',
-    'DELETE',
-    'OPTIONS'
-  ],
-
-  allowedHeaders: [
-    'Content-Type',
-    'Authorization'
-  ]
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
-// ========================
-// Health Check
-// ========================
+// Base Health Check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "ITShop Backend Server is running successfully!",
+    message: "ITShop Production Backend Server is active!",
   });
 });
 
-// ========================
-// Serverless Database Connection Guard
-// ========================
+// ========================================================
+// GLOBAL SERVERLESS DATABASE CONNECTION GUARD (ENTIRE APP)
+// ========================================================
 app.use('/api/v1', async (req, res, next) => {
   try {
-    // This awaits your cached connection pool before hitting any operational controller routes
+    // Intercepts every API request and forces the environment to wait for the handshake
     await connectDatabase();
-    next();
+    next(); // Connection confirmed or loaded instantly from cache, move to routers safely
   } catch (error) {
+    // Forwards database connectivity faults seamlessly to the error middleware
     next(error);
   }
 });
 
 // ========================
-// API Routes
+// Application Route Routing
 // ========================
 app.use('/api/v1', products);
 app.use('/api/v1', AauthRoutes);
@@ -114,19 +83,16 @@ app.use('/api/v1', OrderRoutes);
 app.use('/api/v1', paymentRoutes);
 
 // ========================
-// Error Middleware
+// Error Middleware Pipeline
 // ========================
 app.use(errormiddleware);
 
 // ========================
-// Start Server
+// Boot listener (Local/Vercel backup port)
 // ========================
 const port = process.env.PORT || 4000;
-
-const server = app.listen(port, () => {
-  console.log(
-    `App is running on port ${port} in ${process.env.NODE_ENV} mode`
-  );
+app.listen(port, () => {
+  console.log(`App is serving production routes on port ${port}`);
 });
 
 // ========================
@@ -134,12 +100,6 @@ const server = app.listen(port, () => {
 // ========================
 process.on("unhandledRejection", (err) => {
   console.error(`Unhandled Rejection Error: ${err.message}`);
-
-  if (process.env.NODE_ENV !== "PRODUCTION" && server) {
-    server.close(() => {
-      process.exit(1);
-    });
-  }
 });
 
 export default app;
