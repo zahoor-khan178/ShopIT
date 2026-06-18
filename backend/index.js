@@ -30,6 +30,17 @@ process.on("uncaughtException", (err) => {
 const app = express();
 
 // ========================
+// Database Connection
+// ========================
+connectDatabase()
+  .then(() => {
+    console.log("Database initialized successfully.");
+  })
+  .catch((err) => {
+    console.error("Database connection failed:", err.message);
+  });
+
+// ========================
 // Middleware
 // ========================
 app.use(cookieParser());
@@ -60,6 +71,8 @@ app.use(
 // ========================
 // CORS Configuration
 // ========================
+
+
 app.use(cors({
   origin: [
     process.env.FRONTEND_URL,
@@ -82,6 +95,7 @@ app.use(cors({
   ]
 }));
 
+
 // ========================
 // Health Check
 // ========================
@@ -90,19 +104,6 @@ app.get("/", (req, res) => {
     success: true,
     message: "ITShop Backend Server is running successfully!",
   });
-});
-
-// ========================
-// Serverless Database Connection Guard
-// ========================
-app.use('/api/v1', async (req, res, next) => {
-  try {
-    // This awaits your cached connection pool before hitting any operational controller routes
-    await connectDatabase();
-    next();
-  } catch (error) {
-    next(error);
-  }
 });
 
 // ========================
