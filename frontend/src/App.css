@@ -139,23 +139,25 @@ nav {
 /* Footer */
 /* --- Color Palette Sampled From Your App UI --- */
 :root {
-  --ft-bg-main: #ffffff;          /* Matches your primary page background */
-  --ft-bg-subtle: #f8fafc;        /* Soft gray for section separation/bottom bar */
-  --ft-border: #e2e8f0;           /* Soft border lines separating layout components */
-  --ft-accent: #2563eb;           /* Electric blue used in your badges, buttons, and "Shop" text */
-  --ft-text-heading: #0f172a;     /* Sharp, readable black/dark slate for text headers */
-  --ft-text-body: #475569;        /* Medium dark gray for optimized paragraph readability */
+  --ft-bg-main: #0f172a;      /* Dark navy */
+  --ft-bg-subtle: #1e293b;    /* Slightly lighter navy */
+  --ft-border: #334155;       /* Soft border */
+  --ft-accent: #3b82f6;       /* Bright blue accent */
+  --ft-text-heading: #f8fafc; /* White headings */
+  --ft-text-body: #cbd5e1;    /* Light gray text */
 }
 
-/* Base Footer Configuration */
 .itshop-footer {
-  background-color: var(--ft-bg-main);
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #111827 50%,
+    #1e293b 100%
+  );
   color: var(--ft-text-body);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  padding: 5rem 0 0 0;
   border-top: 1px solid var(--ft-border);
-  margin-top: 4rem; 
-  padding: 5rem 0 0 0;
+  padding: 5rem 0 0;
+  margin-top: 4rem;
 }
 
 .footer-container {
