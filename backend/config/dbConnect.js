@@ -18,7 +18,7 @@ export const connectDatabase = async () => {
 
     // 2. Determine the correct URI string dynamically
     let DB_URI = "";
-    const currentEnv = (process.env.NODE_ENV || 'DEVELOPMENT').toUpperCase();
+    const currentEnv = (process.env.NODE_ENV || 'DEVELOPMENT').trim().toUpperCase();
 
     if (currentEnv === 'DEVELOPMENT') {
         DB_URI = process.env.DB_LOCAL_URI;
