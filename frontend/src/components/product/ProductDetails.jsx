@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useGetProductDetailsQuery } from "../../redux/API/ProductApi.js";
 import Loader from "../layout/Loader.jsx";
 import toast from "react-hot-toast";
@@ -15,6 +15,8 @@ const ProductDetails = () => {
   const [activeImg, setActiveImg] = useState("");
   const [quantity, setQuantity] = useState(1);
   const dispatch = useDispatch();
+
+  const navigate=useNavigate();
 
   const increaseQty = () => {
 
@@ -47,6 +49,7 @@ const ProductDetails = () => {
 
     dispatch(setCartItem(cartItem));
     toast.success("item added to cart");
+    navigatoravigate("/cart");
   };
 
 
