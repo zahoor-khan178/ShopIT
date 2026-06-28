@@ -49,7 +49,7 @@ const ProductDetails = () => {
 
     dispatch(setCartItem(cartItem));
     toast.success("item added to cart");
-    navigatoravigate("/cart");
+    navigate("/cart");
   };
 
 
