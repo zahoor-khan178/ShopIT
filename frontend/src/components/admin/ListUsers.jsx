@@ -11,7 +11,7 @@ import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
 import { useGetAdminUsersQuery, useDeleteUserMutation } from "../../redux/API/userApi";
 import AdminLayout from "../layout/AdminLayout";
-import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
+import CustomPagination from "../layout/CustomPagination"; 
 
 const ListUsers = () => {
     const [searchParams] = useSearchParams();
@@ -112,8 +112,8 @@ const ListUsers = () => {
             <div className="container">
                 <h3 className="my-4">All Users</h3>
 
-                {/* Search Form + Entries Metrics UI Layout Row */}
-                <div className="row align-items-center mb-3">
+                {/* Search Form + Entries Metrics UI Layout Row - Added gy-2 for seamless mobile spacing */}
+                <div className="row align-items-center mb-3 gy-2">
                     {/* Total Entries */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
@@ -140,7 +140,7 @@ const ListUsers = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive>
+                <MDBTable bordered striped hover responsive className="align-middle">
                     <MDBTableHead>
                         <tr>
                             <th>User ID</th>
@@ -155,39 +155,45 @@ const ListUsers = () => {
                         {allUsers.length > 0 ? (
                             allUsers.map((user) => (
                                 <tr key={user?._id}>
-                                    <td style={{ fontSize: "13px" }}>{user?._id}</td>
+                                    {/* Prevent continuous unspaced text lines from breaking mobile table responsive flows */}
+                                    <td style={{ wordBreak: "break-all", minWidth: "150px", fontSize: "13px" }}>
+                                        {user?._id}
+                                    </td>
                                     <td>{user?.name}</td>
-                                    <td>{user?.email}</td>
+                                    <td style={{ wordBreak: "break-word" }}>{user?.email}</td>
                                     <td>
                                         <span className={
                                             user?.role?.toLowerCase() === "admin" 
                                                 ? "text-danger fw-bold" 
-                                                : "text-primary"
+                                                : "text-primary fw-bold"
                                         }>
                                             {user?.role?.toUpperCase()}
                                         </span>
                                     </td>
                                     <td>
-                                        <Link
-                                            to={`/admin/users/${user?._id}`}
-                                            className="btn btn-outline-primary btn-sm"
-                                        >
-                                            <i className="fa fa-pencil"></i>
-                                        </Link>
+                                        {/* FIX: Locks administrative edit and delete actions side-by-side cleanly */}
+                                        <div className="d-flex flex-nowrap gap-2">
+                                            <Link
+                                                to={`/admin/users/${user?._id}`}
+                                                className="btn btn-outline-primary btn-sm"
+                                            >
+                                                <i className="fa fa-pencil"></i>
+                                            </Link>
 
-                                        <button
-                                            className="btn btn-outline-danger btn-sm ms-2"
-                                            disabled={isDeleteLoading}
-                                            onClick={() => deleteUserHandler(user?._id)}
-                                        >
-                                            <i className="fa fa-trash"></i>
-                                        </button>
+                                            <button
+                                                className="btn btn-outline-danger btn-sm"
+                                                disabled={isDeleteLoading}
+                                                onClick={() => deleteUserHandler(user?._id)}
+                                            >
+                                                <i className="fa fa-trash"></i>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="5" className="text-center">
+                                <td colSpan="5" className="text-center text-muted py-3">
                                     No Users Found
                                 </td>
                             </tr>

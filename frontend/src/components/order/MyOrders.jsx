@@ -11,28 +11,24 @@ import toast from "react-hot-toast";
 import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
 import { clearCart } from "../../redux/features/cartSlice";
-import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
+import CustomPagination from "../layout/CustomPagination"; 
 
 const MyOrders = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  // 1. Read structural tracking flags directly from search bar configurations
   const page = searchParams.get("page") || "1";
   const keyword = searchParams.get("keyword") || "";
-  const sortOrder = searchParams.get("sort") || "desc"; // Defers to descending order log view matching ecommerce habits
+  const sortOrder = searchParams.get("sort") || "desc"; 
 
-  // 2. Map structural state inputs directly into your buffered input strings
   const [search, setSearch] = useState(keyword);
   const orderSuccess = searchParams.get("order_success");
 
-  // 3. Keep internal text boxes tracking address updates correctly
   useEffect(() => {
     setSearch(keyword);
   }, [keyword]);
 
-  // 4. Hook navigation conditions clean directly into active API channels
   const { data, isLoading, error } = useMyOrdersQuery({ page, keyword, sort: sortOrder });
 
   useEffect(() => {
@@ -48,17 +44,15 @@ const MyOrders = () => {
 
   if (isLoading) return <Loader />;
 
-  // 5. Intercept sort modification clicks directly within search parameter settings
   const toggleSortHandler = () => {
     const nextSort = sortOrder === "asc" ? "desc" : "asc";
     setSearchParams({
-      page: "1", // Safely fall back to page 1 indices whenever resetting listings sorting hierarchies
+      page: "1", 
       keyword,
       sort: nextSort
     });
   };
 
-  // 6. Explicit text query submissions handling index resetting steps
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setSearchParams({
@@ -77,7 +71,7 @@ const MyOrders = () => {
       <h3 className="my-4">My Orders</h3>
 
       {/* Global Row Wrapper tracking: Filter Strings + Totals + Sort Controls */}
-      <div className="row align-items-center mb-3">
+      <div className="row align-items-center mb-3 gy-2">
         
         {/* Metric Outputs */}
         <div className="col-md-3">
@@ -105,14 +99,14 @@ const MyOrders = () => {
         </div>
 
         {/* Server Driven Ordering Controls Toggle Button */}
-        <div className="col-md-3 text-md-end mt-2 mt-md-0">
-          <button className="btn btn-primary" onClick={toggleSortHandler}>
+        <div className="col-md-3 text-md-end">
+          <button className="btn btn-primary w-100 w-md-auto" onClick={toggleSortHandler}>
             Sort Amount {sortOrder === "asc" ? "↑" : "↓"}
           </button>
         </div>
       </div>
 
-      <MDBTable bordered striped hover responsive>
+      <MDBTable bordered striped hover responsive className="align-middle">
         <MDBTableHead>
           <tr>
             <th>Order ID</th>
@@ -129,7 +123,8 @@ const MyOrders = () => {
           {ordersList.length > 0 ? (
             ordersList.map((order) => (
               <tr key={order?._id}>
-                <td>{order?._id}</td>
+                {/* Wrapped the ID in a code tag/style to prevent raw text from breaking row layout on phones */}
+                <td style={{ wordBreak: "break-all", minWidth: "150px" }}>{order?._id}</td>
                 <td>${order?.totalAmount}</td>
                 <td>
                   <span className={
@@ -150,19 +145,22 @@ const MyOrders = () => {
                   </span>
                 </td>
                 <td>
-                  <Link
-                    to={`/me/order/${order?._id}`}
-                    className="btn btn-primary btn-sm"
-                  >
-                    <i className="fa fa-eye"></i>
-                  </Link>
+                  {/* FIX: Forces actions to stay horizontal and aligned on mobile */}
+                  <div className="d-flex flex-nowrap gap-2">
+                    <Link
+                      to={`/me/order/${order?._id}`}
+                      className="btn btn-primary btn-sm"
+                    >
+                      <i className="fa fa-eye"></i>
+                    </Link>
 
-                  <Link
-                    to={`/invoice/order/${order?._id}`}
-                    className="btn btn-success btn-sm ms-2"
-                  >
-                    <i className="fa fa-print"></i>
-                  </Link>
+                    <Link
+                      to={`/invoice/order/${order?._id}`}
+                      className="btn btn-success btn-sm"
+                    >
+                      <i className="fa fa-print"></i>
+                    </Link>
+                  </div>
                 </td>
               </tr>
             ))

@@ -11,28 +11,23 @@ import MetaData from "../layout/MetaData";
 import { useDispatch } from "react-redux";
 import { useGetAdminOrdersQuery, useDeleteOrderMutation } from "../../redux/API/orderApi";
 import AdminLayout from "../layout/AdminLayout";
-import CustomPagination from "../layout/CustomPagination"; // Added Pagination Import
+import CustomPagination from "../layout/CustomPagination"; 
 
 const ListOrders = () => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
-    // 1. Read structural tracking params directly from active URL address states
     const page = searchParams.get("page") || "1";
     const keyword = searchParams.get("keyword") || "";
 
-    // 2. Initialize local input buffer state synced to the URL parameter string
     const [search, setSearch] = useState(keyword);
 
-    // 3. Keep local text inputs accurately synchronized with direct navigation alterations
     useEffect(() => {
         setSearch(keyword);
     }, [keyword]);
 
-    // 4. Pass the exact search parameter variables downstream to RTK queries
     const { data, isLoading, error } = useGetAdminOrdersQuery({ page, keyword });
     
-    // Initialize the delete order mutation hook
     const [deleteOrder, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteOrderMutation();
 
     const dispatch = useDispatch();
@@ -53,7 +48,6 @@ const ListOrders = () => {
        
     }, [error, deleteError, isSuccess, dispatch]);
 
-    // 5. Handle manual search text dispatch safely forcing page reset indices back to 1
     const handleSearchSubmit = (e) => {
         e.preventDefault();
         if (search.trim()) {
@@ -63,7 +57,6 @@ const ListOrders = () => {
         }
     };
 
-    // Action handler to trigger the mutation with custom confirmation toast alert
     const deleteOrderHandler = (id) => {
         toast((t) => (
             <div style={{ padding: "5px" }}>
@@ -104,7 +97,6 @@ const ListOrders = () => {
 
     if (isLoading) return <Loader />;
 
-    // Extract products natively from the server's clean paginated responses
     const allOrders = data?.orders || [];
 
     return (
@@ -114,8 +106,8 @@ const ListOrders = () => {
             <div className="container">
                 <h3 className="my-4">All Orders</h3>
 
-                {/* Search Form + Entries Layout */}
-                <div className="row align-items-center mb-3">
+                {/* Search Form + Entries Layout - Added gy-2 for stacked mobile spacing */}
+                <div className="row align-items-center mb-3 gy-2">
                     {/* Total Entries tracking server metrics */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
@@ -142,7 +134,7 @@ const ListOrders = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive>
+                <MDBTable bordered striped hover responsive className="align-middle">
                     <MDBTableHead>
                         <tr>
                             <th>Order ID</th>
@@ -156,7 +148,10 @@ const ListOrders = () => {
                         {allOrders.length > 0 ? (
                             allOrders.map((order) => (
                                 <tr key={order?._id}>
-                                    <td>{order?._id}</td>
+                                    {/* Prevent ID hash from breaking layout on small mobile widths */}
+                                    <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
+                                        {order?._id}
+                                    </td>
                                     <td>
                                         <span className={
                                             order?.paymentInfo?.status?.toLowerCase() === "paid" 
@@ -169,33 +164,36 @@ const ListOrders = () => {
                                     <td>
                                         <span className={
                                             order?.orderStatus === "Delivered" 
-                                                ? "text-success" 
-                                                : "text-warning"
+                                                ? "text-success fw-bold" 
+                                                : "text-danger fw-bold"
                                         }>
                                             {order?.orderStatus}
                                         </span>
                                     </td>
                                     <td>
-                                        <Link
-                                            to={`/admin/update/${order?._id}`}
-                                            className="btn btn-outline-primary btn-sm"
-                                        >
-                                            <i className="fa fa-pencil"></i>
-                                        </Link>
+                                        {/* FIX: Keep admin action buttons anchored horizontally without vertical wrapping */}
+                                        <div className="d-flex flex-nowrap gap-2">
+                                            <Link
+                                                to={`/admin/update/${order?._id}`}
+                                                className="btn btn-outline-primary btn-sm"
+                                            >
+                                                <i className="fa fa-pencil"></i>
+                                            </Link>
 
-                                        <button
-                                            className="btn btn-outline-danger btn-sm ms-2"
-                                            disabled={isDeleteLoading}
-                                            onClick={() => deleteOrderHandler(order?._id)}
-                                        >
-                                            <i className="fa fa-trash"></i>
-                                        </button>
+                                            <button
+                                                className="btn btn-outline-danger btn-sm"
+                                                disabled={isDeleteLoading}
+                                                onClick={() => deleteOrderHandler(order?._id)}
+                                            >
+                                                <i className="fa fa-trash"></i>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="4" className="text-center">
+                                <td colSpan="4" className="text-center text-muted py-3">
                                     No Orders Found
                                 </td>
                             </tr>
@@ -207,7 +205,7 @@ const ListOrders = () => {
                 <div className="d-flex justify-content-center mt-5">
                     <CustomPagination
                         resperpage={data?.resperpage}
-                        filteredProductsCount={data?.filteredOrdersCount} // Feeds count dynamically
+                        filteredProductsCount={data?.filteredOrdersCount} 
                     />
                 </div>
             </div>

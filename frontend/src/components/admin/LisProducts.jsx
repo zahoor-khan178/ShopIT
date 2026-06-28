@@ -103,8 +103,8 @@ const ListProducts = () => {
             <div className="container">
                 <h3 className="my-4">All Products</h3>
 
-                {/* Search Form + Entries */}
-                <div className="row align-items-center mb-3">
+                {/* Search Form + Entries Layout - Added gy-2 for clean vertical mobile stacking */}
+                <div className="row align-items-center mb-3 gy-2">
                     {/* Total Entries */}
                     <div className="col-md-3">
                         <h6 className="mb-0">
@@ -131,7 +131,7 @@ const ListProducts = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive>
+                <MDBTable bordered striped hover responsive className="align-middle">
                     <MDBTableHead>
                         <tr>
                             <th>Product ID</th>
@@ -145,37 +145,43 @@ const ListProducts = () => {
                         {allproducts.length > 0 ? (
                             allproducts.map((product) => (
                                 <tr key={product?._id}>
-                                    <td>{product?._id}</td>
+                                    {/* Prevent continuous ID hash string from stretching out the row layout */}
+                                    <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
+                                        {product?._id}
+                                    </td>
                                     <td>{product?.name?.substring(0, 20)}...</td>
                                     <td>{product?.stock}</td>
                                     <td>
-                                        <Link
-                                            to={`/admin/products/${product?._id}`}
-                                            className="btn btn-outline-primary btn-sm"
-                                        >
-                                            <i className="fa fa-pencil"></i>
-                                        </Link>
+                                        {/* FIX: Forces edit, image upload, and delete icons to layout inline horizontally */}
+                                        <div className="d-flex flex-nowrap gap-2">
+                                            <Link
+                                                to={`/admin/products/${product?._id}`}
+                                                className="btn btn-outline-primary btn-sm"
+                                            >
+                                                <i className="fa fa-pencil"></i>
+                                            </Link>
 
-                                        <Link
-                                            to={`/admin/products/${product?._id}/upload_images`}
-                                            className="btn btn-outline-success btn-sm ms-2"
-                                        >
-                                            <i className="fa fa-image"></i>
-                                        </Link>
+                                            <Link
+                                                to={`/admin/products/${product?._id}/upload_images`}
+                                                className="btn btn-outline-success btn-sm"
+                                            >
+                                                <i className="fa fa-image"></i>
+                                            </Link>
 
-                                        <button
-                                            className="btn btn-outline-danger btn-sm ms-2"
-                                            disabled={isDeleteLoading}
-                                            onClick={() => deleteProductHandler(product?._id)}
-                                        >
-                                            <i className="fa fa-trash"></i>
-                                        </button>
+                                            <button
+                                                className="btn btn-outline-danger btn-sm"
+                                                disabled={isDeleteLoading}
+                                                onClick={() => deleteProductHandler(product?._id)}
+                                            >
+                                                <i className="fa fa-trash"></i>
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))
                         ) : (
                             <tr>
-                                <td colSpan="4" className="text-center">
+                                <td colSpan="4" className="text-center text-muted py-3">
                                     No Products Found
                                 </td>
                             </tr>
