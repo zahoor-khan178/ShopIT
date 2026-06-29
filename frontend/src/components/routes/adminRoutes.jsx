@@ -12,6 +12,7 @@ import ProcessOrder from '../admin/ProcessOrder';
 import ListUsers from '../admin/ListUsers';
 import UpdateUser from '../admin/UpdateUser';
 import ProductReviews from '../admin/ProductReviews';
+import ListMessage from '../admin/ListMessage';
 
 const adminRoutes = () => {
 
@@ -71,6 +72,12 @@ const adminRoutes = () => {
             <Route path="/admin/users/:id"
                 element={<ProtectedRoute admin={true}>
                     <UpdateUser/>
+                </ProtectedRoute>} />
+
+
+            <Route path="/admin/messages"
+                element={<ProtectedRoute admin={true}>
+                    <ListMessage/>
                 </ProtectedRoute>} />
         </>
     )

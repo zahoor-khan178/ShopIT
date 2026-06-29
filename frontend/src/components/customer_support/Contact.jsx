@@ -6,6 +6,7 @@ import {
     FaClock
 } from "react-icons/fa";
 import { useSendMessageMutation } from "../../redux/API/contactApi";
+import toast from "react-hot-toast";
 
 const Contact = () => {
 
@@ -28,7 +29,7 @@ const Contact = () => {
                 message
             }).unwrap();
 
-            alert("Message sent successfully!");
+            toast.success("Message sent successfully!");
 
             // Clear form
             setName("");
@@ -39,7 +40,7 @@ const Contact = () => {
         } catch (error) {
 
 
-            alert(error?.data?.message || "Message not sent");
+            toast.error(error?.data?.message || "Message not sent");
         }
     };
 

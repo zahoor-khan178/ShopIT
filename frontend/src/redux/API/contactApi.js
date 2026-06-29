@@ -1,38 +1,44 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
-import {createApi,fetchBaseQuery} from "@reduxjs/toolkit/query/react";
+export const contactApi = createApi({
+    reducerPath: "contactApi",
 
-export const contactApi=createApi({
-
-    reducerPath:"contactApi",
-
-    baseQuery:fetchBaseQuery({
-
-        baseUrl:"/api/v1"
-
+    baseQuery: fetchBaseQuery({
+        baseUrl: "/api/v1",
+        credentials: "include",
     }),
 
-    endpoints:(builder)=>({
+    tagTypes: ["Contact"],
 
-        sendMessage:builder.mutation({
+    endpoints: (builder) => ({
 
-            query:(body)=>({
+        sendMessage: builder.mutation({
+            query: (body) => ({
+                url: "/contact",
+                method: "POST",
+                body,
+            }),
+        }),
 
-                url:"/contact",
+        getAdminContacts: builder.query({
+            query: ({ page = 1, keyword = "" }) =>
+                `/admin/contacts?page=${page}&keyword=${keyword}`,
+            providesTags: ["Contact"],
+        }),
 
-                method:"POST",
+        deleteContact: builder.mutation({
+            query: (id) => ({
+                url: `/admin/contact/${id}`,
+                method: "DELETE",
+            }),
+            invalidatesTags: ["Contact"],
+        }),
 
-                body
-
-            })
-
-        })
-
-    })
-
+    }),
 });
 
 export const {
-
-useSendMessageMutation
-
-}=contactApi;
+    useSendMessageMutation,
+    useGetAdminContactsQuery,
+    useDeleteContactMutation,
+} = contactApi;

@@ -1,20 +1,24 @@
 import { configureStore } from "@reduxjs/toolkit";
+
 import { productApi } from "./API/ProductApi";
 import { authApi } from "./API/AuthApi";
 import { userApi } from "./API/userApi";
 import { orderApi } from "./API/orderApi";
-import userReducer from "./features/userSlice"; 
-import cartReducer from "./features/cartSlice"; 
+import { contactApi } from "./API/contactApi";   // <-- NEW
+
+import userReducer from "./features/userSlice";
+import cartReducer from "./features/cartSlice";
 
 export const store = configureStore({
   reducer: {
-    user: userReducer, 
-    cart: cartReducer, 
+    user: userReducer,
+    cart: cartReducer,
 
     [productApi.reducerPath]: productApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
     [userApi.reducerPath]: userApi.reducer,
     [orderApi.reducerPath]: orderApi.reducer,
+    [contactApi.reducerPath]: contactApi.reducer, // <-- NEW
   },
 
   middleware: (getDefaultMiddleware) =>
@@ -23,5 +27,6 @@ export const store = configureStore({
       authApi.middleware,
       userApi.middleware,
       orderApi.middleware,
+      contactApi.middleware // <-- NEW
     ),
 });

@@ -38,6 +38,12 @@ const AdminLayout = ({ children }) => {
             url: "/admin/reviews",
             icon: "fas fa-star",
         },
+
+        {
+            name: "Messages",
+            url: "/admin/messages",
+            icon: "fas fa-envelope",
+        },
     ];
 
     return (

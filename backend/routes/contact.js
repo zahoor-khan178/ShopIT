@@ -1,22 +1,52 @@
 import express from "express";
 
 import {
-
-createContact,
-getAllContacts,
-deleteContact,
-markAsRead
-
+    createContact,
+    getAllContacts,
+    getSingleContact,
+    deleteContact,
+    markAsRead,
 } from "../controllers/contactcontroller.js";
 
-const router=express.Router();
+import {
+    isAuthenticatedUser,
+    AuthorizeRoles,
+} from "../middlewares/auth.js";
 
-router.post("/contact",createContact);
+const router = express.Router();
 
-router.get("/admin/contact",getAllContacts);
 
-router.delete("/admin/contact/:id",deleteContact);
+// Customer
+router.post("/contact", createContact);
 
-router.put("/admin/contact/:id",markAsRead);
+
+// Admin
+router.get(
+    "/admin/contacts",
+    isAuthenticatedUser,
+    AuthorizeRoles("admin"),
+    getAllContacts
+);
+
+router.get(
+    "/admin/contact/:id",
+    isAuthenticatedUser,
+    AuthorizeRoles("admin"),
+    getSingleContact
+);
+
+router.put(
+    "/admin/contact/:id",
+    isAuthenticatedUser,
+    AuthorizeRoles("admin"),
+    markAsRead
+);
+
+router.delete(
+    "/admin/contact/:id",
+    isAuthenticatedUser,
+    AuthorizeRoles("admin"),
+    deleteContact
+);
 
 export default router;
