@@ -722,3 +722,37 @@ nav {
   border-radius: 0.3rem;
   color: #fa9c23;
 }
+
+
+
+
+/* Shipping and Returns */
+
+.card {
+    transition: all 0.3s ease;
+    border-radius: 15px;
+    padding-left: 10px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.12) !important;
+    
+}
+
+
+/* FAQs */
+
+.accordion-button:not(.collapsed) {
+    background: #0d6efd;
+    color: white;
+}
+
+.list-group-item {
+    border: none;
+    padding: 14px 0;
+}
+
+h1 {
+    letter-spacing: 1px;
+}

@@ -22,6 +22,11 @@ import PaymentMethod from '../cart/PaymentMethod';
 import MyOrders from '../order/MyOrders';
 import OrderDetails from '../order/OrderDetails';
 import Invoice from '../invoice/Invoice';
+import ShippingReturn from '../customer_support/ShippingReturn';
+import FAQ from '../customer_support/FAQ';
+import WarrantyInfo from '../customer_support/WarrantyInfo';
+import Contact from '../customer_support/Contact';
+
 
 
 const userRoutes = () => {
@@ -46,6 +51,10 @@ const userRoutes = () => {
             <Route path="/me/order" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
             <Route path="/me/order/:id" element={<ProtectedRoute><OrderDetails /></ProtectedRoute>} />
             <Route path="/invoice/order/:id" element={<ProtectedRoute><Invoice /></ProtectedRoute>} />
+            <Route path="/shipping-policy" element={<ProtectedRoute><ShippingReturn/></ProtectedRoute>} />
+            <Route path="/faq" element={<ProtectedRoute><FAQ/></ProtectedRoute>} />
+            <Route path="/warranty" element={<ProtectedRoute><WarrantyInfo/></ProtectedRoute>} />
+            <Route path="/contact" element={<ProtectedRoute><Contact/></ProtectedRoute>} />
         </>
     )
 };

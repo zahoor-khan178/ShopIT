@@ -24,10 +24,10 @@ const Footer = () => {
           <div className="col-12 col-sm-6 col-md-3 col-lg-2 footer-col">
             <h4 className="footer-title">Shop Categories</h4>
             <ul className="footer-info-list">
-              <li><Link to="/search?category=Laptops">Laptops & PCs</Link></li>
-              <li><Link to="/search?category=Components">PC Components</Link></li>
-              <li><Link to="/search?category=Gaming">Gaming Gear</Link></li>
-              <li><Link to="/search?category=Accessories">Accessories</Link></li>
+              <li><Link to="/?category=Laptops">Laptops & PCs</Link></li>
+              <li><Link to="/?category=Electronics">Electronics</Link></li>
+              <li><Link to="/?category=Cameras">Cameras</Link></li>
+              <li><Link to="/?category=Accessories">Accessories</Link></li>
             </ul>
           </div>
 

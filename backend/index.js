@@ -12,6 +12,7 @@ import products from './routes/products.js';
 import AauthRoutes from './routes/Auth.js';
 import OrderRoutes from './routes/order.js';
 import paymentRoutes from './routes/payment.js';
+import contactRoutes from "./routes/contact.js";
 
 // ========================
 // Handle Uncaught Exceptions
@@ -81,6 +82,7 @@ app.use('/api/v1', products);
 app.use('/api/v1', AauthRoutes);
 app.use('/api/v1', OrderRoutes);
 app.use('/api/v1', paymentRoutes);
+app.use("/api/v1",contactRoutes);
 
 // ========================
 // Error Middleware Pipeline
