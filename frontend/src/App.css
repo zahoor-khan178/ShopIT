@@ -142,13 +142,12 @@ nav {
   flex-direction: column;
 }
 
-/* Footer */
-/* --- Color Palette Sampled From Your App UI --- */
+/* Footer Custom Stylesheet */
 :root {
   --ft-bg-main: #0f172a;      /* Dark navy */
   --ft-bg-subtle: #1e293b;    /* Slightly lighter navy */
   --ft-border: #334155;       /* Soft border */
-  --ft-accent: #3b82f6;       /* Bright blue accent */
+  --ft-accent: #ffb100;       /* Changed to match your screenshot's yellow/orange theme */
   --ft-text-heading: #f8fafc; /* White headings */
   --ft-text-body: #cbd5e1;    /* Light gray text */
 }
@@ -162,22 +161,15 @@ nav {
   );
   color: var(--ft-text-body);
   border-top: 1px solid var(--ft-border);
-  padding: 5rem 0 0;
+  padding: 4rem 0 0;
   margin-top: 4rem;
+  width: 100%;
 }
 
 .footer-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 2fr;
-  gap: 3rem;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
+  padding: 0 1.5rem;
 }
 
 /* Brand Section Styling */
@@ -190,7 +182,7 @@ nav {
 }
 
 .footer-logo span {
-  color: var(--ft-accent); /* Vibrant blue matching your ITShop logo branding */
+  color: var(--ft-accent); 
 }
 
 .footer-desc {
@@ -198,12 +190,6 @@ nav {
   line-height: 1.6;
   font-size: 0.95rem;
   margin: 0 0 1.5rem 0;
-}
-
-.footer-social-text {
-  color: var(--ft-text-body);
-  font-size: 0.88rem;
-  font-weight: 500;
 }
 
 /* Section Title Headers */
@@ -214,7 +200,7 @@ nav {
   color: var(--ft-text-heading);
 }
 
-/* Pure Information Text Rows */
+/* Link List Styling */
 .footer-info-list {
   list-style: none;
   padding: 0;
@@ -223,14 +209,23 @@ nav {
 
 .footer-info-list li {
   margin-bottom: 0.8rem;
-  color: var(--ft-text-body);
-  font-size: 0.95rem;
+}
+
+/* Custom link override to respect your color variables */
+.footer-info-list a {
+  color: var(--ft-text-body) !important;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-info-list a:hover {
+  color: var(--ft-accent) !important;
 }
 
 /* Bottom Copyright and Meta Bar */
 .footer-bottom {
   background-color: var(--ft-bg-subtle);
-  margin-top: 5rem;
+  margin-top: 4rem;
   padding: 1.5rem 0;
   border-top: 1px solid var(--ft-border);
 }
@@ -238,50 +233,23 @@ nav {
 .footer-bottom-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  padding: 0 1.5rem;
   color: var(--ft-text-body);
   font-size: 0.88rem;
 }
 
-.footer-bottom-info {
-  display: flex;
-  gap: 1rem;
-  font-weight: 500;
+.footer-bottom-info a {
+  color: var(--ft-text-body) !important;
+  text-decoration: none;
+}
+
+.footer-bottom-info a:hover {
+  color: var(--ft-accent) !important;
 }
 
 .footer-bottom-info .separator {
   color: var(--ft-border);
 }
-
-/* --- Media Queries for Responsive Handling --- */
-@media (max-width: 968px) {
-  .footer-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .footer-container {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-  
-  .footer-bottom-content {
-    flex-direction: column;
-    text-align: center;
-  }
-  
-  .footer-bottom-info {
-    justify-content: center;
-  }
-}
-
 /* Product Details Page */
 #product_id {
   color: grey;
