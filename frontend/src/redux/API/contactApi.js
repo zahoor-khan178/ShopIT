@@ -4,7 +4,6 @@ import { baseQueryWithAuth } from "./baseQueryWithAuth";
 export const contactApi = createApi({
     reducerPath: "contactApi",
 
-
     baseQuery: baseQueryWithAuth,
 
     tagTypes: ["Contact"],
@@ -39,6 +38,27 @@ export const contactApi = createApi({
         }),
 
         // ==========================
+        // Admin - Get Single Contact
+        // ==========================
+        getSingleContact: builder.query({
+            query: (id) => `/admin/contact/${id}`,
+            providesTags: (result, error, id) => [
+                { type: "Contact", id },
+            ],
+        }),
+
+        // ==========================
+        // Admin - Mark As Read
+        // ==========================
+        markAsRead: builder.mutation({
+            query: (id) => ({
+                url: `/admin/contact/${id}`,
+                method: "PUT",
+            }),
+            invalidatesTags: ["Contact"],
+        }),
+
+        // ==========================
         // Admin - Delete Contact
         // ==========================
         deleteContact: builder.mutation({
@@ -55,5 +75,7 @@ export const contactApi = createApi({
 export const {
     useSendMessageMutation,
     useGetAdminContactsQuery,
+    useGetSingleContactQuery,
+    useMarkAsReadMutation,
     useDeleteContactMutation,
 } = contactApi;
