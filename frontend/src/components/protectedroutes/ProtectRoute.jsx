@@ -1,17 +1,12 @@
 import { Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { useGetMeQuery } from "../../redux/API/userApi";
 import Loader from "../layout/Loader";
 
 const ProtectedRoute = ({ admin, children }) => {
+    const { isAuthenticated, user } = useSelector((state) => state.user);
 
-    const { isAuthenticated, user } = useSelector(
-        (state) => state.user
-    );
-
-    const { isLoading } = useGetMeQuery();
-
-    if (isLoading) {
+    // If authentication is still being resolved by App.jsx, show loader
+    if (isAuthenticated === undefined) {
         return <Loader />;
     }
 
@@ -20,7 +15,6 @@ const ProtectedRoute = ({ admin, children }) => {
     }
 
     if (admin) {
-
         if (!user) {
             return <Loader />;
         }

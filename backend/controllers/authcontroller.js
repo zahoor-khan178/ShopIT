@@ -204,15 +204,18 @@ export const forgotPassword = catchAsyncError(async (req, res, next) => {
 // @desc    Reset password using valid token
 // @route   PUT /api/v1/password/reset/:token
 export const resetPassword = catchAsyncError(async (req, res, next) => {
+
+    // 💡 NEW: Guard against resetting via token if an active session is running
+    if (req.cookies?.token || req.headers.authorization) {
+        return next(new Errorhandler("You are already logged in. Please change your password from your profile settings.", 400));
+    }
     const resetPasswordToken = crypto.createHash("sha256").update(req.params.token).digest("hex");
     
-    // Adjusted to target your schema standard configuration field
+    // Target the exact schema field matching your model configuration
     const user = await User.findOne({
         resetPasswordToken,
-        resetPasswordExpire: { $gt: Date.now() }
+        resetPasswordExpired: { $gt: Date.now() }
     });
-
-    console.log("user:",user);
 
     if (!user) {
         return next(new Errorhandler("Password reset token is invalid or has expired", 400));
@@ -225,7 +228,7 @@ export const resetPassword = catchAsyncError(async (req, res, next) => {
     // Set new password (the pre-save hook on the model will handle hashing)
     user.password = req.body.password;
     user.resetPasswordToken = undefined;
-    user.resetPasswordExpire = undefined;
+    user.resetPasswordExpired = undefined; // Matches your schema completely now!
 
     await user.save();
 

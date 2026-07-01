@@ -104,7 +104,7 @@ export const userApi = createApi({
           body,
         }
       },
-      invalidatesTags: ["User"]
+      
     }),
 
     getAdminUsers: builder.query({
