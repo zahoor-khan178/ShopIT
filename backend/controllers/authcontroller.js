@@ -127,8 +127,11 @@ export const loginUser = catchAsyncError(async (req, res, next) => {
 // @route   GET /api/v1/logout
 export const logoutUser = catchAsyncError(async (req, res, next) => {
     res.cookie("token", null, {
-        expires: new Date(Date.now()),
-        httpOnly: true
+        expires: new Date(Date.now()), // Forces immediate expiration
+        httpOnly: true,                // Matches production security posture
+        path: '/',                     // Ensures alignment with root path mapping
+        sameSite: "none",              // 💡 CRITICAL: Must be explicitly declared for cross-domain cleanup
+        secure: true                   // 💡 CRITICAL: Required for sameSite: "none" to pass browser checks
     });
 
     res.status(200).json({
