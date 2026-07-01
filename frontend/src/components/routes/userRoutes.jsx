@@ -8,6 +8,7 @@ import Home from "../layout/Home";
 import ProductDetails from '../product/ProductDetails';
 import Login from '../Auth/Login'
 import Register from '../Auth/Register';
+import VerifyEmail from "../Auth/VerifyEmail";
 import Profile from '../user/Profile';
 import UpdateProfile from '../user/UpdateProfile';
 import UploadAvatar from '../user/UploadAvatar';
@@ -38,6 +39,7 @@ const userRoutes = () => {
             <Route path="/product/:id" element={<ProtectedRoute><ProductDetails /></ProtectedRoute>} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/verify-email/:token" element={<VerifyEmail />} />
             <Route path="/me/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
             <Route path="/me/Update_Profile" element={<ProtectedRoute><UpdateProfile /></ProtectedRoute>} />
             <Route path="/me/upload_avatar" element={<ProtectedRoute><UploadAvatar /></ProtectedRoute>} />

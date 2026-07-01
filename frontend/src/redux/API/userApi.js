@@ -1,9 +1,6 @@
-
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { setisAuthenticated, setUser } from '../features/userSlice';
 import { baseQueryWithAuth } from "./baseQueryWithAuth";
-// import { uploadAvatar } from '../../../../backend/controllers/authcontroller';
-
 
 export const userApi = createApi({
   reducerPath: "userApi",
@@ -16,7 +13,6 @@ export const userApi = createApi({
       query: () => ({
         url: "/me",
       }),
-
 
       transformResponse: (result) => result.user,
 
@@ -34,10 +30,30 @@ export const userApi = createApi({
       providesTags: ["User"]
     }),
 
+    // --- ADDED: Email Verification Mutation ---
+    verifyEmail: builder.mutation({
+      query: (token) => ({
+        url: `/verify-email/${token}`,
+        method: "GET",
+      }),
+      // Automatically synchronize authentication state directly into Redux store
+      async onQueryStarted(args, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          
+          if (data?.user) {
+            dispatch(setUser(data.user));
+            dispatch(setisAuthenticated(true));
+          }
+        } catch (error) {
+          console.log("RTK Query verification error hooks handler:", error);
+        }
+      },
+      invalidatesTags: ["User"]
+    }),
+
     updateProfile: builder.mutation({
-
       query(body) {
-
         return {
           url: "/me/update/profile",
           method: "PUT",
@@ -47,11 +63,8 @@ export const userApi = createApi({
       invalidatesTags: ["User"]
     }),
 
-
     uploadAvatar: builder.mutation({
-
       query(body) {
-
         return {
           url: "/me/upload_avatar",
           method: "PUT",
@@ -61,11 +74,8 @@ export const userApi = createApi({
       invalidatesTags: ["User"]
     }),
 
-
     updatePassword: builder.mutation({
-
       query(body) {
-
         return {
           url: "/password/update",
           method: "PUT",
@@ -75,11 +85,8 @@ export const userApi = createApi({
       invalidatesTags: ["User"]
     }),
 
-
     forgotPassword: builder.mutation({
-
       query(body) {
-
         return {
           url: "/password/forgot",
           method: "POST",
@@ -89,11 +96,8 @@ export const userApi = createApi({
       invalidatesTags: ["User"]
     }),
 
-
     resetPassword: builder.mutation({
-
       query({ token, body }) {
-
         return {
           url: `/password/reset/${token}`,
           method: "PUT",
@@ -103,16 +107,14 @@ export const userApi = createApi({
       invalidatesTags: ["User"]
     }),
 
-
-getAdminUsers: builder.query({
-  query: ({ page = 1, keyword = "" } = {}) => {
-    let url = `/admin/users?page=${page}`;
-    if (keyword) url += `&keyword=${keyword}`;
-    return url;
-  },
-  providesTags: ["User"],
-}),
-
+    getAdminUsers: builder.query({
+      query: ({ page = 1, keyword = "" } = {}) => {
+        let url = `/admin/users?page=${page}`;
+        if (keyword) url += `&keyword=${keyword}`;
+        return url;
+      },
+      providesTags: ["User"],
+    }),
 
     getUserDetails: builder.query({
       query: (id) => `/admin/users/${id}`,
@@ -128,8 +130,6 @@ getAdminUsers: builder.query({
       invalidatesTags: ["User"],
     }),
 
-
-    // Delete a user
     deleteUser: builder.mutation({
       query: (id) => ({
         url: `/admin/users/${id}`,
@@ -138,17 +138,12 @@ getAdminUsers: builder.query({
       invalidatesTags: ["User"],
     }),
 
-
   }),
-
-
-
-
 });
-
 
 export const {
   useGetMeQuery,
+  useVerifyEmailMutation, // Export the newly generated mutation hook
   useUpdateProfileMutation,
   useUploadAvatarMutation,
   useUpdatePasswordMutation,
@@ -158,5 +153,4 @@ export const {
   useGetUserDetailsQuery,
   useUpdateUserMutation,
   useDeleteUserMutation,
-
 } = userApi;

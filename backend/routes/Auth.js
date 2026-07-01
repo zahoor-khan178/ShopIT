@@ -5,12 +5,14 @@
 import { 
        registerUser,loginUser,logoutUser,forgotPassword,resetPassword, 
           getUserProfile,updatePassword, updateProfile,getAllUsers,
-           getUserDetails,updateUser, deleteUser, uploadAvatar
+           getUserDetails,updateUser, deleteUser, uploadAvatar,
+           verifyEmail
         } from '../controllers/authcontroller.js';
         
  const router=express.Router();
  
  router.route("/register").post(registerUser);
+ router.route('/verify-email/:token').get(verifyEmail);
  router.route("/login").post(loginUser);
  router.route("/logout").post(logoutUser);
  router.route("/password/forgot").post(forgotPassword);

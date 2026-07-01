@@ -1,26 +1,26 @@
-
 import nodemailer from 'nodemailer';
 
-const sendEmail=async(options)=>{
+const sendEmail = async (options) => {
 
-    const transport = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: process.env.SMTP_PORT,
-  auth: {
-    user: process.env.SMTP_EMAIL,
-    pass: process.env.SMTP_PASSWORD,
-  }
-});
+  const transport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port: process.env.SMTP_PORT,
+    auth: {
+      user: process.env.SMTP_EMAIL,
+      pass: process.env.SMTP_PASSWORD,
+    }
+  });
 
-const message={
+  const message = {
+    from: `${process.env.SMTP_FROM_NAME} <${process.env.SMTP_FROM_EMAIL}>`,
+    to: options.email,
+    subject: options.subject,
+    // Falls back to options.message if options.html isn't provided (keeps your password reset working)
+    text: options.message, 
+    html: options.html || options.message, 
+  };
 
-    from:`${process.env.SMTP_FROM_NAME}<${process.env.SMTP_FROM_EMAIL}>`,
-    to:options.email,
-    subject:options.subject,
-    html:options.message,
-}
-
- await transport.sendMail(message);
+  await transport.sendMail(message);
 };
 
 export default sendEmail;
