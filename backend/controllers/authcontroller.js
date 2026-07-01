@@ -13,14 +13,8 @@ import apiFilter from "../utils/apiFilter.js";
 export const registerUser = catchAsyncError(async (req, res, next) => {
     const { name, email, password } = req.body;
     
-    if (!name) {
-        return next(new Errorhandler("please enter name", 400));
-    }
-    if (!email) {
-        return next(new Errorhandler("please enter email ", 400));
-    }
-    if (!password) {
-        return next(new Errorhandler("please enter password", 400));
+    if (!name || !email || !password) {
+        return next(new Errorhandler("Please fill in all required fields (name, email, password)", 400));
     }
 
     // Check if user already exists
@@ -30,15 +24,11 @@ export const registerUser = catchAsyncError(async (req, res, next) => {
     }
 
     // Create user document instance (will default to isVerified: false)
-    const user = new User({
-        name,
-        email,
-        password,
-    });
+    const user = new User({ name, email, password });
 
     // Generate Verification Token from model method
     const verificationToken = user.getVerificationToken();
-    await user.save();
+    await user.save({ validateBeforeSave: false });
 
     // Construct activation link pointing directly to React Frontend
     const verificationUrl = `${process.env.FRONTEND_URL}/verify-email/${verificationToken}`;
@@ -59,6 +49,7 @@ export const registerUser = catchAsyncError(async (req, res, next) => {
         await sendEmail({
             email: user.email,
             subject: "ShopIT Account Activation",
+            message: `Welcome to ShopIT! Please activate your account by visiting: ${verificationUrl}`,
             html: htmlMessage
         });
 
@@ -71,7 +62,7 @@ export const registerUser = catchAsyncError(async (req, res, next) => {
         // Clear tokens if email dispatch completely fails
         user.verificationToken = undefined;
         user.verificationTokenExpire = undefined;
-        await user.save();
+        await user.save({ validateBeforeSave: false });
 
         return next(new Errorhandler(`Email could not be sent: ${err.message}`, 500));
     }
@@ -96,7 +87,7 @@ export const verifyEmail = catchAsyncError(async (req, res, next) => {
     user.isVerified = true;
     user.verificationToken = undefined;
     user.verificationTokenExpire = undefined;
-    await user.save();
+    await user.save({ validateBeforeSave: false });
 
     // Authenticate and issue HTTP-only cookies instantly upon redirection
     sendtoken(user, 200, res);
@@ -107,24 +98,21 @@ export const verifyEmail = catchAsyncError(async (req, res, next) => {
 export const loginUser = catchAsyncError(async (req, res, next) => {
     const { email, password } = req.body;
 
-    if (!email) {
-        return next(new Errorhandler("please enter email ", 400));
-    }
-    if (!password) {
-        return next(new Errorhandler("please enter password", 400));
+    if (!email || !password) {
+        return next(new Errorhandler("Please enter both email and password", 400));
     }
 
-    // find user in the database
+    // Find user in the database and explicitly fetch password field
     const existinguser = await User.findOne({ email }).select("+password");
 
     if (!existinguser) {
-        return next(new Errorhandler("invalid email or password", 401));
+        return next(new Errorhandler("Invalid email or password", 401));
     }
 
-    // if password is correct
+    // Verify password match
     const ispasswordmatched = await existinguser.comparepasswords(password);
     if (!ispasswordmatched) {
-        return next(new Errorhandler("invalid email or password", 401));
+        return next(new Errorhandler("Invalid email or password", 401));
     }
 
     // --- SECURITY GATE: Verify email must be validated before allowing portal entry ---
@@ -135,140 +123,167 @@ export const loginUser = catchAsyncError(async (req, res, next) => {
     sendtoken(existinguser, 200, res);
 });
 
-// logout user
+// @desc    Logout User & clear cookie
+// @route   GET /api/v1/logout
 export const logoutUser = catchAsyncError(async (req, res, next) => {
     res.cookie("token", null, {
         expires: new Date(Date.now()),
         httpOnly: true
-    })
+    });
 
     res.status(200).json({
-        message: "logged out"
-    })
+        success: true,
+        message: "Logged out successfully"
+    });
 });
 
-// upload user avatar     path=/api/v1/me/upload_avatar
+// @desc    Upload or change user avatar
+// @route   PUT /api/v1/me/upload_avatar
 export const uploadAvatar = catchAsyncError(async (req, res, next) => {
+    if (!req.body.avatar) {
+        return next(new Errorhandler("Please provide an image file to upload", 400));
+    }
+
     const avatarResponse = await upload_file(req.body.avatar, "ShopIT/avatar");
 
-    // remove previous avatar
-    if (req?.user?.avatar?.url) {
+    // Remove previous non-default avatar if it exists
+    if (req?.user?.avatar?.url && !req.user.avatar.public_id.includes("default_avatar")) {
         await delete_file(req?.user?.avatar?.public_id);
     }
+
     const user = await User.findByIdAndUpdate(req?.user?._id, {
         avatar: avatarResponse
-    })
+    }, { new: true });
 
     res.status(200).json({
+        success: true,
         user
     });
 });
 
-// forgot password => /api/v1/password/forgot
+// @desc    Forgot Password initialization
+// @route   POST /api/v1/password/forgot
 export const forgotPassword = catchAsyncError(async (req, res, next) => {
-    // find user in the database
     const existinguser = await User.findOne({ email: req.body.email });
 
     if (!existinguser) {
-        return next(new Errorhandler("user not found with this email", 404));
+        return next(new Errorhandler("User not found with this email", 404));
     }
 
-    // get reset password token 
-    const resetToken = existinguser.getresetPasswordToken()
-    await existinguser.save();
+    // Get reset password token 
+    const resetToken = existinguser.getresetPasswordToken();
+    await existinguser.save({ validateBeforeSave: false });
 
-    // reset password url
-    const reseturl = `${process.env.FRONTEND_URL}/password/reset/${resetToken}`
-    const message = emailTemplate(existinguser?.name, reseturl, resetToken)
+    // Reset password URL
+    const reseturl = `${process.env.FRONTEND_URL}/password/reset/${resetToken}`;
+    const htmlMessage = emailTemplate(existinguser?.name, reseturl, resetToken);
 
     try {
         await sendEmail({
             email: existinguser.email,
-            subject: "Itshop password recovery",
-            message,
+            subject: "ShopIT Password Recovery",
+            message: `Hello ${existinguser.name}, you requested a password recovery link. Please go here to reset your credentials: ${reseturl}`,
+            html: htmlMessage
         });
 
         res.status(200).json({
+            success: true,
             message: `Email sent to: ${existinguser.email}`,
-        })
+        });
 
     } catch (err) {
+        // Safe database clear if email fails
         existinguser.resetPasswordToken = undefined;
-        existinguser.resetPasswordExpired = undefined;
-        await existinguser.save();
-        return next(new Errorhandler(err?.message, 500));
+        existinguser.resetPasswordExpire = undefined; // Note: Ensure this matches your unified schema attribute
+        
+        await existinguser.save({ validateBeforeSave: false });
+        return next(new Errorhandler(`Email could not be sent: ${err?.message}`, 500));
     }
 });
 
-// reset password => /api/v1/password/reset/:token
+// @desc    Reset password using valid token
+// @route   PUT /api/v1/password/reset/:token
 export const resetPassword = catchAsyncError(async (req, res, next) => {
-    // hash the url token
     const resetPasswordToken = crypto.createHash("sha256").update(req.params.token).digest("hex");
+    
+    // Adjusted to target your schema standard configuration field
     const user = await User.findOne({
         resetPasswordToken,
-        resetPasswordExpired: { $gt: Date.now() },
+        resetPasswordExpire: { $gt: Date.now() }
     });
 
+    console.log("user:",user);
+
     if (!user) {
-        return next(new Errorhandler("password reset token is invalid or has been expired", 400));
+        return next(new Errorhandler("Password reset token is invalid or has expired", 400));
     }
 
     if (req.body.password !== req.body.confirmPassword) {
-        return next(new Errorhandler("passwords does not match", 400));
+        return next(new Errorhandler("Passwords do not match", 400));
     }
 
-    // set new password
+    // Set new password (the pre-save hook on the model will handle hashing)
     user.password = req.body.password;
     user.resetPasswordToken = undefined;
-    user.resetPasswordExpired = undefined;
+    user.resetPasswordExpire = undefined;
 
     await user.save();
+
     res.status(200).json({
         success: true,
         message: "Password reset successful",
     });
 });
 
-// Get use profile => /api/v1/me
+// @desc    Get logged in user profile
+// @route   GET /api/v1/me
 export const getUserProfile = catchAsyncError(async (req, res, next) => {
-    const user = await User.findById(req?.user?._id);
+    const user = await User.findById(req?.user?._id).lean();
     res.status(200).json({
+        success: true,
         user,
-    })
+    });
 });
 
-// update password => /api/v1/password/update
+// @desc    Update password inside profile settings
+// @route   PUT /api/v1/password/update
 export const updatePassword = catchAsyncError(async (req, res, next) => {
     const user = await User.findById(req?.user?._id).select("+password");
 
-    // check the previous user password
     const ispasswordmatched = await user.comparepasswords(req.body.oldPassword);
     if (!ispasswordmatched) {
-        return next(new Errorhandler("old password is incorrect", 400));
+        return next(new Errorhandler("Old password is incorrect", 400));
     }
 
     user.password = req.body.password;
-    await user.save(); // Added await keyword to safely resolve execution
+    await user.save(); 
+
     res.status(200).json({
         success: true,
-    })
+    });
 });
 
-// update user profile => /api/v1/me/update/profile
+// @desc    Update basic user profile details
+// @route   PUT /api/v1/me/update/profile
 export const updateProfile = catchAsyncError(async (req, res, next) => {
     const newUserData = {
         name: req.body.name,
         email: req.body.email
     };
 
-    const user = await User.findByIdAndUpdate(req.user._id, newUserData, { new: true });
+    const user = await User.findByIdAndUpdate(req.user._id, newUserData, { 
+        new: true,
+        runValidators: true 
+    });
 
     res.status(200).json({
+        success: true,
         user
-    })
+    });
 });
 
-// get all users - admin => /api/v1/admin/users
+// @desc    Get all users - Admin
+// @route   GET /api/v1/admin/users
 export const getAllUsers = catchAsyncError(async (req, res, next) => {
     const resperpage = 8;
 
@@ -276,33 +291,38 @@ export const getAllUsers = catchAsyncError(async (req, res, next) => {
     const filteredUsersCount = await apifilter.query.clone().countDocuments();
     apifilter.pagination(resperpage);
 
-    const users = await apifilter.query.clone();
+    // Using lean execution for analytical/directory listings optimization
+    const users = await apifilter.query.clone().lean();
 
     if (!users) {
         return next(new Errorhandler("Users directory not found", 404));
     }
 
     res.status(200).json({
+        success: true,
         resperpage,
         filteredUsersCount,
         users
     });
 });
 
-// get user details - admin => /api/v1/admin/users/:id
+// @desc    Get detailed user information - Admin
+// @route   GET /api/v1/admin/users/:id
 export const getUserDetails = catchAsyncError(async (req, res, next) => {
-    const user = await User.findById(req.params.id);
+    const user = await User.findById(req.params.id).lean();
 
     if (!user) {
-        return next(new Errorhandler(`user not found with id: ${req.params.id}`, 404))
+        return next(new Errorhandler(`User not found with id: ${req.params.id}`, 404));
     }
 
     res.status(200).json({
+        success: true,
         user
-    })
+    });
 });
 
-// update user details - admin route => /api/v1/me/update/user/:id
+// @desc    Update user details - Admin
+// @route   PUT /api/v1/admin/users/:id
 export const updateUser = catchAsyncError(async (req, res, next) => {
     const newUserData = {
         name: req.body.name,
@@ -310,43 +330,42 @@ export const updateUser = catchAsyncError(async (req, res, next) => {
         role: req.body.role
     };
 
-    const user = await User.findByIdAndUpdate(req.params.id, newUserData, { new: true });
+    const user = await User.findByIdAndUpdate(req.params.id, newUserData, { 
+        new: true,
+        runValidators: true 
+    });
 
     res.status(200).json({
+        success: true,
         user
-    })
+    });
 });
 
-// delete user - admin route => /api/v1/admin/users/:id
-export const deleteUser = async (req, res, next) => {
-    try {
-        const user = await User.findById(req.params.id);
+// @desc    Delete user record & associated assets - Admin
+// @route   DELETE /api/v1/admin/users/:id
+export const deleteUser = catchAsyncError(async (req, res, next) => {
+    const user = await User.findById(req.params.id);
 
-        if (!user) {
-            return res.status(404).json({ message: "User not found with this ID" });
-        }
-
-        if (user._id.toString() === req.user._id.toString()) {
-            return res.status(400).json({ message: "You cannot delete your own account" });
-        }
-
-        if (user.avatar && user.avatar.public_id) {
-            const isDefaultAvatar = user.avatar.public_id.includes("default_avatar");
-            if (!isDefaultAvatar) {
-                await delete_file(user.avatar.public_id);
-            }
-        }
-
-        await user.deleteOne();
-
-        res.status(200).json({
-            success: true,
-            message: "User and associated cloud avatar deleted successfully",
-        });
-    } catch (error) {
-        res.status(500).json({ 
-            success: false,
-            message: error.message 
-        });
+    if (!user) {
+        return next(new Errorhandler("User not found with this ID", 404));
     }
-};
+
+    if (user._id.toString() === req.user._id.toString()) {
+        return next(new Errorhandler("You cannot delete your own account", 400));
+    }
+
+    // Safely remove asset holdings from Cloudinary
+    if (user.avatar?.public_id) {
+        const isDefaultAvatar = user.avatar.public_id.includes("default_avatar");
+        if (!isDefaultAvatar) {
+            await delete_file(user.avatar.public_id);
+        }
+    }
+
+    await user.deleteOne();
+
+    res.status(200).json({
+        success: true,
+        message: "User and associated cloud avatar deleted successfully",
+    });
+});
