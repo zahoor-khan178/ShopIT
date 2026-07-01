@@ -10,39 +10,35 @@ import nodemailer from 'nodemailer';
  */
 const sendEmail = async (options) => {
   try {
-    // 1. Create a transporter object using the default SMTP transport
+    // 1. Create a transporter object using explicit host and port configurations
     const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT, 10) || 587, // Ensures port is a number, defaults to 587
-      secure: process.env.SMTP_SECURE === 'true', // true for port 465, false for other ports
+      host: process.env.SMTP_HOST,                 // Will use 'smtp.gmail.com'
+      port: parseInt(process.env.SMTP_PORT, 10) || 587, // Will use 587
+      secure: false, // Must be false for Port 587 (uses TLS/STARTTLS)
       auth: {
-        user: process.env.SMTP_EMAIL,
-        pass: process.env.SMTP_PASSWORD,
+        user: process.env.SMTP_EMAIL,              // Your Gmail address
+        pass: process.env.SMTP_PASSWORD,           // Your 16-character App Password
       },
     });
 
-    // 2. Define the email options
+    // 2. Define the email options using your specific sender variables
     const message = {
       from: `${process.env.SMTP_FROM_NAME} <${process.env.SMTP_FROM_EMAIL}>`,
       to: options.email,
       subject: options.subject,
       text: options.message, 
-      // Safely falls back to plain text if HTML isn't provided
       html: options.html || options.message, 
     };
 
-    // 3. Send the mail and capture the info response
+    // 3. Send the mail
     const info = await transport.sendMail(message);
     
     console.log(`Email sent successfully: ${info.messageId}`);
     return info;
 
   } catch (error) {
-    // Log the error for debugging backend issues
-    console.error('Error occurred while sending email:', error.message);
-    
-    // Throw the error back to the controller so it can handle the failed API response
-    throw new Error('Email could not be sent. Please try again later.');
+    console.error('Error occurred while sending email:', error);
+    throw new Error(`Email could not be sent. Details: ${error.message}`);
   }
 };
 
