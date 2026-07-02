@@ -22,6 +22,21 @@ export const productApi = createApi({
       },
     }),
 
+    // ADDED: Fetch trending products with pagination/filtering parameters
+    getTrendingProducts: builder.query({
+      query: ({ page = 1, keyword = "", min, max, category, ratings }) => {
+        let url = `/trending?page=${page}`;
+
+        if (keyword) url += `&keyword=${keyword}`;
+        if (category) url += `&category=${category}`;
+        if (ratings) url += `&ratings=${ratings}`;
+        if (min) url += `&min=${min}`;
+        if (max) url += `&max=${max}`;
+
+        return url;
+      },
+    }),
+
     getProductDetails: builder.query({
       query: (id) => `/products/${id}`,
       providesTags: ["Product"]
@@ -29,24 +44,18 @@ export const productApi = createApi({
 
     submitReview: builder.mutation({
       query(body) {
-
         return {
-
           url: "/reviews",
           method: "PUT",
           body,
         }
       },
-
       invalidatesTags: ["Product"]
     }),
 
-
     canUserReview: builder.query({
       query: (productId) => `/can_review/?productId=${productId}`,
-
     }),
-
 
     getAdminProducts: builder.query({
       query: ({ page = 1, keyword = "" } = {}) => {
@@ -57,73 +66,49 @@ export const productApi = createApi({
       providesTags: ["AdminProducts"]
     }),
 
-
     createProduct: builder.mutation({
       query(body) {
-
         return {
-
           url: "/admin/products",
           method: "POST",
           body,
         }
       },
-
       invalidatesTags: ["AdminProducts"]
-
     }),
-
 
     updateProduct: builder.mutation({
       query({ id, body }) {
-
         return {
-
           url: `/admin/products/${id}`,
           method: "PUT",
           body,
         }
       },
-
       invalidatesTags: ["AdminProducts", "Product"]
-
     }),
-
 
     uploadProductImages: builder.mutation({
       query({ id, body }) {
-
         return {
-
           url: `/admin/products/${id}/upload_images`,
           method: "PUT",
           body,
         }
       },
-
       invalidatesTags: ["Product"]
-
     }),
-
-
-
 
     deleteProductImage: builder.mutation({
       query({ id, body }) {
-
         return {
-
           url: `/admin/products/${id}/delete_image`,
           method: "PUT",
           body,
         }
       },
-
       invalidatesTags: ["Product"]
-
     }),
-
-
 
     deleteProduct: builder.mutation({
       query(id) {
@@ -132,23 +117,19 @@ export const productApi = createApi({
           method: "DELETE",
         }
       },
-
       invalidatesTags: ["AdminProducts", "Product"]
     }),
 
-
-getProductReviews: builder.query({
-  // Accept parameter variables to update requests cleanly
-  query: ({ id, page = 1, keyword = "" }) => {
-    let url = `/reviews?id=${id}&page=${page}`;
-    if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
-    return url;
-  },
-  providesTags: ["Reviews"],
-}),
+    getProductReviews: builder.query({
+      query: ({ id, page = 1, keyword = "" }) => {
+        let url = `/reviews?id=${id}&page=${page}`;
+        if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
+        return url;
+      },
+      providesTags: ["Reviews"],
+    }),
 
     deleteProductReview: builder.mutation({
-      // FIX: Deconstructed payload parameters into URL query tags matching your backend structure
       query: ({ productId, id }) => ({
         url: `/admin/reviews?productId=${productId}&id=${id}`,
         method: "DELETE",
@@ -159,7 +140,9 @@ getProductReviews: builder.query({
   }),
 });
 
-export const { useGetProductsQuery,
+export const { 
+  useGetProductsQuery,
+  useGetTrendingProductsQuery, // EXPORTED NEW QUERY HOOK
   useGetProductDetailsQuery,
   useSubmitReviewMutation,
   useCanUserReviewQuery,

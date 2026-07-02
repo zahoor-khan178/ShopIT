@@ -1,7 +1,3 @@
-
-
-
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "../layout/Loader";
@@ -13,72 +9,61 @@ import AdminLayout from "../layout/AdminLayout";
 import { Product_CATEGORIES } from "../../constants/constants";
 
 const UpdateProduct = () => {
-
     const navigate = useNavigate();
-    const params=useParams();
-    const [product, setProduct] = useState([{
+    const params = useParams();
 
+    // FIX: Removed unnecessary array brackets so product state initializes correctly as a clean object
+    const [product, setProduct] = useState({
         name: "",
         description: "",
         price: "",
         category: "",
         stock: "",
         seller: "",
+        typeTag: "Latest" // ADDED: Added typeTag into state initialization with a safe default matching your schema
+    });
 
-    }]);
-
-    const {data}=useGetProductDetailsQuery(params?.id);
-
-    const [updateProduct, { isLoading, error, isSuccess }]= useUpdateProductMutation();
+    const { data } = useGetProductDetailsQuery(params?.id);
+    const [updateProduct, { isLoading, error, isSuccess }] = useUpdateProductMutation();
     
     const onChange = (e) => {
-        
         setProduct({ ...product, [e.target.name]: e.target.value });
     };
     
-    const { name, description, price, category, stock, seller } = product;
-
+    const { name, description, price, category, stock, seller, typeTag } = product;
 
     useEffect(() => {
-
-        if(data?.product)
-        {
+        if (data?.product) {
             setProduct({
-
-                name:data?.product?.name,
-                description:data?.product?.description,
-                price:data?.product?.price,
-                category:data?.product?.category,
-                stock:data?.product?.stock,
-                seller:data?.product?.seller,
-            })
+                name: data?.product?.name || "",
+                description: data?.product?.description || "",
+                price: data?.product?.price || "",
+                category: data?.product?.category || "",
+                stock: data?.product?.stock || "",
+                seller: data?.product?.seller || "",
+                typeTag: data?.product?.typeTag || "Latest" // ADDED: Syncs existing typeTag data from database records cleanly
+            });
         }
 
         if (error) {
-
             toast.error(error?.data?.message || "Something went wrong");
-            console.log("updaing error=",error);
+            console.log("updating error=", error);
         }
 
-         if (isSuccess) {
-
+        if (isSuccess) {
             toast.success("Product is updated successfully");
-            navigate("/admin/products")
+            navigate("/admin/products");
         }
-
-    }, [error,isSuccess,navigate,data]);
-
+    }, [error, isSuccess, navigate, data]);
 
     const submitHandler = (e) => {
-
         e.preventDefault();
-        updateProduct({id:params?.id, body:product});
+        updateProduct({ id: params?.id, body: product });
     }
 
-    if(isLoading) return <Loader/>
+    if (isLoading) return <Loader />;
 
     return (
-
         <>
             <AdminLayout>
                 <MetaData title={"Update Product"} />
@@ -86,6 +71,7 @@ const UpdateProduct = () => {
                     <div className="col-10 col-lg-10 mt-5 mt-lg-0">
                         <form className="shadow rounded bg-body" onSubmit={submitHandler}>
                             <h2 className="mb-4">Update Product</h2>
+                            
                             <div className="mb-3">
                                 <label htmlFor="name_field" className="form-label"> Name </label>
                                 <input
@@ -137,6 +123,7 @@ const UpdateProduct = () => {
                                     />
                                 </div>
                             </div>
+                            
                             <div className="row">
                                 <div className="mb-3 col">
                                     <label htmlFor="category_field" className="form-label"> Category </label>
@@ -147,15 +134,12 @@ const UpdateProduct = () => {
                                         value={category}
                                         onChange={onChange}
                                     >
-
-                                        {Product_CATEGORIES?.map((category) => (
-
-                                            <option key={category} value={category}>{category}</option>
-
-                                        ))};
-
+                                        {Product_CATEGORIES?.map((cat) => (
+                                            <option key={cat} value={cat}>{cat}</option>
+                                        ))}
                                     </select>
                                 </div>
+                                
                                 <div className="mb-3 col">
                                     <label htmlFor="seller_field" className="form-label"> Seller Name </label>
                                     <input
@@ -168,16 +152,33 @@ const UpdateProduct = () => {
                                     />
                                 </div>
                             </div>
+
+                            {/* ADDED: Dynamic Layout Field Selector for TypeTag values */}
+                            <div className="row">
+                                <div className="mb-3 col-md-6">
+                                    <label htmlFor="typeTag_field" className="form-label"> Product Type Tag </label>
+                                    <select
+                                        className="form-select"
+                                        id="typeTag_field"
+                                        name="typeTag"
+                                        value={typeTag}
+                                        onChange={onChange}
+                                    >
+                                        <option value="Latest">Latest Products Section</option>
+                                        <option value="Trending">Trending Products Section</option>
+                                    </select>
+                                </div>
+                            </div>
+
                             <button type="submit" className="btn w-100 py-2" disabled={isLoading}>
-                                {isLoading ? "Updating...": "UPDATE" }</button>
+                                {isLoading ? "Updating..." : "UPDATE"}
+                            </button>
                         </form>
                     </div>
                 </div>
             </AdminLayout>
-
         </>
     )
 };
-
 
 export default UpdateProduct;

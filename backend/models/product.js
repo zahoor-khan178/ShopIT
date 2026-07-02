@@ -75,57 +75,71 @@ const productSchema = new mongoose.Schema({
     },
 
 
-    seller:{
-
-           type:String,
-           required:[true,"please enter product seller"],
-    },
-    stock:{
-
-           type:String,
-           required:[true,"please enter product stock"],
-    },
-
-    numOfReviews:{
-
-        type:Number,
-        default:0
-    },
-
-    reviews:[
-
-      {
-
-        user:{
-
-            type:mongoose.Schema.Types.ObjectId,
-            ref:"User",
-            required:true
+    /* =======================================================
+       ADDED FIELD TO CHOOSE EITHER LATEST OR TRENDING
+       ======================================================= */
+    typeTag: {
+        type: String,
+        required: [true, "Please select product type tag"],
+        enum: {
+            values: ["Latest", "Trending"],
+            message: "Product type tag must be either 'Latest' or 'Trending'"
         },
+        default: "Latest"
+    },
 
-        ratings:{
 
-            type:Number,
-            required:true
-        },
+    seller: {
 
-        comment:{
-            type:String,
-            required:true
+        type: String,
+        required: [true, "please enter product seller"],
+    },
+    stock: {
+
+        type: String,
+        required: [true, "please enter product stock"],
+    },
+
+    numOfReviews: {
+
+        type: Number,
+        default: 0
+    },
+
+    reviews: [
+
+        {
+
+            user: {
+
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User",
+                required: true
+            },
+
+            ratings: {
+
+                type: Number,
+                required: true
+            },
+
+            comment: {
+                type: String,
+                required: true
+            }
         }
-      }
     ],
 
-     user:{
+    user: {
 
-            type:mongoose.Schema.Types.ObjectId,
-            ref:"User",
-            required:true
-        },
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
 
 
 },
-{timestamps:true});
+    { timestamps: true });
 
 
 export default mongoose.model("Product", productSchema);
