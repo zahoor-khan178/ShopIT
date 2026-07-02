@@ -6,27 +6,30 @@ import { Toaster } from 'react-hot-toast';
 import useuserRoutes from './components/routes/userRoutes';
 import useadminRoutes from './components/routes/adminRoutes';
 import NotFound from './components/layout/NotFound';
-import { useGetMeQuery } from './redux/API/userApi'; // Ensure this path matches your RTK Query api file
-import Loader from './components/layout/Loader';     // Ensure this path matches your Loader component
+import { useGetMeQuery } from './redux/API/userApi'; 
+import Loader from './components/layout/Loader';     
+import ScrollToTop from './components/layout/ScrollToTop';
 
 function App() {
-  // 1. Run the session check globally once at the root layout layer
   const { isLoading } = useGetMeQuery();
 
   const userRoutes = useuserRoutes();
   const adminRoutes = useadminRoutes();
 
-  // 2. Block rendering of the layout routes until the initial session check finishes
   if (isLoading) {
     return <Loader />;
   }
 
   return (
     <Router>
+      {/* 1. Place ScrollToTop here so it can listen to router navigation events */}
+      <ScrollToTop /> 
+
       <div className="App">
         <Toaster position='top-center'/>
         <Header />
         <div className="container">
+          {/* 2. Keep ONLY <Route> entries inside <Routes> */}
           <Routes>
             {userRoutes}
             {adminRoutes}
