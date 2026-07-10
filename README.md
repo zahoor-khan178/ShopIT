@@ -188,7 +188,7 @@ cd ITShop
 Navigate to backend directory:
 
 ```bash
-cd backend
+cd ShopIT
 ```
 
 Install dependencies:
