@@ -5,6 +5,7 @@ body {
   height: 100%;
   margin: 0px;
   padding: 0px;
+  padding-top: 3rem;
   overflow-x: hidden;
 }
 
@@ -41,8 +42,18 @@ nav {
 }
 
 .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1050; /* Keep it above all content */
   padding: 0.1rem 1rem;
+  background-color: #232f3e !important;
 }
+
+/* .navbar {
+  padding: 0.1rem 1rem;
+} */
 
 
 .dropdown {
@@ -93,7 +104,7 @@ nav {
 }
 
 /* Home page */
-#products_heading{
+#products_heading,#trending_heading{
   margin-top: 1.8rem;
   font-size: 1.8rem;
 }

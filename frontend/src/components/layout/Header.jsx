@@ -18,7 +18,7 @@ const Header = () => {
     const { cartItems } = useSelector((state) => state.cart);
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark py-2">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark py-2 fixed-top">
             <div className="container-fluid">
                 
                 {/* Logo - Always visible */}
