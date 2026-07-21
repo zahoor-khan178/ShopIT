@@ -2,25 +2,24 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+    const { pathname, search } = useLocation();
 
-  useEffect(() => {
-    console.log("Route changed to:", pathname); // Check your browser console to see if this runs
+    useEffect(() => {
+        // Wait until the new page has rendered
+        requestAnimationFrame(() => {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth",
+            });
 
-    // Method 1: Scroll the main window element
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant", // Forces immediate jump rather than smooth scroll
-    });
+            // Fallback for browsers where document is the scrolling element
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        });
+    }, [pathname, search]);
 
-    // Method 2: Fallback for setups where CSS makes HTML/Body scroll instead of window
-    document.documentElement.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.body.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    
-  }, [pathname]);
-
-  return null;
+    return null;
 };
 
 export default ScrollToTop;
