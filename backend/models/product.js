@@ -50,29 +50,35 @@ const productSchema = new mongoose.Schema({
         }
     ],
 
-    category: {
+category: {
+    type: String,
+    required: [true, "Please enter product category"],
+    enum: {
+        values: [
+            "Electronics",
+            "Cameras",
+            "Laptops",
+            "Accessories",
+            "Headphones",
+            "Food",
+            "Books",
+            "Sports",
+            "Outdoor",
+            "Home",
 
-        type: String,
-        required: [true, "please enter product category"],
-        enum: {
-
-            values: [
-
-                "Electronics",
-                "Cameras",
-                "Laptops",
-                "Accessories",
-                "Headphones",
-                "Food",
-                "Books",
-                "Sports",
-                "Outdoor",
-                "Home"
-            ],
-
-            message: "please select correct category",
-        }
-    },
+            "Mobiles",
+            "Gaming",
+            "Wearables",
+            "Smart Home",
+            "Home Appliances",
+            "Fashion",
+            "Tablets",
+            "Computer Components",
+            "Personal Care"
+        ],
+        message: "please select correct category"
+    }
+},
 
 
     /* =======================================================

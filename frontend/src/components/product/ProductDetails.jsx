@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetProductDetailsQuery } from "../../redux/API/ProductApi.js";
+import { useAddBrowsingHistoryMutation } from "../../redux/API/browsingApi.js";
 import Loader from "../layout/Loader.jsx";
 import toast from "react-hot-toast";
 import { FaStar } from "react-icons/fa";
@@ -59,6 +60,8 @@ const ProductDetails = () => {
   const { data, isLoading, error, isError } =
     useGetProductDetailsQuery(id);
 
+    const [addBrowsingHistory] = useAddBrowsingHistoryMutation();
+
     const { isAuthenticated } = useSelector((state) => state.user);
 
   const product = data?.product;
@@ -72,6 +75,31 @@ const ProductDetails = () => {
       setActiveImg("/images/default_product.png");
     }
   }, [product]);
+
+
+  useEffect(() => {
+
+  if (!isAuthenticated) return;
+
+  if (!product?._id) return;
+
+  const saveHistory = async () => {
+    try {
+
+      await addBrowsingHistory({
+        productId: product._id,
+      }).unwrap();
+
+    } catch (err) {
+
+      console.log("Browsing history error:", err);
+
+    }
+  };
+
+  saveHistory();
+
+}, [product, isAuthenticated, addBrowsingHistory]);
 
 
   const errorMessage =
