@@ -67,6 +67,7 @@ category: {
             "Home",
 
             "Mobiles",
+            "Networking",
             "Gaming",
             "Wearables",
             "Smart Home",

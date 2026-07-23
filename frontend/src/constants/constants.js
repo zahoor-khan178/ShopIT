@@ -10,5 +10,16 @@ export const Product_CATEGORIES = [
     "Books",
     "Sports",
     "Outdoor",
-    "Home"
+    "Home",
+
+    "Mobiles",
+    "Networking",
+    "Gaming",
+    "Wearables",
+    "Smart Home",
+    "Home Appliances",
+    "Fashion",
+    "Tablets",
+    "Computer Components",
+    "Personal Care"
 ]

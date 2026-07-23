@@ -151,1037 +151,677 @@ const products = [
 
 
 
-  // 11 to 20
-
-
-   {
-    "name": "Samsung Galaxy S25 Ultra Smartphone",
-    "price": 1299,
-    "description": "Premium flagship smartphone with advanced AI features, 200MP camera, and powerful Snapdragon processor.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "samsung_galaxy_s25_ultra_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_s25_ultra_1.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_s25_ultra_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_s25_ultra_2.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_s25_ultra_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_s25_ultra_3.jpg"
-      }
-    ],
-    "category": "Mobiles",
-    "seller": "Samsung Official",
-    "stock": "30",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
-
-  {
-    "name": "Apple iPhone 16 Pro Max",
-    "price": 1199,
-    "description": "Latest Apple flagship phone featuring A18 Pro chip, titanium design, and professional camera system.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "iphone_16_pro_max_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/iphone_16_pro_max_1.jpg"
-      },
-      {
-        "public_id": "iphone_16_pro_max_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/iphone_16_pro_max_2.jpg"
-      },
-      {
-        "public_id": "iphone_16_pro_max_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/iphone_16_pro_max_3.jpg"
-      }
-    ],
-    "category": "Mobiles",
-    "seller": "Apple Store",
-    "stock": "25",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
-
-  {
-    "name": "Apple AirPods Pro 3 Wireless Earbuds",
-    "price": 249,
-    "description": "Premium wireless earbuds with active noise cancellation, spatial audio, and adaptive transparency mode.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "airpods_pro_3_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/airpods_pro_3_1.jpg"
-      },
-      {
-        "public_id": "airpods_pro_3_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/airpods_pro_3_2.jpg"
-      },
-      {
-        "public_id": "airpods_pro_3_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/airpods_pro_3_3.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Apple Store",
-    "stock": "80",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
-
-  {
-    "name": "Dell XPS 15 Premium Laptop",
-    "price": 1799,
-    "description": "High performance laptop with Intel Core processor, OLED display, and premium aluminum body.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "dell_xps_15_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dell_xps_15_1.jpg"
-      },
-      {
-        "public_id": "dell_xps_15_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dell_xps_15_2.jpg"
-      },
-      {
-        "public_id": "dell_xps_15_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dell_xps_15_3.jpg"
-      }
-    ],
-    "category": "Laptops",
-    "seller": "Dell Official",
-    "stock": "15",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
-
-  {
-    "name": "PlayStation 5 Slim Gaming Console",
-    "price": 499,
-    "description": "Next-generation gaming console with ultra-fast SSD, ray tracing, and immersive gaming experience.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "playstation_5_slim_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/playstation_5_slim_1.jpg"
-      },
-      {
-        "public_id": "playstation_5_slim_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/playstation_5_slim_2.jpg"
-      },
-      {
-        "public_id": "playstation_5_slim_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/playstation_5_slim_3.jpg"
-      }
-    ],
-    "category": "Gaming",
-    "seller": "Sony Interactive",
-    "stock": "12",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
-
-  {
-    "name": "Samsung 55 Inch 4K Smart OLED TV",
-    "price": 1399,
-    "description": "Premium OLED smart television with 4K resolution, HDR support, and smart streaming features.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "samsung_oled_tv_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_oled_tv_1.jpg"
-      },
-      {
-        "public_id": "samsung_oled_tv_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_oled_tv_2.jpg"
-      },
-      {
-        "public_id": "samsung_oled_tv_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_oled_tv_3.jpg"
-      }
-    ],
-    "category": "Electronics",
-    "seller": "Samsung Store",
-    "stock": "18",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
-
-  {
-    "name": "Anker 20000mAh Fast Charging Power Bank",
-    "price": 69,
-    "description": "Portable high capacity power bank with fast charging technology and multiple USB ports.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "anker_powerbank_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/anker_powerbank_1.jpg"
-      },
-      {
-        "public_id": "anker_powerbank_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/anker_powerbank_2.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Anker Official",
-    "stock": "100",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
-
-  {
-    "name": "Logitech G Pro X Gaming Headset",
-    "price": 129,
-    "description": "Professional gaming headset with surround sound, detachable microphone, and premium comfort.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "logitech_gaming_headset_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/logitech_gaming_headset_1.jpg"
-      },
-      {
-        "public_id": "logitech_gaming_headset_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/logitech_gaming_headset_2.jpg"
-      }
-    ],
-    "category": "Gaming",
-    "seller": "Logitech Store",
-    "stock": "40",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
-
-  {
-    "name": "GoPro HERO 13 Black Action Camera",
-    "price": 399,
-    "description": "Advanced action camera with 5.3K video recording, stabilization, and waterproof design.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "gopro_hero_13_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/gopro_hero_13_1.jpg"
-      },
-      {
-        "public_id": "gopro_hero_13_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/gopro_hero_13_2.jpg"
-      }
-    ],
-    "category": "Cameras",
-    "seller": "GoPro Official",
-    "stock": "22",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
-
-  {
-    "name": "ASUS ROG Gaming Laptop",
-    "price": 1899,
-    "description": "High-end gaming laptop with RTX graphics, powerful processor, and high refresh rate display.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "asus_rog_laptop_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/asus_rog_laptop_1.jpg"
-      },
-      {
-        "public_id": "asus_rog_laptop_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/asus_rog_laptop_2.jpg"
-      }
-    ],
-    "category": "Laptops",
-    "seller": "ASUS Official",
-    "stock": "14",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
 
 
-  // 21 to 30
 
 
-    {
-    "name": "Google Pixel 9 Pro Smartphone",
-    "price": 999,
-    "description": "Premium Android smartphone with Google Tensor chip, advanced AI features, and professional camera system.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "google_pixel_9_pro_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/google_pixel_9_pro_1.jpg"
-      },
-      {
-        "public_id": "google_pixel_9_pro_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/google_pixel_9_pro_2.jpg"
-      },
-      {
-        "public_id": "google_pixel_9_pro_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/google_pixel_9_pro_3.jpg"
-      }
-    ],
-    "category": "Mobiles",
-    "seller": "Google Store",
-    "stock": "35",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Samsung Galaxy Watch 7 Smartwatch",
-    "price": 349,
-    "description": "Advanced smartwatch with health monitoring, fitness tracking, and seamless smartphone connectivity.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "samsung_galaxy_watch_7_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_watch_7_1.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_watch_7_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_watch_7_2.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_watch_7_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_watch_7_3.jpg"
-      }
-    ],
-    "category": "Wearables",
-    "seller": "Samsung Official",
-    "stock": "45",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+  
 
-  {
-    "name": "DJI Mini 4 Pro Drone",
-    "price": 959,
-    "description": "Compact professional drone with 4K HDR video, obstacle avoidance, and intelligent flight modes.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "dji_mini_4_pro_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dji_mini_4_pro_1.jpg"
-      },
-      {
-        "public_id": "dji_mini_4_pro_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dji_mini_4_pro_2.jpg"
-      },
-      {
-        "public_id": "dji_mini_4_pro_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dji_mini_4_pro_3.jpg"
-      }
-    ],
-    "category": "Cameras",
-    "seller": "DJI Official",
-    "stock": "15",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Nikon Z6 II Mirrorless Camera",
-    "price": 1999,
-    "description": "Professional full-frame mirrorless camera with excellent low-light performance and 4K video recording.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "nikon_z6_ii_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nikon_z6_ii_1.jpg"
-      },
-      {
-        "public_id": "nikon_z6_ii_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nikon_z6_ii_2.jpg"
-      },
-      {
-        "public_id": "nikon_z6_ii_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nikon_z6_ii_3.jpg"
-      }
-    ],
-    "category": "Cameras",
-    "seller": "Nikon Direct",
-    "stock": "8",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+// 11 to 20
 
-  {
-    "name": "Xbox Series X Gaming Console",
-    "price": 499,
-    "description": "Powerful gaming console with 4K gaming, fast loading SSD, and extensive game library.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "xbox_series_x_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/xbox_series_x_1.jpg"
-      },
-      {
-        "public_id": "xbox_series_x_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/xbox_series_x_2.jpg"
-      }
-    ],
-    "category": "Gaming",
-    "seller": "Microsoft Store",
-    "stock": "20",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Samsung Galaxy S25 Ultra Smartphone",
+  "price": 1299,
+  "description": "Premium flagship smartphone with advanced AI features, 200MP camera, and powerful Snapdragon processor.",
+  "ratings": 5,
+  "images": [],
+  "category": "Mobiles",
+  "seller": "Samsung Official",
+  "stock": "30",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
-  {
-    "name": "Razer BlackWidow Mechanical Gaming Keyboard",
-    "price": 139,
-    "description": "RGB mechanical keyboard designed for gamers with fast response switches and durable construction.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "razer_keyboard_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/razer_keyboard_1.jpg"
-      },
-      {
-        "public_id": "razer_keyboard_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/razer_keyboard_2.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Razer Official",
-    "stock": "60",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Apple iPhone 16 Pro Max",
+  "price": 1199,
+  "description": "Latest Apple flagship phone featuring A18 Pro chip, titanium design, and professional camera system.",
+  "ratings": 5,
+  "images": [],
+  "category": "Mobiles",
+  "seller": "Apple Store",
+  "stock": "25",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
-  {
-    "name": "LG UltraGear 27 Inch 4K Gaming Monitor",
-    "price": 699,
-    "description": "High refresh rate gaming monitor with 4K resolution, HDR support, and adaptive sync technology.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "lg_ultragear_monitor_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/lg_ultragear_monitor_1.jpg"
-      },
-      {
-        "public_id": "lg_ultragear_monitor_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/lg_ultragear_monitor_2.jpg"
-      }
-    ],
-    "category": "Electronics",
-    "seller": "LG Electronics",
-    "stock": "25",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+{
+  "name": "Apple AirPods Pro 3 Wireless Earbuds",
+  "price": 249,
+  "description": "Premium wireless earbuds with active noise cancellation, spatial audio, and adaptive transparency mode.",
+  "ratings": 4,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Apple Store",
+  "stock": "80",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Belkin BoostCharge USB-C Fast Charging Cable",
-    "price": 29,
-    "description": "Durable USB-C charging cable supporting fast charging for smartphones and laptops.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "belkin_usb_cable_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/belkin_usb_cable_1.jpg"
-      },
-      {
-        "public_id": "belkin_usb_cable_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/belkin_usb_cable_2.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Belkin Store",
-    "stock": "150",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Dell XPS 15 Premium Laptop",
+  "price": 1799,
+  "description": "High performance laptop with Intel Core processor, OLED display, and premium aluminum body.",
+  "ratings": 4,
+  "images": [],
+  "category": "Laptops",
+  "seller": "Dell Official",
+  "stock": "15",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
-  {
-    "name": "Amazon Echo Dot Smart Speaker",
-    "price": 59,
-    "description": "Compact smart speaker with Alexa voice assistant, smart home control, and rich sound.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "amazon_echo_dot_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/amazon_echo_dot_1.jpg"
-      },
-      {
-        "public_id": "amazon_echo_dot_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/amazon_echo_dot_2.jpg"
-      }
-    ],
-    "category": "Smart Home",
-    "seller": "Amazon Devices",
-    "stock": "75",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "PlayStation 5 Slim Gaming Console",
+  "price": 499,
+  "description": "Next-generation gaming console with ultra-fast SSD, ray tracing, and immersive gaming experience.",
+  "ratings": 5,
+  "images": [],
+  "category": "Gaming",
+  "seller": "Sony Interactive",
+  "stock": "12",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Fitbit Charge 6 Fitness Tracker",
-    "price": 159,
-    "description": "Advanced fitness tracker with heart rate monitoring, GPS, and health tracking features.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "fitbit_charge_6_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/fitbit_charge_6_1.jpg"
-      },
-      {
-        "public_id": "fitbit_charge_6_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/fitbit_charge_6_2.jpg"
-      }
-    ],
-    "category": "Wearables",
-    "seller": "Fitbit Official",
-    "stock": "55",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+{
+  "name": "Samsung 55 Inch 4K Smart OLED TV",
+  "price": 1399,
+  "description": "Premium OLED smart television with 4K resolution, HDR support, and smart streaming features.",
+  "ratings": 4,
+  "images": [],
+  "category": "Electronics",
+  "seller": "Samsung Store",
+  "stock": "18",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Anker 20000mAh Fast Charging Power Bank",
+  "price": 69,
+  "description": "Portable high capacity power bank with fast charging technology and multiple USB ports.",
+  "ratings": 4,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Anker Official",
+  "stock": "100",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Logitech G Pro X Gaming Headset",
+  "price": 129,
+  "description": "Professional gaming headset with surround sound, detachable microphone, and premium comfort.",
+  "ratings": 5,
+  "images": [],
+  "category": "Gaming",
+  "seller": "Logitech Store",
+  "stock": "40",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "GoPro HERO 13 Black Action Camera",
+  "price": 399,
+  "description": "Advanced action camera with 5.3K video recording, stabilization, and waterproof design.",
+  "ratings": 4,
+  "images": [],
+  "category": "Cameras",
+  "seller": "GoPro Official",
+  "stock": "22",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "ASUS ROG Gaming Laptop",
+  "price": 1899,
+  "description": "High-end gaming laptop with RTX graphics, powerful processor, and high refresh rate display.",
+  "ratings": 5,
+  "images": [],
+  "category": "Laptops",
+  "seller": "ASUS Official",
+  "stock": "14",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 21 to 30
+
+{
+  "name": "Google Pixel 9 Pro Smartphone",
+  "price": 999,
+  "description": "Premium Android smartphone with Google Tensor chip, advanced AI features, and professional camera system.",
+  "ratings": 4,
+  "images": [],
+  "category": "Mobiles",
+  "seller": "Google Store",
+  "stock": "35",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Samsung Galaxy Watch 7 Smartwatch",
+  "price": 349,
+  "description": "Advanced smartwatch with health monitoring, fitness tracking, and seamless smartphone connectivity.",
+  "ratings": 4,
+  "images": [],
+  "category": "Wearables",
+  "seller": "Samsung Official",
+  "stock": "45",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "DJI Mini 4 Pro Drone",
+  "price": 959,
+  "description": "Compact professional drone with 4K HDR video, obstacle avoidance, and intelligent flight modes.",
+  "ratings": 5,
+  "images": [],
+  "category": "Cameras",
+  "seller": "DJI Official",
+  "stock": "15",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Nikon Z6 II Mirrorless Camera",
+  "price": 1999,
+  "description": "Professional full-frame mirrorless camera with excellent low-light performance and 4K video recording.",
+  "ratings": 4,
+  "images": [],
+  "category": "Cameras",
+  "seller": "Nikon Direct",
+  "stock": "8",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Xbox Series X Gaming Console",
+  "price": 499,
+  "description": "Powerful gaming console with 4K gaming, fast loading SSD, and extensive game library.",
+  "ratings": 4,
+  "images": [],
+  "category": "Gaming",
+  "seller": "Microsoft Store",
+  "stock": "20",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Razer BlackWidow Mechanical Gaming Keyboard",
+  "price": 139,
+  "description": "RGB mechanical keyboard designed for gamers with fast response switches and durable construction.",
+  "ratings": 5,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Razer Official",
+  "stock": "60",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "LG UltraGear 27 Inch 4K Gaming Monitor",
+  "price": 699,
+  "description": "High refresh rate gaming monitor with 4K resolution, HDR support, and adaptive sync technology.",
+  "ratings": 4,
+  "images": [],
+  "category": "Electronics",
+  "seller": "LG Electronics",
+  "stock": "25",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Belkin BoostCharge USB-C Fast Charging Cable",
+  "price": 29,
+  "description": "Durable USB-C charging cable supporting fast charging for smartphones and laptops.",
+  "ratings": 4,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Belkin Store",
+  "stock": "150",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Amazon Echo Dot Smart Speaker",
+  "price": 59,
+  "description": "Compact smart speaker with Alexa voice assistant, smart home control, and rich sound.",
+  "ratings": 4,
+  "images": [],
+  "category": "Smart Home",
+  "seller": "Amazon Devices",
+  "stock": "75",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Fitbit Charge 6 Fitness Tracker",
+  "price": 159,
+  "description": "Advanced fitness tracker with heart rate monitoring, GPS, and health tracking features.",
+  "ratings": 4,
+  "images": [],
+  "category": "Wearables",
+  "seller": "Fitbit Official",
+  "stock": "55",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   // 31 to 40
 
+{
+  "name": "MacBook Air 15-inch M3 Laptop",
+  "price": 1299,
+  "description": "Ultra-thin Apple laptop powered by M3 chip with long battery life and Liquid Retina display.",
+  "ratings": 5,
+  "images": [],
+  "category": "Laptops",
+  "seller": "Apple Store",
+  "stock": "35",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
-    {
-    "name": "MacBook Air 15-inch M3 Laptop",
-    "price": 1299,
-    "description": "Ultra-thin Apple laptop powered by M3 chip with long battery life and Liquid Retina display.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "macbook_air_m3_15_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/macbook_air_m3_15_1.jpg"
-      },
-      {
-        "public_id": "macbook_air_m3_15_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/macbook_air_m3_15_2.jpg"
-      },
-      {
-        "public_id": "macbook_air_m3_15_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/macbook_air_m3_15_3.jpg"
-      }
-    ],
-    "category": "Laptops",
-    "seller": "Apple Store",
-    "stock": "35",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+{
+  "name": "HP Pavilion Plus 14 Laptop",
+  "price": 899,
+  "description": "Powerful everyday laptop with Intel Core processor, OLED display, and premium design.",
+  "ratings": 4,
+  "images": [],
+  "category": "Laptops",
+  "seller": "HP Official",
+  "stock": "30",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "HP Pavilion Plus 14 Laptop",
-    "price": 899,
-    "description": "Powerful everyday laptop with Intel Core processor, OLED display, and premium design.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "hp_pavilion_plus_14_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/hp_pavilion_plus_14_1.jpg"
-      },
-      {
-        "public_id": "hp_pavilion_plus_14_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/hp_pavilion_plus_14_2.jpg"
-      }
-    ],
-    "category": "Laptops",
-    "seller": "HP Official",
-    "stock": "30",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Nintendo Switch OLED Gaming Console",
+  "price": 349,
+  "description": "Portable gaming console with vibrant OLED display and versatile handheld gaming experience.",
+  "ratings": 5,
+  "images": [],
+  "category": "Gaming",
+  "seller": "Nintendo Store",
+  "stock": "25",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Nintendo Switch OLED Gaming Console",
-    "price": 349,
-    "description": "Portable gaming console with vibrant OLED display and versatile handheld gaming experience.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "nintendo_switch_oled_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nintendo_switch_oled_1.jpg"
-      },
-      {
-        "public_id": "nintendo_switch_oled_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nintendo_switch_oled_2.jpg"
-      },
-      {
-        "public_id": "nintendo_switch_oled_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nintendo_switch_oled_3.jpg"
-      }
-    ],
-    "category": "Gaming",
-    "seller": "Nintendo Store",
-    "stock": "25",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "JBL Charge 5 Portable Bluetooth Speaker",
+  "price": 179,
+  "description": "Waterproof portable speaker with powerful bass and up to 20 hours of battery life.",
+  "ratings": 4,
+  "images": [],
+  "category": "Electronics",
+  "seller": "JBL Official",
+  "stock": "70",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "JBL Charge 5 Portable Bluetooth Speaker",
-    "price": 179,
-    "description": "Waterproof portable speaker with powerful bass and up to 20 hours of battery life.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "jbl_charge_5_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/jbl_charge_5_1.jpg"
-      },
-      {
-        "public_id": "jbl_charge_5_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/jbl_charge_5_2.jpg"
-      }
-    ],
-    "category": "Electronics",
-    "seller": "JBL Official",
-    "stock": "70",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Dyson V15 Detect Cordless Vacuum Cleaner",
+  "price": 749,
+  "description": "Advanced cordless vacuum cleaner with laser dust detection and powerful suction technology.",
+  "ratings": 5,
+  "images": [],
+  "category": "Home Appliances",
+  "seller": "Dyson Official",
+  "stock": "20",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
-  {
-    "name": "Dyson V15 Detect Cordless Vacuum Cleaner",
-    "price": 749,
-    "description": "Advanced cordless vacuum cleaner with laser dust detection and powerful suction technology.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "dyson_v15_detect_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dyson_v15_detect_1.jpg"
-      },
-      {
-        "public_id": "dyson_v15_detect_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/dyson_v15_detect_2.jpg"
-      }
-    ],
-    "category": "Home Appliances",
-    "seller": "Dyson Official",
-    "stock": "20",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+{
+  "name": "Philips Air Fryer XXL",
+  "price": 249,
+  "description": "Large capacity digital air fryer for healthy cooking with rapid air technology.",
+  "ratings": 4,
+  "images": [],
+  "category": "Home Appliances",
+  "seller": "Philips Store",
+  "stock": "40",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Philips Air Fryer XXL",
-    "price": 249,
-    "description": "Large capacity digital air fryer for healthy cooking with rapid air technology.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "philips_air_fryer_xxl_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/philips_air_fryer_xxl_1.jpg"
-      },
-      {
-        "public_id": "philips_air_fryer_xxl_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/philips_air_fryer_xxl_2.jpg"
-      }
-    ],
-    "category": "Home Appliances",
-    "seller": "Philips Store",
-    "stock": "40",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Nespresso Vertuo Coffee Machine",
+  "price": 199,
+  "description": "Automatic coffee maker with capsule brewing system and premium coffee extraction.",
+  "ratings": 4,
+  "images": [],
+  "category": "Home Appliances",
+  "seller": "Nespresso Official",
+  "stock": "35",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Nespresso Vertuo Coffee Machine",
-    "price": 199,
-    "description": "Automatic coffee maker with capsule brewing system and premium coffee extraction.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "nespresso_vertuo_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nespresso_vertuo_1.jpg"
-      },
-      {
-        "public_id": "nespresso_vertuo_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nespresso_vertuo_2.jpg"
-      }
-    ],
-    "category": "Home Appliances",
-    "seller": "Nespresso Official",
-    "stock": "35",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Nike Air Zoom Pegasus Running Shoes",
+  "price": 130,
+  "description": "Lightweight running shoes with responsive cushioning and breathable design.",
+  "ratings": 5,
+  "images": [],
+  "category": "Fashion",
+  "seller": "Nike Store",
+  "stock": "90",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Nike Air Zoom Pegasus Running Shoes",
-    "price": 130,
-    "description": "Lightweight running shoes with responsive cushioning and breathable design.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "nike_air_zoom_pegasus_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nike_air_zoom_pegasus_1.jpg"
-      },
-      {
-        "public_id": "nike_air_zoom_pegasus_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/nike_air_zoom_pegasus_2.jpg"
-      }
-    ],
-    "category": "Fashion",
-    "seller": "Nike Store",
-    "stock": "90",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
+{
+  "name": "Adidas Ultraboost 5 Running Shoes",
+  "price": 180,
+  "description": "Premium running shoes featuring responsive cushioning and comfortable athletic design.",
+  "ratings": 4,
+  "images": [],
+  "category": "Fashion",
+  "seller": "Adidas Official",
+  "stock": "85",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
 
-  {
-    "name": "Adidas Ultraboost 5 Running Shoes",
-    "price": 180,
-    "description": "Premium running shoes featuring responsive cushioning and comfortable athletic design.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "adidas_ultraboost_5_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/adidas_ultraboost_5_1.jpg"
-      },
-      {
-        "public_id": "adidas_ultraboost_5_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/adidas_ultraboost_5_2.jpg"
-      }
-    ],
-    "category": "Fashion",
-    "seller": "Adidas Official",
-    "stock": "85",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
-
-  {
-    "name": "Apple Magic Keyboard Wireless",
-    "price": 99,
-    "description": "Slim wireless keyboard designed for Mac users with rechargeable battery and comfortable typing.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "apple_magic_keyboard_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/apple_magic_keyboard_1.jpg"
-      },
-      {
-        "public_id": "apple_magic_keyboard_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/apple_magic_keyboard_2.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Apple Store",
-    "stock": "65",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
+{
+  "name": "Apple Magic Keyboard Wireless",
+  "price": 99,
+  "description": "Slim wireless keyboard designed for Mac users with rechargeable battery and comfortable typing.",
+  "ratings": 4,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Apple Store",
+  "stock": "65",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
 
 
-  // 41 to 50
 
 
-    {
-    "name": "Samsung Galaxy Tab S10 Ultra Tablet",
-    "price": 1199,
-    "description": "Premium Android tablet with large AMOLED display, powerful processor, and S Pen support.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "samsung_galaxy_tab_s10_ultra_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_tab_s10_ultra_1.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_tab_s10_ultra_2",
-        "url": "https://res_cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_tab_s10_ultra_2.jpg"
-      },
-      {
-        "public_id": "samsung_galaxy_tab_s10_ultra_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_galaxy_tab_s10_ultra_3.jpg"
-      }
-    ],
-    "category": "Tablets",
-    "seller": "Samsung Official",
-    "stock": "25",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Apple iPad Pro M4 13-inch",
-    "price": 1299,
-    "description": "Professional tablet powered by M4 chip with OLED display and advanced creative capabilities.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "ipad_pro_m4_13_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/ipad_pro_m4_13_1.jpg"
-      },
-      {
-        "public_id": "ipad_pro_m4_13_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/ipad_pro_m4_13_2.jpg"
-      },
-      {
-        "public_id": "ipad_pro_m4_13_3",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/ipad_pro_m4_13_3.jpg"
-      }
-    ],
-    "category": "Tablets",
-    "seller": "Apple Store",
-    "stock": "20",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Garmin Fenix 8 Smartwatch",
-    "price": 999,
-    "description": "Premium outdoor smartwatch with GPS navigation, fitness tracking, and long battery life.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "garmin_fenix_8_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/garmin_fenix_8_1.jpg"
-      },
-      {
-        "public_id": "garmin_fenix_8_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/garmin_fenix_8_2.jpg"
-      }
-    ],
-    "category": "Wearables",
-    "seller": "Garmin Official",
-    "stock": "18",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
-  {
-    "name": "Meta Quest 3 VR Headset",
-    "price": 499,
-    "description": "Advanced virtual reality headset with mixed reality features and immersive gaming experience.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "meta_quest_3_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/meta_quest_3_1.jpg"
-      },
-      {
-        "public_id": "meta_quest_3_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/meta_quest_3_2.jpg"
-      }
-    ],
-    "category": "Gaming",
-    "seller": "Meta Store",
-    "stock": "22",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Corsair Vengeance 32GB DDR5 RAM",
-    "price": 119,
-    "description": "High performance DDR5 desktop memory designed for gaming and professional workloads.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "corsair_ddr5_ram_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/corsair_ddr5_ram_1.jpg"
-      },
-      {
-        "public_id": "corsair_ddr5_ram_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/corsair_ddr5_ram_2.jpg"
-      }
-    ],
-    "category": "Computer Components",
-    "seller": "Corsair Official",
-    "stock": "75",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
-  {
-    "name": "Samsung 990 Pro 2TB NVMe SSD",
-    "price": 179,
-    "description": "High speed NVMe SSD with excellent performance for gaming, editing, and professional use.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "samsung_990_pro_ssd_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_990_pro_ssd_1.jpg"
-      },
-      {
-        "public_id": "samsung_990_pro_ssd_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsung_990_pro_ssd_2.jpg"
-      }
-    ],
-    "category": "Computer Components",
-    "seller": "Samsung Store",
-    "stock": "60",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
-  {
-    "name": "Razer DeathAdder V3 Gaming Mouse",
-    "price": 69,
-    "description": "Ergonomic gaming mouse with high precision sensor and lightweight performance design.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "razer_deathadder_v3_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/razer_deathadder_v3_1.jpg"
-      },
-      {
-        "public_id": "razer_deathadder_v3_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/razer_deathadder_v3_2.jpg"
-      }
-    ],
-    "category": "Accessories",
-    "seller": "Razer Official",
-    "stock": "90",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
-  {
-    "name": "Roborock S8 Pro Ultra Robot Vacuum",
-    "price": 1599,
-    "description": "Smart robot vacuum with advanced mapping, automatic cleaning, and mopping technology.",
-    "ratings": 5,
-    "images": [
-      {
-        "public_id": "roborock_s8_pro_ultra_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/roborock_s8_pro_ultra_1.jpg"
-      },
-      {
-        "public_id": "roborock_s8_pro_ultra_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/roborock_s8_pro_ultra_2.jpg"
-      }
-    ],
-    "category": "Home Appliances",
-    "seller": "Roborock Store",
-    "stock": "15",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Latest"
-  },
 
-  {
-    "name": "Philips Sonicare Electric Toothbrush",
-    "price": 89,
-    "description": "Advanced electric toothbrush with smart cleaning modes and long battery life.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "philips_sonicare_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/philips_sonicare_1.jpg"
-      },
-      {
-        "public_id": "philips_sonicare_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/philips_sonicare_2.jpg"
-      }
-    ],
-    "category": "Personal Care",
-    "seller": "Philips Store",
-    "stock": "100",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  },
 
-  {
-    "name": "Samsonite Premium Travel Backpack",
-    "price": 149,
-    "description": "Durable travel backpack with laptop compartment, water resistance, and ergonomic design.",
-    "ratings": 4,
-    "images": [
-      {
-        "public_id": "samsonite_backpack_1",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsonite_backpack_1.jpg"
-      },
-      {
-        "public_id": "samsonite_backpack_2",
-        "url": "https://res.cloudinary.com/dlnszuv7u/image/upload/samsonite_backpack_2.jpg"
-      }
-    ],
-    "category": "Fashion",
-    "seller": "Samsonite Official",
-    "stock": "50",
-    "numOfReviews": 0,
-    "reviews": [],
-    "user": "65f1a2b3c4d5e6f7a8b9c0d0",
-    "typeTag": "Trending"
-  }
+
+
+
+
+
+
+
+
+
+
+// 41 to 50
+
+{
+  "name": "Samsung Galaxy Tab S10 Ultra Tablet",
+  "price": 1199,
+  "description": "Premium Android tablet with large AMOLED display, powerful processor, and S Pen support.",
+  "ratings": 5,
+  "images": [],
+  "category": "Tablets",
+  "seller": "Samsung Official",
+  "stock": "25",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Apple iPad Pro M4 13-inch",
+  "price": 1299,
+  "description": "Professional tablet powered by M4 chip with OLED display and advanced creative capabilities.",
+  "ratings": 5,
+  "images": [],
+  "category": "Tablets",
+  "seller": "Apple Store",
+  "stock": "20",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Garmin Fenix 8 Smartwatch",
+  "price": 999,
+  "description": "Premium outdoor smartwatch with GPS navigation, fitness tracking, and long battery life.",
+  "ratings": 5,
+  "images": [],
+  "category": "Wearables",
+  "seller": "Garmin Official",
+  "stock": "18",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Meta Quest 3 VR Headset",
+  "price": 499,
+  "description": "Advanced virtual reality headset with mixed reality features and immersive gaming experience.",
+  "ratings": 4,
+  "images": [],
+  "category": "Gaming",
+  "seller": "Meta Store",
+  "stock": "22",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Corsair Vengeance 32GB DDR5 RAM",
+  "price": 119,
+  "description": "High performance DDR5 desktop memory designed for gaming and professional workloads.",
+  "ratings": 5,
+  "images": [],
+  "category": "Computer Components",
+  "seller": "Corsair Official",
+  "stock": "75",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Samsung 990 Pro 2TB NVMe SSD",
+  "price": 179,
+  "description": "High speed NVMe SSD with excellent performance for gaming, editing, and professional use.",
+  "ratings": 5,
+  "images": [],
+  "category": "Computer Components",
+  "seller": "Samsung Store",
+  "stock": "60",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Razer DeathAdder V3 Gaming Mouse",
+  "price": 69,
+  "description": "Ergonomic gaming mouse with high precision sensor and lightweight performance design.",
+  "ratings": 4,
+  "images": [],
+  "category": "Accessories",
+  "seller": "Razer Official",
+  "stock": "90",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Roborock S8 Pro Ultra Robot Vacuum",
+  "price": 1599,
+  "description": "Smart robot vacuum with advanced mapping, automatic cleaning, and mopping technology.",
+  "ratings": 5,
+  "images": [],
+  "category": "Home Appliances",
+  "seller": "Roborock Store",
+  "stock": "15",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Latest"
+},
+
+{
+  "name": "Philips Sonicare Electric Toothbrush",
+  "price": 89,
+  "description": "Advanced electric toothbrush with smart cleaning modes and long battery life.",
+  "ratings": 4,
+  "images": [],
+  "category": "Personal Care",
+  "seller": "Philips Store",
+  "stock": "100",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+},
+
+{
+  "name": "Samsonite Premium Travel Backpack",
+  "price": 149,
+  "description": "Durable travel backpack with laptop compartment, water resistance, and ergonomic design.",
+  "ratings": 4,
+  "images": [],
+  "category": "Fashion",
+  "seller": "Samsonite Official",
+  "stock": "50",
+  "numOfReviews": 0,
+  "reviews": [],
+  "user": "65f1a2b3c4d5e6f7a8b9c0d0",
+  "typeTag": "Trending"
+}
 ];
 
 export default products;

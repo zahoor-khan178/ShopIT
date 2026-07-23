@@ -11,23 +11,13 @@ export const browsingApi = createApi({
 
     endpoints: (builder) => ({
 
-        addBrowsingHistory: builder.mutation({
-
-            query: (productId) => ({
-
-                url: "/browsing",
-
-                method: "POST",
-
-                body: {
-
-                    productId
-
-                }
-
-            })
-
-        })
+addBrowsingHistory: builder.mutation({
+    query: (data) => ({
+        url: "/browsing",
+        method: "POST",
+        body: data
+    })
+})
 
     })
 
