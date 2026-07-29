@@ -1,7 +1,5 @@
 import express from 'express';
 import dotenv from 'dotenv';
-dotenv.config({ path: "backend/config/config.env" });
-
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 
@@ -15,7 +13,8 @@ import paymentRoutes from './routes/payment.js';
 import contactRoutes from "./routes/contact.js";
 import browsingRoutes from "./routes/browsingRoute.js";
 
-
+// Load environment variables
+dotenv.config({ path: "backend/config/config.env" });
 
 // ========================
 // Handle Uncaught Exceptions
@@ -49,8 +48,15 @@ app.use(express.json({
 app.use(express.urlencoded({ extended: true }));
 
 // Production CORS Alignment
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  'https://shopit-frontend-taupe.vercel.app',
+  'http://localhost:3000',
+  'http://localhost:5173'
+].filter(Boolean);
+
 app.use(cors({
-  origin: [process.env.FRONTEND_URL].filter(Boolean), // Restricts securely to your specific deployed frontend URL
+  origin: allowedOrigins,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -78,6 +84,41 @@ app.use('/api/v1', async (req, res, next) => {
   }
 });
 
+// ========================================================
+// RECOMMENDATION ENGINE PROXY ROUTES (RAILWAY ML SERVICE)
+// ========================================================
+
+// 1. Health check proxy
+app.get('/api/v1/recommendations/health', async (req, res, next) => {
+  try {
+    const railwayUrl = process.env.RECOMMENDATION_API_URL || 'https://recommendationsystem-production-2749.up.railway.app';
+    const response = await fetch(`${railwayUrl}/health`);
+    const data = await response.json();
+    return res.status(200).json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// 2. Fetch recommendations proxy
+app.post('/api/v1/recommendations', async (req, res, next) => {
+  try {
+    const railwayUrl = process.env.RECOMMENDATION_API_URL || 'https://recommendationsystem-production-2749.up.railway.app';
+    
+    const response = await fetch(`${railwayUrl}/api/recommend`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req.body)
+    });
+
+    const data = await response.json();
+    return res.status(response.status).json(data);
+  } catch (error) {
+    console.error("Error communicating with Railway Recommendation Service:", error.message);
+    next(error);
+  }
+});
+
 // ========================
 // Application Route Routing
 // ========================
@@ -85,7 +126,7 @@ app.use('/api/v1', products);
 app.use('/api/v1', AauthRoutes);
 app.use('/api/v1', OrderRoutes);
 app.use('/api/v1', paymentRoutes);
-app.use("/api/v1",contactRoutes);
+app.use("/api/v1", contactRoutes);
 app.use("/api/v1", browsingRoutes);
 
 // ========================
