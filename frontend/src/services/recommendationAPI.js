@@ -4,7 +4,7 @@ export const getRecommendations = async (
 ) => {
   try {
     // 1. Get the base API URL from env variables, or fallback to relative path / local dev
-    const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:4000/api/v1";
+    const API_BASE = process.env.REACT_APP_BACKEND_API_URL || "http://localhost:4000/api/v1";
 
     // 2. Call your Express backend proxy endpoint
     const response = await fetch(`${API_BASE}/recommendations`, {
