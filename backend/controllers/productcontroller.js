@@ -74,7 +74,7 @@ export const newProduct = catchAsyncError(async (req, res, next) => {
    req.body.user = req.user._id;
    const product = await Product.create(req.body)
    if (!product) {
-      return next(new Errorhandler("product not found", 404));
+      return next(new Errorhandler("Failed to create product", 400));
    }
    res.status(200).json({
       product,

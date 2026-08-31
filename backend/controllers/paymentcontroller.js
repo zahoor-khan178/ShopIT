@@ -99,7 +99,8 @@ const getOrderItems = async (line_items) => {
 
                 product: productId,
                 name: product.name,
-                price: item.price.unit_amount_decimal / 100,
+                price: item.price.unit_amount_decimal / 100, //This line converts a price stored in cents (or the smallest currency sub-unit) 
+                                                             // into dollars (or the main currency unit).
                 quantity: item.quantity,
                 image: product.images[0],
             });

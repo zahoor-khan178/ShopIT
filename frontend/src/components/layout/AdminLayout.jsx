@@ -50,7 +50,7 @@ const AdminLayout = ({ children }) => {
 
         <div>
 
-            <div className="mt-2,mb-4,py-4">
+            <div className="mt-2 mb-4 py-4">
                 <h3 className="text-center fw-bolder">Admin Dashboard</h3>
             </div>
 

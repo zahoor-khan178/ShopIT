@@ -76,7 +76,8 @@ export const verifyEmail = catchAsyncError(async (req, res, next) => {
 
     const user = await User.findOne({
         verificationToken,
-        verificationTokenExpire: { $gt: Date.now() },
+        verificationTokenExpire: { $gt: Date.now() },  //$gt: Date.now() ensures the stored expiration time is still 
+        // in the future relative to the exact moment this database query executes.
     });
 
     if (!user) {
@@ -298,7 +299,7 @@ export const getAllUsers = catchAsyncError(async (req, res, next) => {
     apifilter.pagination(resperpage);
 
     // Using lean execution for analytical/directory listings optimization
-    const users = await apifilter.query.clone().lean();
+    const users = await apifilter.query.clone().lean();// return plain javascript object instead of mongoose document
 
     if (!users) {
         return next(new Errorhandler("Users directory not found", 404));
@@ -338,7 +339,10 @@ export const updateUser = catchAsyncError(async (req, res, next) => {
 
     const user = await User.findByIdAndUpdate(req.params.id, newUserData, { 
         new: true,
-        runValidators: true 
+        runValidators: true // By default, Mongoose does not run schema validation rules 
+                            // when executing update queries like findByIdAndUpdate(), updateOne(), or updateMany().
+                           //  Setting runValidators: true explicitly tells Mongoose to execute
+                           //  all the validation checks defined in your schema before applying the update to the database.
     });
 
     res.status(200).json({

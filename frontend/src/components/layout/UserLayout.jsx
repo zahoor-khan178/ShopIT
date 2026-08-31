@@ -30,7 +30,7 @@ const UserLayout=({children})=>{
 
         <div>
 
-            <div className="mt-2,mb-4,py-4">
+            <div className="mt-2 mb-4 py-4">
                 <h1 className="text-center fw-bolder">User Settings</h1>
             </div>
 

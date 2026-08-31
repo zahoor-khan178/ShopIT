@@ -15,7 +15,7 @@ const productSchema = new mongoose.Schema({
 
         type: Number,
         required: [true, "please enter product price"],
-        maxLength: [5, "product name cannot exceed 5 digits"]
+        maxLength: [5, "product price cannot exceed 5 digits"]
     },
 
     description: {

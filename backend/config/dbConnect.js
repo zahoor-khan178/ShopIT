@@ -48,3 +48,15 @@ export const connectDatabase = async () => {
 
     return cached.conn;
 };
+
+
+//This database module implements a serverless-optimized Mongoose 
+// connection pattern that eliminates cold-start overhead and connection 
+// limit crashes by caching active MongoDB connection pools in Node's global
+//  execution context across cloud function invocations. By disabling Mongoose 
+// command buffering (bufferCommands: false), it prevents queries from hanging 
+// silently if the database is unreachable, while enforcing fallback handling to 
+// reset cached connection promises if a network drop occurs. Ultimately, it ensures 
+// fast, reliable response times for Express route execution by reusing an established 
+// database socket whenever 
+// possible instead of initiating a costly new handshake for every incoming request.

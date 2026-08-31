@@ -53,7 +53,9 @@ const userSchema = new mongoose.Schema({
     resetPasswordExpired: Date,
 
 },
-    { timestamps: true }
+    { timestamps: true } //When you enable timestamps: true:
+// createdAt: Set automatically to the current timestamp when the document is first created (User.create() or user.save()).
+//updatedAt: Set automatically to the current timestamp whenever the document is modified and saved (user.save(), findByIdAndUpdate(), etc.).
 );
 
 // encrypting password before saving user

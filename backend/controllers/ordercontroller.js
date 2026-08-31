@@ -155,7 +155,7 @@ export const updateOrder = catchAsyncError(async (req, res, next) => {
     if (req.body.paymentStatus) {
         // Safe check: Prevent changing paid Stripe orders manually if you want extra security
         if (order.paymentMethod === "Stripe" && order.paymentInfo?.status === "paid") {
-            return next(new ErrorHandler(" cannot manually alter a successful Stripe payment status", 400));
+            return next(new Errorhandler(" cannot manually alter a successful Stripe payment status", 400));
         }
         
         order.paymentInfo.status = req.body.paymentStatus;
