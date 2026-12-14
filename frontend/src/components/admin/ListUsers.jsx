@@ -29,7 +29,8 @@ const ListUsers = () => {
     }, [keyword]);
 
     // 3. Dispatch structured parameters downstream directly into RTK Query structures
-    const { data, isLoading, error } = useGetAdminUsersQuery({ page, keyword });
+    // isFetching is true on the first load AND on every search, page change or refetch after a delete
+    const { data, isFetching, error } = useGetAdminUsersQuery({ page, keyword });
     
     // Initialize the delete user mutation hook
     const [deleteUser, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteUserMutation();
@@ -100,8 +101,6 @@ const ListUsers = () => {
         });
     };
 
-    if (isLoading) return <Loader />;
-
     // Read paginated values from data payload safely
     const allUsers = data?.users || [];
 
@@ -140,74 +139,81 @@ const ListUsers = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive className="align-middle">
-                    <MDBTableHead>
-                        <tr>
-                            <th>User ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            <th>Actions</th>
-                        </tr>
-                    </MDBTableHead>
-
-                    <MDBTableBody>
-                        {allUsers.length > 0 ? (
-                            allUsers.map((user) => (
-                                <tr key={user?._id}>
-                                    {/* Prevent continuous unspaced text lines from breaking mobile table responsive flows */}
-                                    <td style={{ wordBreak: "break-all", minWidth: "150px", fontSize: "13px" }}>
-                                        {user?._id}
-                                    </td>
-                                    <td>{user?.name}</td>
-                                    <td style={{ wordBreak: "break-word" }}>{user?.email}</td>
-                                    <td>
-                                        <span className={
-                                            user?.role?.toLowerCase() === "admin" 
-                                                ? "text-danger fw-bold" 
-                                                : "text-primary fw-bold"
-                                        }>
-                                            {user?.role?.toUpperCase()}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        {/* FIX: Locks administrative edit and delete actions side-by-side cleanly */}
-                                        <div className="d-flex flex-nowrap gap-2">
-                                            <Link
-                                                to={`/admin/users/${user?._id}`}
-                                                className="btn btn-outline-primary btn-sm"
-                                            >
-                                                <i className="fa fa-pencil"></i>
-                                            </Link>
-
-                                            <button
-                                                className="btn btn-outline-danger btn-sm"
-                                                disabled={isDeleteLoading}
-                                                onClick={() => deleteUserHandler(user?._id)}
-                                            >
-                                                <i className="fa fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
+                {/* Loader replaces only the table and pagination, so the admin sidebar and search bar stay in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
+                    <>
+                        <MDBTable bordered striped hover responsive className="align-middle">
+                            <MDBTableHead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
                                 </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="5" className="text-center text-muted py-3">
-                                    No Users Found
-                                </td>
-                            </tr>
-                        )}
-                    </MDBTableBody>
-                </MDBTable>
+                            </MDBTableHead>
 
-                {/* Render CustomPagination under administrative user lists */}
-                <div className="d-flex justify-content-center mt-5">
-                    <CustomPagination
-                        resperpage={data?.resperpage}
-                        filteredProductsCount={data?.filteredUsersCount}
-                    />
-                </div>
+                            <MDBTableBody>
+                                {allUsers.length > 0 ? (
+                                    allUsers.map((user) => (
+                                        <tr key={user?._id}>
+                                            {/* Prevent continuous unspaced text lines from breaking mobile table responsive flows */}
+                                            <td style={{ wordBreak: "break-all", minWidth: "150px", fontSize: "13px" }}>
+                                                {user?._id}
+                                            </td>
+                                            <td>{user?.name}</td>
+                                            <td style={{ wordBreak: "break-word" }}>{user?.email}</td>
+                                            <td>
+                                                <span className={
+                                                    user?.role?.toLowerCase() === "admin" 
+                                                        ? "text-danger fw-bold" 
+                                                        : "text-primary fw-bold"
+                                                }>
+                                                    {user?.role?.toUpperCase()}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {/* FIX: Locks administrative edit and delete actions side-by-side cleanly */}
+                                                <div className="d-flex flex-nowrap gap-2">
+                                                    <Link
+                                                        to={`/admin/users/${user?._id}`}
+                                                        className="btn btn-outline-primary btn-sm"
+                                                    >
+                                                        <i className="fa fa-pencil"></i>
+                                                    </Link>
+
+                                                    <button
+                                                        className="btn btn-outline-danger btn-sm"
+                                                        disabled={isDeleteLoading}
+                                                        onClick={() => deleteUserHandler(user?._id)}
+                                                    >
+                                                        <i className="fa fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="5" className="text-center text-muted py-3">
+                                            No Users Found
+                                        </td>
+                                    </tr>
+                                )}
+                            </MDBTableBody>
+                        </MDBTable>
+
+                        {/* Render CustomPagination under administrative user lists */}
+                        <div className="d-flex justify-content-center mt-5">
+                            <CustomPagination
+                                resperpage={data?.resperpage}
+                                filteredProductsCount={data?.filteredUsersCount}
+                            />
+                        </div>
+                    </>
+                )}
             </div>
         </AdminLayout>
         </>

@@ -32,9 +32,10 @@ const ListMessage = () => {
         setSearch(keyword);
     }, [keyword]);
 
+    // isFetching is true on the first load AND on every search, page change or refetch after a delete
     const {
         data,
-        isLoading,
+        isFetching,
         error
     } = useGetAdminContactsQuery({
         page,
@@ -124,8 +125,6 @@ const ListMessage = () => {
 
     };
 
-    if (isLoading) return <Loader />;
-
     const messages = data?.contacts || [];
 
     return (
@@ -180,142 +179,149 @@ const ListMessage = () => {
 
                 </div>
 
-                <MDBTable
-                    bordered
-                    striped
-                    hover
-                    responsive
-                    className="align-middle"
-                >
+                {/* Loader replaces only the table and pagination, so the admin sidebar and search bar stay in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
+                    <>
+                        <MDBTable
+                            bordered
+                            striped
+                            hover
+                            responsive
+                            className="align-middle"
+                        >
 
-                    <MDBTableHead>
+                            <MDBTableHead>
 
-                        <tr>
+                                <tr>
 
-                            <th>Name</th>
+                                    <th>Name</th>
 
-                            <th>Email</th>
+                                    <th>Email</th>
 
-                            <th>Subject</th>
+                                    <th>Subject</th>
 
-                            <th>Status</th>
+                                    <th>Status</th>
 
-                            <th>Date</th>
+                                    <th>Date</th>
 
-                            <th>Actions</th>
-
-                        </tr>
-
-                    </MDBTableHead>
-
-                    <MDBTableBody>
-
-                        {messages.length > 0 ? (
-
-                            messages.map((message) => (
-
-                                <tr key={message._id}>
-
-                                    <td>
-                                        {message.name}
-                                    </td>
-
-                                    <td
-                                        style={{
-                                            wordBreak: "break-word",
-                                            minWidth: "180px",
-                                        }}
-                                    >
-                                        {message.email}
-                                    </td>
-
-                                    <td>
-                                        {message.subject}
-                                    </td>
-
-                                    <td>
-
-                                        <span
-                                            className={
-                                                message.status === "Resolved"
-                                                    ? "text-success fw-bold"
-                                                    : message.status ===
-                                                      "In Progress"
-                                                    ? "text-primary fw-bold"
-                                                    : "text-warning fw-bold"
-                                            }
-                                        >
-                                            {message.status}
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-                                        {new Date(
-                                            message.createdAt
-                                        ).toLocaleDateString()}
-                                    </td>
-
-                                    <td>
-
-                                        <div className="d-flex flex-nowrap gap-2">
-
-                                            <Link
-                                                to={`/admin/message/${message._id}`}
-                                                className="btn btn-outline-primary btn-sm"
-                                            >
-                                                <i className="fa fa-eye"></i>
-                                            </Link>
-
-                                            <button
-                                                className="btn btn-outline-danger btn-sm"
-                                                disabled={isDeleteLoading}
-                                                onClick={() =>
-                                                    deleteMessageHandler(
-                                                        message._id
-                                                    )
-                                                }
-                                            >
-                                                <i className="fa fa-trash"></i>
-                                            </button>
-
-                                        </div>
-
-                                    </td>
+                                    <th>Actions</th>
 
                                 </tr>
 
-                            ))
+                            </MDBTableHead>
 
-                        ) : (
+                            <MDBTableBody>
 
-                            <tr>
+                                {messages.length > 0 ? (
 
-                                <td
-                                    colSpan="6"
-                                    className="text-center text-muted py-3"
-                                >
-                                    No Messages Found
-                                </td>
+                                    messages.map((message) => (
 
-                            </tr>
+                                        <tr key={message._id}>
 
-                        )}
+                                            <td>
+                                                {message.name}
+                                            </td>
 
-                    </MDBTableBody>
+                                            <td
+                                                style={{
+                                                    wordBreak: "break-word",
+                                                    minWidth: "180px",
+                                                }}
+                                            >
+                                                {message.email}
+                                            </td>
 
-                </MDBTable>
+                                            <td>
+                                                {message.subject}
+                                            </td>
 
-                <div className="d-flex justify-content-center mt-5">
+                                            <td>
 
-                    <CustomPagination
-                        resperpage={data?.resperpage}
-                        filteredProductsCount={
-                            data?.filteredContactsCount
-                        }
-                    />
+                                                <span
+                                                    className={
+                                                        message.status === "Resolved"
+                                                            ? "text-success fw-bold"
+                                                            : message.status ===
+                                                              "In Progress"
+                                                            ? "text-primary fw-bold"
+                                                            : "text-warning fw-bold"
+                                                    }
+                                                >
+                                                    {message.status}
+                                                </span>
 
-                </div>
+                                            </td>
+
+                                            <td>
+                                                {new Date(
+                                                    message.createdAt
+                                                ).toLocaleDateString()}
+                                            </td>
+
+                                            <td>
+
+                                                <div className="d-flex flex-nowrap gap-2">
+
+                                                    <Link
+                                                        to={`/admin/message/${message._id}`}
+                                                        className="btn btn-outline-primary btn-sm"
+                                                    >
+                                                        <i className="fa fa-eye"></i>
+                                                    </Link>
+
+                                                    <button
+                                                        className="btn btn-outline-danger btn-sm"
+                                                        disabled={isDeleteLoading}
+                                                        onClick={() =>
+                                                            deleteMessageHandler(
+                                                                message._id
+                                                            )
+                                                        }
+                                                    >
+                                                        <i className="fa fa-trash"></i>
+                                                    </button>
+
+                                                </div>
+
+                                            </td>
+
+                                        </tr>
+
+                                    ))
+
+                                ) : (
+
+                                    <tr>
+
+                                        <td
+                                            colSpan="6"
+                                            className="text-center text-muted py-3"
+                                        >
+                                            No Messages Found
+                                        </td>
+
+                                    </tr>
+
+                                )}
+
+                            </MDBTableBody>
+
+                        </MDBTable>
+
+                        <div className="d-flex justify-content-center mt-5">
+
+                            <CustomPagination
+                                resperpage={data?.resperpage}
+                                filteredProductsCount={
+                                    data?.filteredContactsCount
+                                }
+                            />
+
+                        </div>
+                    </>
+                )}
 
             </div>
 

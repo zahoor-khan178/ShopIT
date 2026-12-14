@@ -16,7 +16,8 @@ const UpdateUser = () => {
     const [role, setRole] = useState("");
 
     // Fetch single user details using route URL parameters
-    const { data, isLoading, error } = useGetUserDetailsQuery(params?.id);
+    // isFetching is true on the first load AND whenever the user details are refetched
+    const { data, isFetching, error } = useGetUserDetailsQuery(params?.id);
 
     // Initialize the update user mutation hook
     const [updateUser, { isLoading: isUpdateLoading, error: updateError, isSuccess }] = useUpdateUserMutation();
@@ -56,7 +57,15 @@ const UpdateUser = () => {
         updateUser({ id: params?.id, body: userData });
     };
 
-    if (isLoading) return <Loader />;
+    // Keep the admin layout visible while the user details load
+    if (isFetching) {
+        return (
+            <AdminLayout>
+                <MetaData title={"Update User - Admin"} />
+                <Loader />
+            </AdminLayout>
+        );
+    }
 
     return (
         <AdminLayout>

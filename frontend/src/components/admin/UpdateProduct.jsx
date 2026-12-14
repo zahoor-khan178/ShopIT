@@ -23,7 +23,8 @@ const UpdateProduct = () => {
         typeTag: "Latest" // ADDED: Added typeTag into state initialization with a safe default matching your schema
     });
 
-    const { data } = useGetProductDetailsQuery(params?.id);
+    // isFetching is true on the first load AND whenever the product details are refetched
+    const { data, isFetching } = useGetProductDetailsQuery(params?.id);
     const [updateProduct, { isLoading, error, isSuccess }] = useUpdateProductMutation();
     
     const onChange = (e) => {
@@ -61,7 +62,15 @@ const UpdateProduct = () => {
         updateProduct({ id: params?.id, body: product });
     }
 
-    if (isLoading) return <Loader />;
+    // Show the loader while product details are loading OR while the update is being saved
+    if (isFetching || isLoading) {
+        return (
+            <AdminLayout>
+                <MetaData title={"Update Product"} />
+                <Loader />
+            </AdminLayout>
+        );
+    }
 
     return (
         <>

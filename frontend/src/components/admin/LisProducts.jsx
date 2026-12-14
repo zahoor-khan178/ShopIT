@@ -25,7 +25,8 @@ const ListProducts = () => {
     const [search, setSearch] = useState(keyword);
 
     // 3. Feed the exact processed URL sync variables into the RTK Query hook
-    const { data, isLoading, error, refetch } = useGetAdminProductsQuery({ page, keyword });
+    // isFetching is true on the first load AND on every search, page change or refetch after a delete
+    const { data, isFetching, error, refetch } = useGetAdminProductsQuery({ page, keyword });
     
     // Initialize the delete product mutation hook
     const [deleteProduct, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteProductMutation();
@@ -92,8 +93,6 @@ const ListProducts = () => {
         });
     };
 
-    if (isLoading) return <Loader />;
-
     const allproducts = data?.products || [];
 
     return (
@@ -131,71 +130,78 @@ const ListProducts = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive className="align-middle">
-                    <MDBTableHead>
-                        <tr>
-                            <th>Product ID</th>
-                            <th>Product Name</th>
-                            <th>Stock</th>
-                            <th>Actions</th>
-                        </tr>
-                    </MDBTableHead>
-
-                    <MDBTableBody>
-                        {allproducts.length > 0 ? (
-                            allproducts.map((product) => (
-                                <tr key={product?._id}>
-                                    {/* Prevent continuous ID hash string from stretching out the row layout */}
-                                    <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
-                                        {product?._id}
-                                    </td>
-                                    <td>{product?.name?.substring(0, 20)}...</td>
-                                    <td>{product?.stock}</td>
-                                    <td>
-                                        {/* FIX: Forces edit, image upload, and delete icons to layout inline horizontally */}
-                                        <div className="d-flex flex-nowrap gap-2">
-                                            <Link
-                                                to={`/admin/products/${product?._id}`}
-                                                className="btn btn-outline-primary btn-sm"
-                                            >
-                                                <i className="fa fa-pencil"></i>
-                                            </Link>
-
-                                            <Link
-                                                to={`/admin/products/${product?._id}/upload_images`}
-                                                className="btn btn-outline-success btn-sm"
-                                            >
-                                                <i className="fa fa-image"></i>
-                                            </Link>
-
-                                            <button
-                                                className="btn btn-outline-danger btn-sm"
-                                                disabled={isDeleteLoading}
-                                                onClick={() => deleteProductHandler(product?._id)}
-                                            >
-                                                <i className="fa fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
+                {/* Loader replaces only the table and pagination, so the admin sidebar and search bar stay in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
+                    <>
+                        <MDBTable bordered striped hover responsive className="align-middle">
+                            <MDBTableHead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
                                 </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="4" className="text-center text-muted py-3">
-                                    No Products Found
-                                </td>
-                            </tr>
-                        )}
-                    </MDBTableBody>
-                </MDBTable>
+                            </MDBTableHead>
 
-                {/* Render CustomPagination component */}
-                <div className="d-flex justify-content-center mt-5">
-                    <CustomPagination
-                        resperpage={data?.resperpage}
-                        filteredProductsCount={data?.filteredProductsCount}
-                    />
-                </div>
+                            <MDBTableBody>
+                                {allproducts.length > 0 ? (
+                                    allproducts.map((product) => (
+                                        <tr key={product?._id}>
+                                            {/* Prevent continuous ID hash string from stretching out the row layout */}
+                                            <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
+                                                {product?._id}
+                                            </td>
+                                            <td>{product?.name?.substring(0, 20)}...</td>
+                                            <td>{product?.stock}</td>
+                                            <td>
+                                                {/* FIX: Forces edit, image upload, and delete icons to layout inline horizontally */}
+                                                <div className="d-flex flex-nowrap gap-2">
+                                                    <Link
+                                                        to={`/admin/products/${product?._id}`}
+                                                        className="btn btn-outline-primary btn-sm"
+                                                    >
+                                                        <i className="fa fa-pencil"></i>
+                                                    </Link>
+
+                                                    <Link
+                                                        to={`/admin/products/${product?._id}/upload_images`}
+                                                        className="btn btn-outline-success btn-sm"
+                                                    >
+                                                        <i className="fa fa-image"></i>
+                                                    </Link>
+
+                                                    <button
+                                                        className="btn btn-outline-danger btn-sm"
+                                                        disabled={isDeleteLoading}
+                                                        onClick={() => deleteProductHandler(product?._id)}
+                                                    >
+                                                        <i className="fa fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="4" className="text-center text-muted py-3">
+                                            No Products Found
+                                        </td>
+                                    </tr>
+                                )}
+                            </MDBTableBody>
+                        </MDBTable>
+
+                        {/* Render CustomPagination component */}
+                        <div className="d-flex justify-content-center mt-5">
+                            <CustomPagination
+                                resperpage={data?.resperpage}
+                                filteredProductsCount={data?.filteredProductsCount}
+                            />
+                        </div>
+                    </>
+                )}
             </div>
         </AdminLayout>
         </>

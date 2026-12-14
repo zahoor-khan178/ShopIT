@@ -26,7 +26,8 @@ const ListOrders = () => {
         setSearch(keyword);
     }, [keyword]);
 
-    const { data, isLoading, error } = useGetAdminOrdersQuery({ page, keyword });
+    // isFetching is true on the first load AND on every search, page change or refetch after a delete
+    const { data, isFetching, error } = useGetAdminOrdersQuery({ page, keyword });
     
     const [deleteOrder, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteOrderMutation();
 
@@ -95,8 +96,6 @@ const ListOrders = () => {
         });
     };
 
-    if (isLoading) return <Loader />;
-
     const allOrders = data?.orders || [];
 
     return (
@@ -134,80 +133,87 @@ const ListOrders = () => {
                     </div>
                 </div>
 
-                <MDBTable bordered striped hover responsive className="align-middle">
-                    <MDBTableHead>
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Payment Status</th>
-                            <th>Order Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </MDBTableHead>
-
-                    <MDBTableBody>
-                        {allOrders.length > 0 ? (
-                            allOrders.map((order) => (
-                                <tr key={order?._id}>
-                                    {/* Prevent ID hash from breaking layout on small mobile widths */}
-                                    <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
-                                        {order?._id}
-                                    </td>
-                                    <td>
-                                        <span className={
-                                            order?.paymentInfo?.status?.toLowerCase() === "paid" 
-                                                ? "text-success fw-bold" 
-                                                : "text-danger fw-bold"
-                                        }>
-                                            {order?.paymentInfo?.status?.toUpperCase()}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span className={
-                                            order?.orderStatus === "Delivered" 
-                                                ? "text-success fw-bold" 
-                                                : "text-danger fw-bold"
-                                        }>
-                                            {order?.orderStatus}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        {/* FIX: Keep admin action buttons anchored horizontally without vertical wrapping */}
-                                        <div className="d-flex flex-nowrap gap-2">
-                                            <Link
-                                                to={`/admin/update/${order?._id}`}
-                                                className="btn btn-outline-primary btn-sm"
-                                            >
-                                                <i className="fa fa-pencil"></i>
-                                            </Link>
-
-                                            <button
-                                                className="btn btn-outline-danger btn-sm"
-                                                disabled={isDeleteLoading}
-                                                onClick={() => deleteOrderHandler(order?._id)}
-                                            >
-                                                <i className="fa fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
+                {/* Loader replaces only the table and pagination, so the admin sidebar and search bar stay in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
+                    <>
+                        <MDBTable bordered striped hover responsive className="align-middle">
+                            <MDBTableHead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Payment Status</th>
+                                    <th>Order Status</th>
+                                    <th>Actions</th>
                                 </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td colSpan="4" className="text-center text-muted py-3">
-                                    No Orders Found
-                                </td>
-                            </tr>
-                        )}
-                    </MDBTableBody>
-                </MDBTable>
+                            </MDBTableHead>
 
-                {/* Render CustomPagination below layout structure */}
-                <div className="d-flex justify-content-center mt-5">
-                    <CustomPagination
-                        resperpage={data?.resperpage}
-                        filteredProductsCount={data?.filteredOrdersCount} 
-                    />
-                </div>
+                            <MDBTableBody>
+                                {allOrders.length > 0 ? (
+                                    allOrders.map((order) => (
+                                        <tr key={order?._id}>
+                                            {/* Prevent ID hash from breaking layout on small mobile widths */}
+                                            <td style={{ wordBreak: "break-all", minWidth: "150px" }}>
+                                                {order?._id}
+                                            </td>
+                                            <td>
+                                                <span className={
+                                                    order?.paymentInfo?.status?.toLowerCase() === "paid" 
+                                                        ? "text-success fw-bold" 
+                                                        : "text-danger fw-bold"
+                                                }>
+                                                    {order?.paymentInfo?.status?.toUpperCase()}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span className={
+                                                    order?.orderStatus === "Delivered" 
+                                                        ? "text-success fw-bold" 
+                                                        : "text-danger fw-bold"
+                                                }>
+                                                    {order?.orderStatus}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {/* FIX: Keep admin action buttons anchored horizontally without vertical wrapping */}
+                                                <div className="d-flex flex-nowrap gap-2">
+                                                    <Link
+                                                        to={`/admin/update/${order?._id}`}
+                                                        className="btn btn-outline-primary btn-sm"
+                                                    >
+                                                        <i className="fa fa-pencil"></i>
+                                                    </Link>
+
+                                                    <button
+                                                        className="btn btn-outline-danger btn-sm"
+                                                        disabled={isDeleteLoading}
+                                                        onClick={() => deleteOrderHandler(order?._id)}
+                                                    >
+                                                        <i className="fa fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="4" className="text-center text-muted py-3">
+                                            No Orders Found
+                                        </td>
+                                    </tr>
+                                )}
+                            </MDBTableBody>
+                        </MDBTable>
+
+                        {/* Render CustomPagination below layout structure */}
+                        <div className="d-flex justify-content-center mt-5">
+                            <CustomPagination
+                                resperpage={data?.resperpage}
+                                filteredProductsCount={data?.filteredOrdersCount} 
+                            />
+                        </div>
+                    </>
+                )}
             </div>
         </AdminLayout>
         </>

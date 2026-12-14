@@ -19,7 +19,8 @@ const ProductReviews = () => {
     // Secondary sub-filter for comment keyword matching
     const [reviewKeyword, setReviewKeyword] = useState(keyword);
 
-    const [getProductReviews, { data, isLoading, error }] = useLazyGetProductReviewsQuery();
+    // isFetching is true on the first fetch AND on every page change, keyword filter or refetch after a delete
+    const [getProductReviews, { data, isFetching, error }] = useLazyGetProductReviewsQuery();
     const [deleteProductReview, { isLoading: isDeleteLoading, error: deleteError, isSuccess }] = useDeleteProductReviewMutation();
 
     // Sync state if keyword updates directly from URL actions
@@ -137,9 +138,9 @@ const ProductReviews = () => {
                             type="submit"
                             className="btn btn-primary w-100 py-2 text-white fw-bold"
                             style={{ backgroundColor: "#fa9c23", border: "none" }}
-                            disabled={isLoading}
+                            disabled={isFetching}
                         >
-                            {isLoading ? "SEARCHING..." : "FETCH REVIEWS"}
+                            {isFetching ? "SEARCHING..." : "FETCH REVIEWS"}
                         </button>
                     </form>
                 </div>
@@ -174,7 +175,7 @@ const ProductReviews = () => {
                 </div>
             )}
 
-            {isLoading ? (
+            {isFetching ? (
                 <Loader />
             ) : (
                 <>

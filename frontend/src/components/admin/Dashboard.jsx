@@ -62,7 +62,8 @@ const Dashboard = () => {
         }
     };
 
-    const [getDashboardSales, { isLoading, error, data }] = useLazyGetDashboardSalesQuery();
+    // isFetching is true on the first load AND every time "Fetch" is clicked with new dates
+    const [getDashboardSales, { isFetching, error, data }] = useLazyGetDashboardSalesQuery();
 
     // 1. Get the main array (this contains your 9 days of data)
 const graphData = data?.salesData || [];
@@ -97,9 +98,6 @@ const graphData = data?.salesData || [];
     };
 
 
-    if(isLoading) return <Loader/>
-
-
     return (
         <>
             <AdminLayout>
@@ -132,45 +130,53 @@ const graphData = data?.salesData || [];
                     <button
                         className="btn btn-primary fetch-btn mt-3 px-5"
                         onClick={handleFetchData}
+                        disabled={isFetching}
                     // onClick={submitHandler}
                     >
                         Fetch
                     </button>
                 </div>
 
-                {/* Dashboard Cards Metrics */}
-                <div className="row pr-4 my-5">
-                    <div className="col-xl-6 col-sm-12 mb-3">
-                        <div className="card text-white bg-success o-hidden h-100">
-                            <div className="card-body">
-                                <div className="text-center card-font-size">
-                                    Sales
-                                    <br />
-                                    <b>${data?.totalSales.toFixed(2)}</b>
+                {/* Loader replaces only the cards and chart, so the date controls stay in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
+                    <>
+                        {/* Dashboard Cards Metrics */}
+                        <div className="row pr-4 my-5">
+                            <div className="col-xl-6 col-sm-12 mb-3">
+                                <div className="card text-white bg-success o-hidden h-100">
+                                    <div className="card-body">
+                                        <div className="text-center card-font-size">
+                                            Sales
+                                            <br />
+                                            <b>${data?.totalSales.toFixed(2)}</b>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="col-xl-6 col-sm-12 mb-3">
+                                <div className="card text-white bg-danger o-hidden h-100">
+                                    <div className="card-body">
+                                        <div className="text-center card-font-size">
+                                            Orders
+                                            <br />
+                                            <b>{data?.totalnumOrders}</b>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div className="col-xl-6 col-sm-12 mb-3">
-                        <div className="card text-white bg-danger o-hidden h-100">
-                            <div className="card-body">
-                                <div className="text-center card-font-size">
-                                    Orders
-                                    <br />
-                                    <b>{data?.totalnumOrders}</b>
-                                </div>
+                        {/* Main Graph Visualization */}
+                        <div className="row pr-4">
+                            <div className="col-12 mb-5">
+                                <SalesChart graphData={graphData}/>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                {/* Main Graph Visualization */}
-                <div className="row pr-4">
-                    <div className="col-12 mb-5">
-                        <SalesChart graphData={graphData}/>
-                    </div>
-                </div>
+                    </>
+                )}
 
             </AdminLayout>
         </>

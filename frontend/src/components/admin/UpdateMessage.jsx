@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import Loader from "../layout/Loader";
 
 import {
     useGetSingleContactQuery,
@@ -12,9 +13,10 @@ const UpdateMessage = () => {
     const { id } = useParams();
     const navigate = useNavigate();
 
+    // isFetching is true on the first load AND whenever the message is refetched
     const {
         data,
-        isLoading,
+        isFetching,
         error,
     } = useGetSingleContactQuery(id);
 
@@ -54,20 +56,7 @@ const UpdateMessage = () => {
         }
     };
 
-    if (isLoading) {
-        return (
-            <div className="container text-center my-5">
-                <div
-                    className="spinner-border text-primary"
-                    role="status"
-                >
-                    <span className="visually-hidden">
-                        Loading...
-                    </span>
-                </div>
-            </div>
-        );
-    }
+    if (isFetching) return <Loader />;
 
     return (
         <div className="container py-4">

@@ -8,7 +8,8 @@ import { useOrderDetailsQuery, useUpdateOrderMutation } from "../../redux/API/or
 
 const ProcessOrder = () => {
     const { id } = useParams(); 
-    const { data, isLoading, error } = useOrderDetailsQuery(id);
+    // isFetching is true on the first load AND whenever the order is refetched (e.g. after an update)
+    const { data, isFetching, error } = useOrderDetailsQuery(id);
     const [updateOrder, { isLoading: isUpdateLoading, error: updateError, isSuccess }] = useUpdateOrderMutation();
 
     const [status, setStatus] = useState("");
@@ -33,7 +34,15 @@ const ProcessOrder = () => {
         }
     }, [error, updateError, isSuccess]);
 
-    if (isLoading) return <Loader />;
+    // Keep the admin layout visible while the order loads
+    if (isFetching) {
+        return (
+            <AdminLayout>
+                <MetaData title={"Process Order"} />
+                <Loader />
+            </AdminLayout>
+        );
+    }
 
     const order = data?.order || {};
     const {

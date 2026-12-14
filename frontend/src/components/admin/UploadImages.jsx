@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
+import Loader from "../layout/Loader";
 import MetaData from "../layout/MetaData";
 import AdminLayout from "../layout/AdminLayout";
 import { useDeleteProductImageMutation, useGetProductDetailsQuery, useUploadProductImagesMutation } from "../../redux/API/ProductApi";
@@ -17,7 +18,8 @@ const UploadImages = () => {
     const [imagesPreview, setImagesPreview] = useState([]);
     const [uploadedImages, setUploadedImages] = useState([]);
 
-    const { data } = useGetProductDetailsQuery(params?.id);
+    // isFetching is true on the first load AND whenever the product is refetched (e.g. after deleting an image)
+    const { data, isFetching } = useGetProductDetailsQuery(params?.id);
     const [uploadProductImages, { isLoading, error, isSuccess }] = useUploadProductImagesMutation();
     const [deleteProductImage, {isLoading:DeleteLoading, error:deleteError}]=useDeleteProductImageMutation();
 
@@ -118,6 +120,11 @@ const UploadImages = () => {
         <>
             <AdminLayout>
                 <MetaData title={"Upload Product Images"}/>
+
+                {/* Loader replaces only the form, so the admin sidebar stays in place */}
+                {isFetching ? (
+                    <Loader />
+                ) : (
                 <div className="row wrapper">
                     <div className="col-10 col-lg-8 mt-5 mt-lg-0">
                         <form
@@ -238,6 +245,7 @@ const UploadImages = () => {
                         </form>
                     </div>
                 </div>
+                )}
             </AdminLayout>
         </>
     )
