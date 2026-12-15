@@ -7,6 +7,7 @@ import {
 } from "react-icons/fa";
 import { useSendMessageMutation } from "../../redux/API/contactApi";
 import toast from "react-hot-toast";
+import Loader from "../layout/Loader"; // 1) add this import
 
 const Contact = () => {
 
@@ -44,6 +45,7 @@ const Contact = () => {
         }
     };
 
+    if (isLoading) return <Loader />;
     return (
         <div className="container py-5">
 

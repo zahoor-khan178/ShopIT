@@ -1,49 +1,54 @@
-import { useRegisterMutation } from "../../redux/API/AuthApi";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import Loader from "../layout/Loader";
+import { useRegisterMutation } from "../../redux/API/AuthApi";
 
 const Register = () => {
-
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const navigate = useNavigate();
 
-    const [register, { isLoading }] = useRegisterMutation();
+    const [register] = useRegisterMutation();
+    const { isAuthenticated } = useSelector((state) => state.user);
+
+    // Logged-in users shouldn't see the register page
+    useEffect(() => {
+        if (isAuthenticated && !isSubmitting) {
+            navigate("/", { replace: true });
+        }
+    }, [isAuthenticated, isSubmitting, navigate]);
 
     const submitHandler = async (e) => {
         e.preventDefault();
+        setIsSubmitting(true);
 
         try {
-            // Trigger the registration endpoint
             const response = await register({ name, email, password }).unwrap();
 
-            // Notify the user to check their inbox for the verification email
-            toast.success(response?.message || "Registration successful! Please check your email inbox to activate your account.", {
-                duration: 6000 // Keep toast visible longer so the user has time to read it
-            });
+            toast.success(
+                response?.message ||
+                    "Registration successful! Please check your email inbox to activate your account.",
+                { duration: 6000 }
+            );
 
-            // Clear the input fields
-            setName('');
-            setEmail('');
-            setPassword('');
-
-            // Redirect the user to the login screen
-            navigate("/login");
-
+            navigate("/login", { replace: true });
+            // isSubmitting stays true so the loader stays until the page changes
         } catch (err) {
             toast.error(err?.data?.message || "Registration failed");
+            setIsSubmitting(false); // only stop the loader on failure
         }
     };
+
+    if (isSubmitting || isAuthenticated) return <Loader />;
 
     return (
         <div className="row wrapper">
             <div className="col-10 col-lg-5">
-                <form
-                    className="shadow rounded bg-body"
-                    onSubmit={submitHandler}
-                >
+                <form className="shadow rounded bg-body" onSubmit={submitHandler}>
                     <h2 className="mb-4">Register</h2>
 
                     <div className="mb-3">
@@ -62,7 +67,7 @@ const Register = () => {
                     <div className="mb-3">
                         <label htmlFor="email_field" className="form-label">Email</label>
                         <input
-                            type="type"
+                            type="email"
                             id="email_field"
                             className="form-control"
                             name="email"
@@ -85,13 +90,18 @@ const Register = () => {
                         />
                     </div>
 
-                    <button id="register_button" type="submit" className="btn w-100 py-2" disabled={isLoading}>
-                        {isLoading ? "SigningUP..." : "REGISTER"}
+                    <button
+                        id="register_button"
+                        type="submit"
+                        className="btn w-100 py-2"
+                        disabled={isSubmitting}
+                    >
+                        REGISTER
                     </button>
                 </form>
             </div>
         </div>
-    )
+    );
 };
 
 export default Register;
